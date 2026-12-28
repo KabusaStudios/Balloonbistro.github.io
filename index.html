@@ -247,7 +247,7 @@ a.big{display:grid;place-content:center;text-decoration:none;box-sizing:border-b
 #goal .dn{left:60px;top:5px;font-size:12.5px;color:var(--mut)}
 #goal .am{right:11px;top:3.5px;font:650 15px/1.1 var(--body);color:#563b7b}
 #goal .am small{font-size:13px;font-weight:600;opacity:.75}
-#goal .bar{position:absolute;left:60px;right:11px;top:22px;height:14px;border-radius:7px;background:#e2d5f0;overflow:hidden}
+#goal .bar{position:absolute;left:60px;right:11px;top:22px;height:14px;border-radius:7px;background:#dfcfe2;overflow:hidden}
 #goal .bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(#ff8a6a,#e23b34);transform-origin:0 0;transform:scaleX(var(--p,0))}
 #goal.hit .bar i{background:var(--gold)}
 #goal .day{position:absolute;left:60px;right:11px;top:42px;height:11px;border-radius:6px;background:linear-gradient(90deg,#ffe36a 0,#ffd04a 22%,#ffa63a 42%,#ff7f3c 58%,#ee5a6a 72%,#9a4fa8 84%,#3c3690 96%);box-shadow:inset 0 1px 2px #38205a40}
@@ -257,7 +257,7 @@ a.big{display:grid;place-content:center;text-decoration:none;box-sizing:border-b
 #goal.late{animation:late .8s infinite alternate ease-in-out}
 #goal.late .dn{color:var(--red)}
 @keyframes late{to{box-shadow:0 3px 0 var(--wood2),0 0 16px 5px #ff8a4acc;border-color:#f0692e}}
-#btnMenu{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:15px}
+#goal,#btnMenu{background:#f8ecd6}#btnMenu{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:15px}
 #side{position:absolute;z-index:6;left:7px;top:calc(76px + var(--st));display:grid;justify-items:start;gap:9px;pointer-events:none}
 #side>*{pointer-events:auto}
 #tick{position:relative;width:calc(72*var(--u));padding:5px 0 7px;display:grid;justify-items:center;gap:1px;border-radius:16px;font:400 11.5px/1.2 var(--disp)}
@@ -283,7 +283,7 @@ a.big{display:grid;place-content:center;text-decoration:none;box-sizing:border-b
 <span id="flag" hidden>Test mode: drag the sun ☀</span>
 
 <style>
-#bar{position:relative;z-index:7;height:var(--dock);padding:calc(3.5*var(--u)) calc(6*var(--u)) 0 calc(10*var(--u));display:grid;grid-template-columns:minmax(0,1fr) repeat(3,calc(64*var(--u)));gap:calc(5*var(--u));align-items:start;background:#fffaf0;border-top:2.5px solid var(--wood)}
+#bar{position:relative;z-index:7;height:var(--dock);padding:calc(3.5*var(--u)) calc(6*var(--u)) 0 calc(10*var(--u));display:grid;grid-template-columns:minmax(0,1fr) repeat(3,calc(64*var(--u)));gap:calc(5*var(--u));align-items:start;background:#f8ecd6;border-top:2.5px solid var(--wood)}
 #mon{display:flex;align-items:center;gap:calc(6*var(--u));height:calc(43*var(--u));white-space:nowrap}
 #purse{flex:none;width:calc(27*var(--u));height:calc(27*var(--u));border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff3b0,#ffc52e 55%,#d98a00);box-shadow:inset 0 0 0 calc(2*var(--u)) #a35c00}
 #sum{display:block;font-size:calc(20*var(--u));line-height:1.05;color:#462c6a}
@@ -542,7 +542,7 @@ const CFG = {
   make: [2, 7, 30, 200, 2200, 3e4, 44e4, 76e5, 15e7, 31e8, 64e9, 13e11, 28e12, 63e13, 14e15, 33e16, 78e17, 19e19, 48e20, 12e22],
   level: [34, 90, 900, 13e3, 28e4, 64e5, 18e7, 53e8, 16e10, 48e11, 15e13, 44e14, 13e16, 43e17, 14e19, 45e20, 15e22, 48e23, 16e25, 53e26].map((v, i) => v * ([.7, .8, .9, 1.4, 2.3][i] ?? 3.1)),   // billigare på de första våningarna: många snabba höjningar i början
   // Chef's Special: från de här nivåerna är var tredje låda värd så många gånger mer, men den tar bara en lådas plats
-  special: [[10, 2], [25, 3], [50, 5], [100, 10]], third: 3,
+  special: [[13, 2], [28, 3], [58, 5], [103, 10]], third: 3,
   open: [0, 110, 6500, 2e5, 65e5, 29e7, 14e9, 65e10, 3e13, 92e13, 28e15, 84e16, 25e18, 76e19, 24e21, 8e23, 26e24, 84e25, 28e27, 92e28],
   // ballongen: vad den bär, hur mycket mer per nivå, fart, hur mycket snabbare den kan bli, acceleration, lastning, lossning, vila, pris.
   // på nivåerna i looks flyger den fast gånger snabbare
@@ -682,7 +682,7 @@ const flowAll = () => TOWERS.reduce((s, _, m) => s + flow(m), 0);
 /* ================= PRISER ================= */
 const level = (k, q = M()) => typeof k === 'number' ? q.f[k] : q[k];
 const rule = k => k === 'a' ? [CFG.bal.cost, CFG.bal.price] : k === 'b' ? [CFG.desk.cost, CFG.desk.price] : [CFG.level[k], CFG.price];
-const LADA = 5, pris1 = (m = S.cur, q = S.m[m]) => LADA * rich(m, q), kap = () => Math.max(pris1(), capB() / 6), bitar = (n, max = 6) => n < pris1() * .5 ? 0 : clamp(Math.ceil(n / kap() - .15), 1, max);        // pris1 = vad en låda säljs för, kap = hur mycket en ritad låda står för
+const LADA = 5, pris1 = (m = S.cur, q = S.m[m]) => LADA * rich(m, q), kap = () => Math.max(pris1(), capB() / 3), bitar = (n, max = 3) => n < pris1() * .5 ? 0 : clamp(Math.ceil(n / kap() - .15), 1, max);        // pris1 = vad en låda säljs för, kap = hur mycket en ritad låda står för
 const NIV = 3, niv = n => Math.floor((n - 1) / NIV) + 1, visa = k => typeof k === 'number' ? niv(M().f[k]) : level(k), antal = (k, b) => typeof k === 'number' ? b * NIV - (M().f[k] - 1) % NIV : b, pris = (k, b = 1) => price(k, antal(k, b));        // niv = nivån man ser, antal = hur många steg b nivåer är
 const price = (k, n, m = S.cur, q = S.m[m]) => { const [c, g] = rule(k); return Math.ceil(TOWERS[m].cost * c * g ** (level(k, q) - 1) * (g ** n - 1) / (g - 1)); };
 const most = k => { const g = rule(k)[1], c = price(k, 1); let n = Math.max(0, Math.floor(Math.log(1 + S.coins * (g - 1) / c) / Math.log(g))); while (n > 0 && price(k, n) > S.coins) n--; while (price(k, n + 1) <= S.coins) n++; return typeof k === 'number' ? Math.floor((n + (M().f[k] - 1) % NIV) / NIV) : n; };
@@ -903,14 +903,14 @@ function buy(k) {
   const sp = typeof k === 'number' && spec(was + n) > spec(was) ? spec(was + n) : 0;
   if (sp) { toast("Chef's Special x" + sp + '!', 'Every third box of ' + nameOf(k) + ' pays x' + sp); snd.big(); buzz([20, 40, 20, 40, 60]); joy = 2.6; men[k].n = CFG.third - 1; }
   else if (look() > before) { toast('Balloon level ' + CFG.bal.looks[look()] + '!', `It flies ${pct(CFG.bal.fast ** (look() - before) - 1)} faster`); snd.big(); buzz([20, 40, 30]); }
-  else if (hit) { toast('Level ' + (typeof k === 'number' ? niv(was + n) : Math.floor((was + n) / CFG.every) * CFG.every) + '!', nameOf(k) + (typeof k === 'number' ? (crew(was) < crew(was + n) ? ' got a helper and earn ' : ' earn ') : k === 'a' ? ' carries ' : ' sells ') + pct(CFG.boost ** hit - 1) + ' more'); snd.big(); buzz([20, 40, 30]); } else snd.buy();
+  else if (hit && typeof k !== 'number') { toast('Level ' + (typeof k === 'number' ? niv(was + n) : Math.floor((was + n) / CFG.every) * CFG.every) + '!', nameOf(k) + (typeof k === 'number' ? (crew(was) < crew(was + n) ? ' got a helper and earn ' : ' earn ') : k === 'a' ? ' carries ' : ' sells ') + pct(CFG.boost ** hit - 1) + ' more'); snd.big(); buzz([20, 40, 30]); } else snd.buy();
   return n;
 }
 let mode = 1;
 function openFloor() {                                     // tornet växer en våning
   const c = openCost(), i = M().f.length, d = DISH[S.cur][i]; if (i >= MAX || c > S.coins) return snd.no();
   const extra_ = M().p === 0 && i > 1 && i < CFG.bag.floors, gift = extra_ && S.bagT > 0; if (extra_ && !gift) S.bh = (S.bh || 0) + 1; S.coins -= c; M().f.push(1); M().bowl.push(0); M().bx.push(0); if (gift) M().bags++; if (!S.cur && i + 1 >= CFG.night.hus && !S.hus) S.hus = 1; staff(); const h = world.scrollHeight, y = world.scrollTop, e = grow(i); world.scrollTop = y + world.scrollHeight - h; size();
-  e.classList.add('new'); nextSeg.classList.remove('rise'); void nextSeg.offsetWidth; nextSeg.classList.add('rise'); center(e); snd.build(); buzz([20, 30, 20]); toast(d[0] + (i + 1 === MAX ? ', the finest dish in town!' : ' is on the menu!'), gift ? 'You got a Mystery Bag too.' : 'That makes ' + (i + 1) + ' restaurants.'); { const k = CFG.market.open.indexOf(i + 1); if (k > 0 && (S.nk > 4 || S.cur)) toast('New Flavors on the pier!', onShelf(k).map(w => w[1]).join(', ').replace(/, ([^,]*)$/, ' and $1')); } later(); save(true); ui();
+  e.classList.add('new'); nextSeg.classList.remove('rise'); void nextSeg.offsetWidth; nextSeg.classList.add('rise'); center(e); snd.build(); buzz([20, 30, 20]); toast(d[0] + (i + 1 === MAX ? ', the finest dish in town!' : ' is on the menu!'), gift ? 'You got a Mystery Bag too.' : 'That makes ' + (i + 1) + ' restaurants.'); { const k = CFG.market.open.indexOf(i + 1); if (k > 0) toast('New Flavors on the pier!', onShelf(k).map(w => w[1]).join(', ').replace(/, ([^,]*)$/, ' and $1')); } later(); save(true); ui();
 }
 function startRush() { if (S.charge < 1 || rush > 0) return snd.no(); S.charge = 0; rush = rushLen = rushSec(M()); S.st.rush++; snd.rush(); buzz([15, 20, 15]); say('Rush hour, everything runs ' + rushX() + ' times as fast'); ui(); }
 const shelfOpen = (k, q = M()) => q.f.length >= CFG.market.open[k], onShelf = k => PANTRY.slice(k * 3, k * 3 + 3);
@@ -1024,7 +1024,7 @@ const mate = i => (i + 7) % 20, stove = i => { const d = DISH[S.cur][i]; return 
 const floorPics = i => { const m = S.cur, h = crew(M().f[i]) > 1 ? mate(i) : i; return [M().fin[finOf(i)]?.ok ? `f${m}_${finOf(i)}` : `r${m}_${i}`, `k${m}_${i}l`, `k${m}_${h}b`, `k${m}_${h}g`, stove(i), gold(i), `d${m}_${i}`]; };
 const roomPic = i => { const m = S.cur, j = finOf(i); return M().fin[j]?.ok ? `f${m}_${j}` : `r${m}_${i}`; };
 const need = () => { const m = S.cur, n = M().f.length; return ['m' + m, 't' + m, 'c' + m, 'b0', 'bv', 'bu', 'bl', 'car', 'h' + m, 'skap', 'last', 'face', 'pil', 'x_lada', 'x_nat', 'x_hink', 'x_plank', 'x_tegel', 'v_salt', ...[['aKatt', 'aDuvS', 'aDuvF'], ['aBat', 'aMasS', 'aMasF', 'aFisk'], ['aAnka', 'aKrab', 'aMasS', 'aMasF', 'fack']][m], ...[0, 1, 2, 3].map(k => 'g' + k + 'a'), ...[0, 1, 2].filter(i => i < n).flatMap(floorPics), ...(n < MAX ? [`d${m}_${n}`] : []), ...(M().day.nt || phase() > .4 ? [`m${m}e`, `t${m}e`, `c${m}e`, ...[0, 1, 2].filter(i => i < n).map(i => roomPic(i) + 'e')] : [])]; };
-const later = () => { const m = S.cur, n = M().f.length; [...Array.from({ length: 16 }, (_, k) => [`g${k}a`, `g${k}b`, `g${k}c`]).flat(), 'c' + m + 'e', 'm' + m + 'e', 't' + m + 'e', `h${m}p`, 'moln0', 'moln1', 'v_pase', 'x_flagg', 'i_hylla', 'i_burk', 'i_klocka', ...Object.keys(M().tl).filter(k => k === 'kassa' || k === 'lampa').map(k => 'v_' + k), ...M().tmp.map(k => 'v_' + k), ...(n > 4 ? ['byg', 'v_sked', 'kr', 'kr0', 'kr1', 'kr2', ...[0, 1, 2, 3].filter(j => n > j * 5 + 4).flatMap(j => [`f${m}_${j}`, `f${m}_${j}e`])] : []), ...M().f.flatMap((_, j) => floorPics(j).slice(1)), ...(n < MAX ? [...(n + 1 < MAX ? [`r${m}_${n + 1}`, `d${m}_${n + 1}`, `k${m}_${n + 1}l`] : []), `r${m}_${n}`, `r${m}_${n}e`, `d${m}_${n}`, `k${m}_${n}l`, `k${m}_${n}b`, `k${m}_${n}g`, stove(n), gold(n)] : [])].forEach(pic); };
+const later = () => { const m = S.cur, n = M().f.length; [...Array.from({ length: 16 }, (_, k) => [`g${k}a`, `g${k}b`, `g${k}c`]).flat(), 'c' + m + 'e', 'm' + m + 'e', 't' + m + 'e', `h${m}p`, 'moln0', 'moln1', 'v_pase', 'x_flagg', 'x_skylt', 'i_hylla', 'i_burk', 'i_klocka', ...Object.keys(M().tl).filter(k => k === 'kassa' || k === 'lampa').map(k => 'v_' + k), ...M().tmp.map(k => 'v_' + k), ...(n > 4 ? ['byg', 'v_sked', 'kr', 'kr0', 'kr1', 'kr2', ...[0, 1, 2, 3].filter(j => n > j * 5 + 4).flatMap(j => [`f${m}_${j}`, `f${m}_${j}e`])] : []), ...M().f.flatMap((_, j) => floorPics(j).slice(1)), ...(n < MAX ? [...(n + 1 < MAX ? [`r${m}_${n + 1}`, `d${m}_${n + 1}`, `k${m}_${n + 1}l`] : []), `r${m}_${n}`, `r${m}_${n}e`, `d${m}_${n}`, `k${m}_${n}l`, `k${m}_${n}b`, `k${m}_${n}g`, stove(n), gold(n)] : [])].forEach(pic); };
 
 /* ================= VÄRLDEN: en bit per våning, torget underst ================= */
 let segs = [], U = 1, dpr = 1, hops = [], nextSeg = null;
@@ -1055,13 +1055,15 @@ function hold(btn, act) {                                  // tryck en gång, el
 }
 const pop = (e, x, y, txt, g) => { const p = document.createElement('span'); p.className = 'up' + (g ? ' g' : ''); p.textContent = txt; p.style.left = `calc(${x}*var(--u))`; p.style.top = `calc(${y}*var(--u))`; e.append(p); setTimeout(() => p.remove(), 900); const r = p.getBoundingClientRect(), a = $('#app').getBoundingClientRect(), o = r.right - a.right + 6; if (o > 0) p.style.left = `calc(${x}*var(--u) - ${o}px)`; };
 const SIGN = { k: '<svg class="sy" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21h10v-6.6a5 5 0 0 0 1.6-9.6 5 5 0 0 0-2.8-.2 5 5 0 0 0-7.6 0 5 5 0 0 0-2.8.2A5 5 0 0 0 7 14.4z" fill="currentColor"/></svg>', a: '<svg class="sy" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v5H3zM4.6 10.6h14.8L18 21H6z" fill="currentColor"/></svg>', b: '<svg class="sy" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.4 3.5h3.2v3A8.6 8.6 0 0 1 20.6 15H3.4a8.6 8.6 0 0 1 7-8.5zM2 17h20v3.5H2z" fill="currentColor"/></svg>' };
-const snart = k => { const L = niv(M().f[k]), v = finOf(k) >= 0 ? null : NYTT.find(x => x[0] > L); return v ? `<small>${v[1]} in ${v[0] - L} level${v[0] - L > 1 ? 's' : ''}</small>` : ''; };
-const nytt = (k, a, b) => { if (finOf(k) >= 0 && M().fin[finOf(k)]?.ok) return; const e = floorEl(k), L = NYTT.filter(x => x[0] > niv(a) && x[0] <= niv(b)); if (!e || !L.length) return; const [l, t] = L.at(-1), [x, y] = PLATS[l]; pop(e, x, y, t + '!', true); snd.big(); for (let n = 0; n < 9; n++) { const p = document.createElement('i'), v = n / 9 * 6.28; p.className = 'gnist'; p.style.cssText = `left:calc(${x}*var(--u));top:calc(${y + 8}*var(--u));--x:${(Math.cos(v) * (22 + n % 3 * 9)).toFixed(0)}px;--y:${(Math.sin(v) * (18 + n % 2 * 10)).toFixed(0)}px`; e.append(p); setTimeout(() => p.remove(), 900); } };
-function told(btn, k, from) {                              // bubblan: vad som blev bättre. flera tryck i rad räknas ihop
-  const o = btn.told && performance.now() - btn.told.t < 900 ? btn.told : { from }, fl = typeof k === 'number', e = o.e?.isConnected ? o.e : document.createElement('span'), txt = fl ? `<b>${DISH[S.cur][k][0]}</b> +${fmt(Math.max(1, (make(k) - o.from) * 60 / pris1()))} boxes/min${snart(k)}` : k === 'a' ? `<b>Balloon</b> carries ${pct(lv(M().a, CFG.bal.step) / o.from - 1)} more` : `<b>Counter</b> sells ${pct(lv(M().b, CFG.desk.step) / o.from - 1)} more`;
-  if (!o.e || !o.e.isConnected) { e.className = 'told'; btn.parentNode.append(e); } e.innerHTML = SIGN[fl ? 'k' : k] + '<span>' + txt + '</span>'; const x = btn.offsetLeft + (fl ? btn.offsetWidth / 2 : 0), w = e.offsetWidth; e.style.left = clamp(x - w / 2, 6, $('#app').clientWidth - w - 6) + 'px'; e.style.top = btn.offsetTop - e.offsetHeight - 7 * U + 'px';
-  e.getAnimations().forEach(a => { a.cancel(); a.play(); }); clearTimeout(o.off); o.off = setTimeout(() => e.remove(), 1500); o.t = performance.now(); o.e = e; btn.told = o; flash(k);
-  if (fl) { if (men[k]) men[k].hot = Math.max(men[k].hot || 0, .6); const r = segs.find(v => v.type === 'floor' && v.i === k)?.rate; if (r) { r.classList.remove('gl'); void r.offsetWidth; r.classList.add('gl'); } }
+const snart = k => finOf(k) >= 0 && M().fin[finOf(k)]?.ok ? null : NYTT.find(x => x[0] === niv(M().f[k]) + 1)?.[1];        // något stort på nästa nivå
+const nytt = (k, a, b) => {                                // små lagningar glittrar bara till, de stora får ett rop
+  if (finOf(k) >= 0 && M().fin[finOf(k)]?.ok) return; const e = floorEl(k), A = niv(a), Z = niv(b), v = NYTT.filter(x => x[0] > A && x[0] <= Z).at(-1), l = v ? v[0] : [4, 3, 2].find(n => n > A && n <= Z); if (!e || !l) return; const [x, y] = PLATS[l]; if (v) { pop(e, x, y, v[1] + '!', true); snd.big(); }
+  for (let n = 0; n < (v ? 12 : 6); n++) { const p = document.createElement('i'), w = n / (v ? 12 : 6) * 6.28, z = v ? 1.6 : 1; p.className = 'gnist'; p.style.cssText = `left:calc(${x}*var(--u));top:calc(${y + 8}*var(--u));--x:${(Math.cos(w) * (22 + n % 3 * 9) * z).toFixed(0)}px;--y:${(Math.sin(w) * (18 + n % 2 * 10) * z).toFixed(0)}px`; e.append(p); setTimeout(() => p.remove(), 900); }
+};
+function told(btn, k) {                                    // bubblan kommer bara när nästa nivå ger något stort
+  flash(k); if (typeof k !== 'number') return; if (men[k]) men[k].hot = Math.max(men[k].hot || 0, .6); const r = segs.find(v => v.type === 'floor' && v.i === k)?.rate; if (r) { r.classList.remove('gl'); void r.offsetWidth; r.classList.add('gl'); }
+  btn.parentNode.querySelector('.told')?.remove(); const t = snart(k); if (!t) return; const e = document.createElement('span'); e.className = 'told'; e.innerHTML = `<span>Next level: <b>${t}!</b></span>`; btn.parentNode.append(e);
+  e.style.left = clamp(btn.offsetLeft + btn.offsetWidth / 2 - e.offsetWidth / 2, 6, $('#app').clientWidth - e.offsetWidth - 6) + 'px'; e.style.top = btn.offsetTop - e.offsetHeight - 7 * U + 'px'; setTimeout(() => e.remove(), 1500);
 }
 function wire(btn, k) {
   btn.style.setProperty('--d', -(typeof k === 'number' ? k * .7 : k === 'a' ? .3 : 1.6) + 's');
@@ -1113,10 +1115,10 @@ const shade = (g, x, y, r) => g.drawImage(soft, x - r, y - r * .27, r * 2, r * .
 const coinDot = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = '#a35c00'; g.fill(); g.beginPath(); g.arc(x, y, r * .80, 0, 7); g.fillStyle = '#ffc52e'; g.fill(); g.beginPath(); g.arc(x - r * .22, y - r * .26, r * .32, 0, 7); g.fillStyle = '#fff3b0'; g.fill(); };
 const GA = {};                                             // mätarnas mjuka värden: hur full, hur mycket, blink vid köp
 function gauge(key, val, part) {
-  const q = GA[key] ??= { p: part, v: val, c: clock, f: 0 }, dt = Math.min(.1, Math.max(0, clock - q.c)); if (clock - q.c > 1) { q.p = part; q.v = val; } q.c = clock; const hi = q.hi = Math.max(q.hi || 0, q.v, val), k = 1 - Math.exp(-dt * (val < q.v ? 9.5 : 6.5));
+  const q = GA[key] ??= { p: part, v: val, c: clock, f: 0 }, dt = Math.min(.1, Math.max(0, clock - q.c)); if (clock - q.c > 1) { q.p = part; q.v = val; } q.c = clock; const hi = q.hi = Math.max(q.hi || 0, q.v, val), k = 1 - Math.exp(-dt * (val < q.v ? 9.5 : 3.2));
   q.p += (part - q.p) * k; q.v += (val - q.v) * k; if (Math.abs(val - q.v) < hi * .008) q.v = q.hi = val; if (part < q.p && q.p - part < .008) q.p = part; q.f = Math.max(0, q.f - dt * 1.5); return q;
 }
-const heat = p => p > .97 ? ['#ff5a4c', '#cf2620'] : ['#f9765c', '#d8452f'];
+const heat = p => { const u = smooth((p - .45) / .5), c = (a, b) => 'rgb(' + a.map((v, i) => Math.round(mix(v, b[i], u))).join() + ')'; return [c([255, 190, 120], [255, 90, 76]), c([240, 140, 74], [207, 38, 32])]; };        // varm orange som sakta blir röd
 const flash = key => { if (GA[key]) GA[key].f = 1; };
 function pill(g, val, x, y, part, key, h = 19) {                   // siffran som visar hur mycket som ligger där. part = hur full den är
   const q = gauge(S.cur + key, val, Math.min(1, Math.max(0, part || 0))), txt = fmt(q.v); g.font = '600 13px Fredoka,ui-rounded,system-ui,sans-serif'; const tw = g.measureText(txt).width, w = Math.max(h > 20 ? 70 : 62, tw + 34), a = x - w / 2, b = y - h / 2, rr = (X, Y, W, H) => { g.beginPath(); g.roundRect ? g.roundRect(X, Y, W, H, Math.min(H / 2, 10)) : g.rect(X, Y, W, H); };
@@ -1149,12 +1151,12 @@ function flying(g, at) {
   }
 }
 function stack(g, L, n) { for (let k = 0; k < Math.min(n, L.length); k++) { const [x, y, r = 0] = L[k]; g.save(); g.translate(x, y); if (r) g.rotate(r); box(g, 0, 0, .8); g.restore(); } }
-const TOPS = [[KX - 9.5, 79], [KX + 9.5, 79], [KX, 65.4]], SKAP = k => [k % 2 ? KX + 10 : KX - 9.4, [124, 110.6, 98][k >> 1]];        // ovanpå och inne i skåpet
-const DISK = [[167, 97.6], [184, 97.6], [167, 84], [184, 84], [175.5, 70.4], [217, 159], [217, 145.4], [217, 131.8]];        // hos Granny: först fem på disken, sedan en liten stapel bredvid disken
+const SKAP = k => [k % 2 ? KX + 10 : KX - 9.4, [124, 110.6, 98][k >> 1]];        // ovanpå och inne i skåpet
+const DISK = [[167, 97.6], [184, 97.6], [175.5, 84]];        // hos Granny, på disken
 const flyg = (to, fr) => hops.reduce((n, p) => n + (to ? p.to === to : p.fr === fr && p.t < 0), 0); let deskG = 0, deskO = 0, balG = 0;
 const deskN = q => { const n = bitar(q.desk, DISK.length), f = flyg('desk'); return f ? Math.max(Math.min(n, deskO), deskG - f) : n; };
 const balN = () => { const f = flyg('bal'), g = flyg(0, 'bal'); return f ? Math.max(0, balG - f) : B.st === 'dump' && g ? g : boxes(B.load / capB()); };
-const NYTT = [[2, 'Clean corners'], [3, 'Roof fixed'], [4, 'Window open'], [5, 'Fresh walls'], [7, 'Bigger stove'], [10, 'Sous-chef'], [15, 'Party flags']], PLATS = { 2: [318, 20], 3: [232, 118], 4: [186, 66], 5: [146, 58], 7: [346, 78], 10: [250, 70], 15: [245, 16] };
+const NYTT = [[5, 'New kitchen'], [10, 'Sous-chef'], [20, 'Party flags']], PLATS = { 2: [318, 20], 3: [232, 118], 4: [186, 66], 5: [246, 66], 10: [250, 70], 20: [245, 16] };
 const slit = {}; let smuts = null;
 const smutsa = () => {                                     // smuts på väggar och golv, ritad en gång
   const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 496; c.height = 300; g.scale(2, 2); const l = g.createLinearGradient(0, 0, 0, 150); l.addColorStop(0, 'rgba(84,52,74,.40)'); l.addColorStop(.35, 'rgba(98,62,72,.20)'); l.addColorStop(.75, 'rgba(92,58,64,.24)'); l.addColorStop(1, 'rgba(70,42,58,.44)'); g.fillStyle = l; g.fillRect(0, 0, 248, 150);
@@ -1163,7 +1165,7 @@ const smutsa = () => {                                     // smuts på väggar 
   return c;
 };
 function sliten(g, i, dt, fram) {                          // bakom kocken ritas väggens saker, framför honom hinken
-  const q = M(), L = niv(q.f[i]), fin = finOf(i) >= 0 && q.fin[finOf(i)]?.ok, k0 = S.cur + '_' + i, mål = { nat: L < 2, hink: L < 3, plank: L < 4, tegel: L < 5, smuts: L < 5 ? 1 - (L - 1) * .17 : 0, flagg: L > 14 }, v = slit[k0] ??= Object.fromEntries(Object.entries(mål).map(([k, a]) => [k, fin ? 0 : +a]));
+  const q = M(), L = niv(q.f[i]), fin = finOf(i) >= 0 && q.fin[finOf(i)]?.ok, k0 = S.cur + '_' + i, mål = { nat: L < 2, hink: L < 3, plank: L < 4, tegel: L < 5, smuts: L < 5 ? 1 - (L - 1) * .17 : 0, flagg: L > 19 }, v = slit[k0] ??= Object.fromEntries(Object.entries(mål).map(([k, a]) => [k, fin ? 0 : +a]));
   if (!fram) for (const k in mål) { const a = fin ? 0 : +mål[k]; v[k] += (a - v[k]) * (1 - Math.exp(-dt * 4)); if (Math.abs(a - v[k]) < .004) v[k] = a; }
   const sätt = (n, x, y, w, a, fall = 0) => { if (a < .01) return; const im = pic('x_' + n); if (!ok(im)) return; const h = w * im.naturalHeight / im.naturalWidth; g.save(); g.globalAlpha = Math.min(1, a * 1.6); g.translate(x, y + (1 - a) * fall); g.rotate((1 - a) * (fall ? .35 : 0)); g.scale(.75 + .25 * a, .75 + .25 * a); g.drawImage(im, -w / 2, -h / 2, w, h); g.restore(); };
   if (fram) { if (v.hink > .01) { sätt('hink', 232, 141, 25, v.hink); const t = mod(clock * .62 + i * .3, 1); g.fillStyle = '#9fdcff'; g.globalAlpha = v.hink * .95; if (t < .5) { const y = 4 + (t / .5) ** 2 * 128; g.beginPath(); g.moveTo(232, y - 5); g.quadraticCurveTo(235, y, 232, y + 2.4); g.quadraticCurveTo(229, y, 232, y - 5); g.fill(); } else if (t < .72) { const u = (t - .5) / .22; g.globalAlpha *= 1 - u; for (const d of [-1, 1]) { g.beginPath(); g.arc(232 + d * u * 9, 132 - Math.sin(u * PI) * 8, 1.3, 0, 7); g.fill(); } } g.globalAlpha = 1; } return; }
@@ -1173,10 +1175,9 @@ function sliten(g, i, dt, fram) {                          // bakom kocken ritas
 function drawFloor(s, dt) {
   const g = s.g, i = s.i, have = M().bowl[i], w = men[i], t = DISH[S.cur][i][1]; if (!w) return; if (w.hot > 0) w.hot -= dt;
   const c = cups[i] ??= { b: 0 }; c.b = Math.max(0, c.b - dt * 3.2); const r = have / capB(), n = bitar(have), q = Math.sin(c.b * PI) * .06;
-  sliten(g, i, dt, false); g.save(); g.translate(KX, KY + 2); g.scale(1 + q, 1 - q); cell(g, pic('skap'), n, 7, -25, -61.5, 50, 64); g.restore(); if (r > 1.35) stack(g, TOPS, r > 2.6 ? 3 : r > 1.9 ? 2 : 1);      // överfullt: ballongen hinner inte
+  sliten(g, i, dt, false); g.save(); g.translate(KX, KY + 2); g.scale(1 + q, 1 - q); cell(g, pic('skap'), n, 7, -25, -61.5, 50, 64); g.restore();       // överfullt: ballongen hinner inte
   if (closed(M(), i)) ; else if (t === 'gryta') steam(g, i, 347, 88); else if (t === 'fritos') steam(g, i, 347, 90); else if (t === 'ugn') steam(g, i, 356, 68);
-  if (topp(i, S.cur, M()) > 1) { const im = pic('v_' + till(i)), z = 24 + Math.sin(clock * 2.2) * .8; if (ok(im)) g.drawImage(im, 264 - z / 2, 88 - z / 2, z, z); }
-  if (!closed(M(), i)) chef(g, i, w); sliten(g, i, dt, true); flying(g, i); if (order?.gh && order.i === i) { const im = pic('v_spoke'), y = 74 + Math.sin(clock * 3) * 4; if (ok(im)) { g.globalAlpha = .92; g.drawImage(im, 262, y - 26, 52, 52); g.globalAlpha = 1; } } critter(g, i); tint(g, LH, 0); pill(g, have / pris1(), KX, 173.6, r, i, 28.8);
+  if (!closed(M(), i)) chef(g, i, w); sliten(g, i, dt, true); flying(g, i); if (order?.gh && order.i === i) { const im = pic('v_spoke'), y = 74 + Math.sin(clock * 3) * 4; if (ok(im)) { g.globalAlpha = .92; g.drawImage(im, 262, y - 26, 52, 52); g.globalAlpha = 1; } } critter(g, i); tint(g, LH, 0); pill(g, have / pris1(), KX, 173.6, have / Math.max(capB() * 2.5, make(i) * tripT(S.cur, M()) * 3), i, 28.8);
 }
 /* Torget: värden i luckan, lådorna på disken och kön */
 const FEET = 163.5;
@@ -1188,8 +1189,15 @@ function sweat(g, x, y) { for (let k = 0; k < 4; k++) { const u = mod(clock * 1.
 const SAK = {}, BAS = { kassa: .831, lampa: .961, te: .831, klocka: .799, katt: .961, ingefara: .799, eldflugor: .968, t_cream: .95, t_basil: .95, t_ketchup: .95, t_parm: .95, t_bacon: .95, t_lemon: .95 };        // SAK = hur länge varje sak hoppar till, BAS = var den står i sin bild
 const sak = (g, n, x, y, w, bas, hop_ = 0, rot = 0) => { const im = pic(n); if (!ok(im)) return; const h = w * im.naturalHeight / im.naturalWidth; g.save(); g.translate(x, y - hop_); if (rot) g.rotate(rot); g.drawImage(im, -w / 2, -h * bas, w, h); g.restore(); }, skutt = (k, h = 5) => SAK[k] > 0 ? Math.abs(Math.sin(SAK[k] * 9)) * h * Math.min(1, SAK[k] * 3) : 0;
 const HX = n => n > 1 ? [236, 259] : [247], onWall = q => q.tmp.filter(k => k !== 'drake');
+function dagens(g, q) {                                    // skylten visar gästerna vad som serveras i dag: rätten och dess tillbehör
+  const T = q.tmp.filter(k => k.startsWith('t_')); if (!T.length) return false; const im = pic('x_skylt'); if (!ok(im)) return true; const X = 270, w = 80, h = w * im.naturalHeight / im.naturalWidth, Y = 45, my = Y + h * .635; g.drawImage(im, X - w / 2, Y, w, h);
+  const P = T.map(k => { let i = q.f.length - 1; while (i >= 0 && till(i) !== k) i--; return [i, k]; }).filter(v => v[0] >= 0), bild = (n, x, z) => { const b = pic(n); if (!ok(b)) return; const k = z / Math.max(b.naturalWidth, b.naturalHeight), W = b.naturalWidth * k, H = b.naturalHeight * k; g.drawImage(b, x - W / 2, my - H / 2, W, H); }, plus = x => { g.fillStyle = '#ffe27a'; g.fillRect(x - 3, my - .9, 6, 1.8); g.fillRect(x - .9, my - 3, 1.8, 6); };
+  if (P.length === 1) { g.font = "400 10.5px Caprasimo,ui-rounded,sans-serif"; g.textAlign = 'center'; g.fillStyle = '#fff3d8'; g.fillText('Today', X - 19, my + 3.6); bild(`d${S.cur}_${P[0][0]}`, X + 8, 17); plus(X + 19); bild('v_' + P[0][1], X + 29, 16); g.textAlign = 'left'; }
+  else P.slice(0, 2).forEach(([i, k], n) => { const x = X + (n ? 18 : -18); bild(`d${S.cur}_${i}`, x - 8, 15); plus(x); bild('v_' + k, x + 8, 14); });
+  return true;
+}
 function shelfWall(g, q) {                                 // bakom kön
-  const L = onWall(q), im = pic('i_hylla'); if (!L.length) return; if (ok(im)) g.drawImage(im, 219, 84, 56, 10.9);
+  if (dagens(g, q)) return; const L = onWall(q), im = pic('i_hylla'); if (!L.length) return; if (ok(im)) g.drawImage(im, 219, 84, 56, 10.9);
   L.forEach((k, j) => {
     const x = HX(L.length)[j], y = 86.6, ring = k === 'klocka' && order && order.T - order.t < 1.4, dark_ = Math.max(KE * .55, NA); if (k === 'eldflugor' && dark_ > .05) { g.globalAlpha = dark_ * .8; g.drawImage(glimt, x - 24, y - 36, 48, 48); g.globalAlpha = 1; }
     sak(g, 'v_' + k, x, y, 26, BAS[k], skutt(k), ring ? Math.sin(clock * 24) * .13 : 0);
@@ -1234,7 +1242,7 @@ function drawBase(s, dt) {
   }
   const sb = s.spy ??= s.el.querySelector('#spy'); if (sb.hidden === !!spy) sb.hidden = !spy; if (spy) sb.style.left = `calc(${(spy.x - 19).toFixed(1)}*var(--u))`;
   for (const c of CH) if (c.st === 1 && c.h < CHL + 190) { g.globalAlpha = .9 * (1 - (c.h - CHL) / 190); shade(g, mix(69, CHX, smooth(clamp((CHL + 300 - c.h) / 300, 0, 1))), 166, 10 + (c.h - CHL) * .05); g.globalAlpha = 1; }
-  drawMoped(g); flying(g, 'desk'); critter(g, 'base'); g.save(); g.beginPath(); g.rect(0, 0, 390, GH); g.rect(100, 56, 119, 50.5); g.clip('evenodd'); tint(g, GH, 1); g.restore(); headlight(g); if (m === 2) torch(g); if (m === 1) cabin(g); pill(g, q.desk / pris1(), 163, 129, Math.min(1, r / 7), 'b'); chat(g); wish(g); for (const p of parts) { g.globalAlpha = Math.min(1, p.t * 2.5); g.font = "400 18px Caprasimo,ui-rounded,sans-serif"; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 4.8; g.strokeStyle = '#432966'; g.strokeText(p.txt, p.x, p.y); g.fillStyle = '#ffe27a'; g.fillText(p.txt, p.x, p.y); g.globalAlpha = 1; }
+  drawMoped(g); flying(g, 'desk'); critter(g, 'base'); g.save(); g.beginPath(); g.rect(0, 0, 390, GH); g.rect(100, 56, 119, 50.5); g.clip('evenodd'); tint(g, GH, 1); g.restore(); headlight(g); if (m === 2) torch(g); if (m === 1) cabin(g); pill(g, q.desk / pris1(), 163, 129, q.desk / Math.max(capB() * 2.5, capD() * 7.5), 'b'); chat(g); wish(g); for (const p of parts) { g.globalAlpha = Math.min(1, p.t * 2.5); g.font = "400 18px Caprasimo,ui-rounded,sans-serif"; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 4.8; g.strokeStyle = '#432966'; g.strokeText(p.txt, p.x, p.y); g.fillStyle = '#ffe27a'; g.fillText(p.txt, p.x, p.y); g.globalAlpha = 1; }
 }
 /* Djuren: ett i taget dyker upp vid torget eller på en fönsterhylla. Trycker man på dem händer något, och man får några mynt */
 const ZOO = { mas: { s: 'aMasS', f: 'aMasF', z: .86 }, duva: { s: 'aDuvS', f: 'aDuvF', z: .74 }, krabba: { s: 'aKrab', z: .86 }, katt: { s: 'aKatt', z: 1.04 }, fisk: { s: 'aFisk', z: .70 } }, VISIT = [['katt', 'duva', 'duva'], ['mas', 'fisk', 'mas'], ['krabba', 'mas', 'krabba']], PERCH = [[[163, 47], [49, 82]], [[163, 47], [108, 150]], [[163, 47], [104, 163]]];        // den första platsen är alltid ledig, de andra bara när ballongen är uppe
@@ -1308,14 +1316,14 @@ world.addEventListener('click', e => {
   if (s.type !== 'base') return; if (order?.g && order.n < order.need && Math.abs(order.g.x - x) < 20 && y > 32 && y < 176) { goOrder(); snd.plop(order.g.k % 5); return; } { const q = M(); if (q.tl.burk && Math.abs(x - JX) < 18 && y > 70 && y < 112) return emptyJar(s.el); if (q.tl.kassa && x > 106 && x < 130 && y > 84 && y < 110) { SAK.kassa = .5; snd.cash(); return; } if (y > 56 && y < 94 && x > 222 && x < 273 && tapShelf(q, x)) return; } if (Math.abs(x - 50) < 42 && y < 178) { dipV += 70; snd.plop(1); return; } if (x > 116 && x < 211 && y > 40 && y < 106) { joy = Math.max(joy, 1); C.hand = .8; snd.plop(2); return; } const p = G.filter(v => !v.crit && !v.out).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0]; if (p && Math.abs(p.x - x) < 17 && y > 76 && y < 176) { p.hop = .7; talk = { p, txt: LINES[Math.random() * LINES.length | 0], t: 2 }; snd.plop(p.k % 5); }
 });
 /* Få och lugna effekter */
-const SHELF = [0, 1, 2, 3, 4, 5].map(k => [48 + (k % 2 ? -34.3 : 34.3), -(9.3 + (k >> 1) * 9.7) * 1.1]), boxes = p => p <= 0 ? 0 : Math.min(6, Math.ceil(p * 6 - .001));        // lådornas platser på korgens sidor
+const SHELF = [0, 1, 2, 3, 4, 5].map(k => [48 + (k % 2 ? -34.3 : 34.3), -(9.3 + (k >> 1) * 9.7) * 1.1]), boxes = p => p <= 0 ? 0 : Math.min(4, Math.ceil(p * 4 - .001));        // lådornas platser på korgens sidor
 let parts = [], bump = 0, dip = 0, dipV = 0;
 const later_ = (sec, f) => setTimeout(f, sec * 1000 / (rush > 0 ? 2 : 1));        // korgens gungning och ljudet kommer precis när lådan landar
 const hop = (at, x0, y0, x1, y1, h, d, wait, z, to, fr) => hops.push({ at, x0, y0, x1, y1, h, d, t: -wait, z, to, fr });
 const seen = i => !document.hidden && segs.some(s => s.type === 'floor' && s.i === i && s.on), low = () => !document.hidden && segs.at(-1)?.on;
 const fx = {
-  drop(i, sp) { if (seen(i)) { const a = bitar(M().bowl[i]), n = clamp(bitar(M().bowl[i] + men[i].load) - a, 1, 2); for (let k = 0; k < n; k++) { const [x, y] = SKAP(Math.min(5, a + k)); hop(i, DROP - 21, 122 - k * 12, x, y, 12, .30, .06 + k * .09, .8); } if (sp) { hops.at(-1).sp = true; const s = segs.find(v => v.type === 'floor' && v.i === i); if (s) pop(s.el, KX - 9, 84, 'x' + fmt(sp)); } } setTimeout(() => { if (cups[i]) cups[i].b = 1; }, 380 / (rush > 0 ? 2.5 : 1)); },
-  lift(i) { const c = capB(), a = boxes(B.load / c); balG = boxes((B.load + B.take) / c); if (seen(i)) { const n = clamp(balG - a, B.take > 0 ? 1 : 0, 6), h = bitar(M().bowl[i]); for (let k = 0; k < n; k++) { const [x, y] = SHELF[Math.min(5, a + k)], far = x < 48, [X, Y] = SKAP(clamp(h - 1 - k, 0, 5)); hop(i, X, Y, x, 124 + y, far ? 40 : 18, far ? .66 : .48, k * .11, .8, a + k < balG ? 'bal' : ''); later_((far ? .64 : .46) + k * .11, () => { dipV -= 30; snd.plop(k); }); } } },
+  drop(i, sp) { if (seen(i)) { const a = bitar(M().bowl[i]), n = clamp(bitar(M().bowl[i] + men[i].load) - a, 1, 1); for (let k = 0; k < n; k++) { const [x, y] = SKAP(Math.min(2, a + k)); hop(i, DROP - 21, 122 - k * 12, x, y, 12, .30, .06 + k * .09, .8); } if (sp) { hops.at(-1).sp = true; const s = segs.find(v => v.type === 'floor' && v.i === i); if (s) pop(s.el, KX - 9, 84, 'x' + fmt(sp)); } } setTimeout(() => { if (cups[i]) cups[i].b = 1; }, 380 / (rush > 0 ? 2.5 : 1)); },
+  lift(i) { const c = capB(), a = boxes(B.load / c); balG = boxes((B.load + B.take) / c); if (seen(i)) { const n = clamp(balG - a, B.take > 0 ? 1 : 0, 6), h = bitar(M().bowl[i]); for (let k = 0; k < n; k++) { const [x, y] = SHELF[Math.min(3, a + k)], far = x < 48, [X, Y] = SKAP(clamp(h - 1 - k, 0, 2)); hop(i, X, Y, x, 124 + y, far ? 40 : 18, far ? .66 : .48, k * .11, .8, a + k < balG ? 'bal' : ''); later_((far ? .64 : .46) + k * .11, () => { dipV -= 30; snd.plop(k); }); } } },
   open() { if (low()) crunch(.26, .045, 620); },
   soft() { if (low()) { hop('desk', CHX, 160, 184, 100, 30, .62, .10, .84); later_(.72, () => snd.plop(2)); } },
   land() { if (low() && B.load > 0) { const q = M(), n = clamp(boxes(B.load / capB()), 1, 6), D = DISK.length; deskO = bitar(q.desk, D); deskG = Math.min(D, deskO + n); const fri = deskG - deskO; for (let k = 0; k < n; k++) { const [x, y] = SHELF[n - 1 - k], [X, Y] = DISK[Math.min(D - 1, deskO + k)], ny = k < fri; hop('desk', x, 165 + y, X, Y, x < 48 ? 34 : 20, .60, k * .11, .8, ny ? 'desk' : '', 'bal'); later_(k * .11, () => { dipV += 24; }); later_(.60 + k * .11, () => snd.plop(k + 1)); } } },
@@ -1409,7 +1417,7 @@ function ui() {
       setT(r.b, 'Lv ' + n); setT(r.v, ger(r.k, m)); setT(r.c, fmt(c)); r.btn.classList.toggle('gold', can);
       r.btn.classList.toggle('tip', can && (tr ? jam === r.k : r.k === 0 && q.f[0] === 1 && q.f.length === 1 && !S.cur)); r.btn.setAttribute('aria-label', `${nameOf(r.k)}, level ${n}. Raise it for ${fmt(c)} coins`);
     }
-    if (s.rate) { const tb = s.el.querySelector('.till'), tv = topp(s.i, S.cur, q) > 1; if (tb.hidden === tv) { tb.hidden = !tv; if (tv) tb.src = `img/v_${till(s.i)}.webp`; } s.el.classList.toggle('gammal', niv(q.f[s.i]) < 7 && !q.fin[finOf(s.i)]?.ok); setT(s.rate, fmt(make(s.i) * 60 / pris1()) + '/min'); const x = rareUp(S.cur, q, s.i); s.boost.hidden = x === 1 && !tv; setT(s.boost, tv ? '×2' : '+' + pct(x - 1)); const on = order?.i === s.i && (order.n < order.need || order.t > 0); s.el.classList.toggle('ord', !!on); if (on) [...s.ov.querySelectorAll('.dots i')].forEach((e, k) => { e.classList.toggle('on', k < order.n); e.hidden = k >= order.need; }); if (on) { const e = s.ov.querySelector('.gor'); e.hidden = order.n >= order.need; if (!e.hidden) setT(e, todo()); portrait(s.ov.querySelector('.vem'), order.g.k); } }
+    if (s.rate) { const tb = s.el.querySelector('.till'), tv = topp(s.i, S.cur, q) > 1; if (tb.hidden === tv) { tb.hidden = !tv; if (tv) tb.src = `img/v_${till(s.i)}.webp`; } s.el.classList.toggle('gammal', niv(q.f[s.i]) < 5 && !q.fin[finOf(s.i)]?.ok); setT(s.rate, fmt(make(s.i) * 60 / pris1()) + '/min'); const x = rareUp(S.cur, q, s.i); s.boost.hidden = x === 1 && !tv; setT(s.boost, tv ? '×2' : '+' + pct(x - 1)); const on = order?.i === s.i && (order.n < order.need || order.t > 0); s.el.classList.toggle('ord', !!on); if (on) [...s.ov.querySelectorAll('.dots i')].forEach((e, k) => { e.classList.toggle('on', k < order.n); e.hidden = k >= order.need; }); if (on) { const e = s.ov.querySelector('.gor'); e.hidden = order.n >= order.need; if (!e.hidden) setT(e, todo()); portrait(s.ov.querySelector('.vem'), order.g.k); } }
     if (s.fin >= 0) { const r = q.fin[s.fin], sh = closed(q, s.i); s.el.classList.toggle('shut', sh); if (sh) setT(s.el.querySelector('.tid'), hm(left(r))); s.ren.hidden = r.ok || sh; if (!s.ren.hidden) { setT(s.ren.lastElementChild, 'Renovate ' + dur(finMin(s.fin))); s.ren.classList.toggle('gold', S.coins >= finPrice(s.i)); } const e = s.el.querySelector('.skd'), h = r.ok ? '<i></i>'.repeat(r.sp) + '<i class="no"></i>'.repeat(3 - r.sp) : ''; if (e.dataset.h !== h) { e.dataset.h = h; e.innerHTML = h; } }
     if (s.btn) { const c = openCost(); setT(s.btn.querySelector('.co'), fmt(c)); s.btn.classList.toggle('gold', c <= S.coins); }
   }
@@ -1514,7 +1522,7 @@ async function kod() {
   on('#kGo', async () => { let d; try { d = await franKod($('#kIn').value); } catch (e) { return setT($('#kFel'), 'That code does not work. Copy the whole code and try again.'); }
     show(`<h2>Load this game?</h2><p>The code has <b>${d.m[0].f.length} floors</b> and is on <b>day ${Math.max(1, d.m[0].day?.n | 0)}</b>. It replaces the game on this phone.</p><button class="big" id="kJa">Yes, load it</button><button class="big alt" id="dClose">No, keep mine</button>`); on('#dClose', shut); on('#kJa', () => { shut(); closeMarket(); load(d); save(true); toast('Welcome back!', 'Your game is loaded'); }); });
 }
-const VERSION = 50, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
+const VERSION = 53, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
 async function flytta() {                                  // gäster på den gamla länken får med sig sitt spel till den nya
   let k = ''; if (S.life > 60) try { k = '#' + await tillKod(); } catch (e) { } if (dlg.open) shut(); show(`<h2>We have moved!</h2><p>Your phone can't save the game on this page. The new page saves it, and fills your whole screen.</p><a class="big gold" id="dFly" href="${SAJT + k}" target="_blank" rel="noopener">${k ? 'Take my game there' : 'Play there'}</a>${k ? '<button class="big alt" id="dClose">Later</button>' : ''}`); on('#dClose', shut);
 }
@@ -1571,10 +1579,8 @@ function shelf(k) {                                        // varorna på bordet
       : SECRETS.map(w => q.rec[w[0]] ? it('s', w, q.sec[w[0]] ? 'Yours ✓' : '') : `<button class="it dold" data-k="x"><img src="img/nd.webp" alt=""><span class="lapp"><b>???</b></span></button>`).join('');
 }
 const later2 = (ms, f) => setTimeout(() => nmOpen && f(), ms), talkTo = t => { const e = $('#tal'); e.classList.remove('on'); void e.offsetWidth; setT(e, t); e.classList.add('on'); };
-const stangd = k => S.cur ? 0 : k === 1 ? Math.max(0, S.nk < 2 ? 1 : 0) : k === 3 ? S.nk < 2 ? 2 : S.nk < 4 ? 1 : 0 : 0;        // hur många nätter till innan ståndet öppnar
-function skyltar() { for (const [c, k, n] of [['b', 1, 'Tools'], ['e', 3, 'Flavors']]) { const e = $('.hus.' + c), d = stangd(k); e.classList.toggle('snart', !!d); setT(e.querySelector('span'), d ? d > 1 ? 'Opens soon' : 'Opens tomorrow' : n); } }
 function openMarket() {                                    // från tornet till marknaden: tonar över och glider in
-  if (nmOpen || !M().day.nt) return; marketPics(); [...TOOLS, ...SECRETS].forEach(w => pic('v_' + w[0])); nmOpen = true; shop = -1; pan = panS = PANS; panV = 0; panG = grip = null; nmEl.className = (cloudy ? 'direkt' : '') + (S.hus < 2 ? ' stangt' : ''); setT($('.hus.c span'), S.hus < 2 ? 'Floor ' + CFG.night.hus : '???'); $('.hus.c').setAttribute('aria-label', S.hus < 2 ? `Closed. Opens at floor ${CFG.night.hus} in Old Town` : 'The mysterious shop'); if (cloudy) later2(1250, () => nmEl.classList.remove('direkt')); if (S.hus === 1) later2(cloudy ? 1300 : 1100, wake); $('#butik').hidden = true; setT($('#nmT'), 'Night Market'); skyltar();
+  if (nmOpen || !M().day.nt) return; marketPics(); [...TOOLS, ...SECRETS].forEach(w => pic('v_' + w[0])); nmOpen = true; shop = -1; pan = panS = PANS; panV = 0; panG = grip = null; nmEl.className = (cloudy ? 'direkt' : '') + (S.hus < 2 ? ' stangt' : ''); setT($('.hus.c span'), S.hus < 2 ? 'Floor ' + CFG.night.hus : '???'); $('.hus.c').setAttribute('aria-label', S.hus < 2 ? `Closed. Opens at floor ${CFG.night.hus} in Old Town` : 'The mysterious shop'); if (cloudy) later2(1250, () => nmEl.classList.remove('direkt')); if (S.hus === 1) later2(cloudy ? 1300 : 1100, wake); $('#butik').hidden = true; setT($('#nmT'), 'Night Market');
   folk = [3, 9, 1, 12, 6, 7, 11, 13].map((k, j) => walker(k, ['a2', 'k', 'r2', 'b2', 'r4', 'm2', 'p1', 'w'][j])); folk.push({ ...walker('katt', 'r3'), katt: true });
   nmEl.hidden = false; sizeMarket(); void nmEl.offsetWidth; nmEl.classList.add('on'); if (ac && !cloudy) harpAt = ac.currentTime + HARP; marketUi(); ui(); drawMarket(0); nmEl.focus({ preventScroll: true });
 }
@@ -1607,7 +1613,7 @@ function paintFly(g, im, C, W, H, q, { on, o, mist, turn }) {       // on = moln
 }
 function closeMarket() { if (!nmOpen) return; nmOpen = false; nmEl.classList.remove('on'); setTimeout(() => { if (!nmOpen) { nmEl.hidden = true; nmEl.className = ''; $('#varor .grid').innerHTML = ''; } }, 520); ui(); }
 function enterShop(k) {                                    // zooma in på huset
-  if (shop >= 0 || !nmOpen) return; if (stangd(k)) { const e = $('.hus.' + 'abce'[[0, 1, 2, 3][k]]); e.classList.remove('nej'); void e.offsetWidth; e.classList.add('nej'); snd.no(); return toast('Not open yet', stangd(k) > 1 ? 'Come back in two nights' : 'Come back tomorrow night'); } if (k === 2 && S.hus < 2) { const e = $('.hus.c'); e.classList.remove('nej'); void e.offsetWidth; e.classList.add('nej'); snd.no(); return toast('Nobody home yet', `Reach floor ${CFG.night.hus} in Old Town`); } shop = k; const b = $('#butik'), g = $('#varor .grid'); stand = { k, joy: 0, };
+  if (shop >= 0 || !nmOpen) return; if (k === 2 && S.hus < 2) { const e = $('.hus.c'); e.classList.remove('nej'); void e.offsetWidth; e.classList.add('nej'); snd.no(); return toast('Nobody home yet', `Reach floor ${CFG.night.hus} in Old Town`); } shop = k; const b = $('#butik'), g = $('#varor .grid'); stand = { k, joy: 0, };
   b.className = 'k' + k; g.innerHTML = shelf(k); g.classList.toggle('tre', k === 3 || k === 1 && g.children.length > 4); b.hidden = false; $('#varor').scrollTop = 0; panG = null; pan = panS; panV = 0; { const [ox, oy] = [[9, 79], [77, 71], [37, 50], [214, 78]][k]; $('#by').style.transformOrigin = `${(ox - panS / 3.9).toFixed(1)}% ${oy}%`; } void b.offsetWidth; nmEl.classList.add('inne'); setT($('#nmT'), SHOPS[k][0]); $('#nmX').setAttribute('aria-label', 'Back to the Night Market'); snd.whoosh(1); marketUi(); drawMarket(0);
   const L = SHOPS[k][1], none = k === 2 && !Object.keys(M().rec).length; later2(650, () => shop === k && talkTo(none ? L[1] : L[Math.random() * L.length | 0]));
 }
@@ -1727,7 +1733,7 @@ function clean(d) {                                        // en sparning kan va
   r.hus = [1, 2].includes(r.hus) ? r.hus : r.m[0].f.length >= CFG.night.hus || r.m[0].p > 0 || r.m.some(q => q && Object.keys(q.sec).length) ? 1 : 0;
   if (d && d.ek !== 2) { const was = (n, g) => g ** (n - 1 - Math.floor(n / 100)) * 1.18 ** Math.floor(n / 100), to = (n, g, h) => { let k = 1; while (k < 999 && lv(k, h) < was(n, g) * .999) k++; return k; }; for (const q of r.m) if (q) { q.f = q.f.map(n => to(n, 1.05, CFG.step)); q.a = to(q.a, 1.10, CFG.bal.step); q.b = to(q.b, 1.10, CFG.desk.step); } }
   r.bagT = d ? Number.isFinite(d.bagT) ? clamp(Math.floor(d.bagT), 0, 4) : d.tut < 9 ? 0 : 3 : 0; if (r.bagT === 2) r.bagT = 4; r.bh = d ? Math.max(0, Math.floor(num(d.bh, 0))) : 0;
-  r.pv = Math.floor(num(d?.pv, 0)); r.nk = d ? Number.isFinite(d.nk) ? clamp(Math.floor(d.nk), 0, 9) : d.tut < 9 || r.m[0].day.n < 2 ? 0 : 9 : 0; r.wk = d ? clamp(Math.floor(num(d.wk, 0)), 0, 9) : 0; r.fk = d ? clamp(Math.floor(num(d.fk, 0)), 0, 9) : 0; if (r.nk === 9 && r.fk < 9) { if (Object.keys(r.m[0].pan).length || r.m[0].p) r.fk = 9; else r.nk = 4; }
+  r.pv = Math.floor(num(d?.pv, 0)); r.nk = d ? Number.isFinite(d.nk) ? clamp(Math.floor(d.nk), 0, 9) : d.tut < 9 || r.m[0].day.n < 2 ? 0 : 9 : 0; r.wk = d ? clamp(Math.floor(num(d.wk, 0)), 0, 9) : 0; r.fk = d ? clamp(Math.floor(num(d.fk, 0)), 0, 9) : 0; if (r.nk > 1) r.nk = 9;
   r.tut = d ? Number.isFinite(d.tut) ? clamp(Math.floor(d.tut), 0, 9) : 9 : 0;
   r.ek = 2;                                                // vilken sorts nivåer sparningen har
   r.cur = r.m[r.cur | 0] ? r.cur | 0 : 0; return r;
@@ -1780,14 +1786,12 @@ const plats_ = (e, r) => {                                 // hamnar rutan ovanp
 const varor = () => [...document.querySelectorAll('#varor .it')].filter(e => e.offsetParent && !e.classList.contains('own') && !e.classList.contains('rad')), billig = () => varor().sort((a, b) => cost(a.dataset.k, a.dataset.id) - cost(b.dataset.k, b.dataset.id))[0], hus_ = k => $('.hus.' + k), skylt = k => { const a = hus_(k).getBoundingClientRect(), b = hus_(k).querySelector('b').getBoundingClientRect(), l = Math.min(a.left, b.left), t = Math.min(a.top, b.top); return { left: l, top: t, width: Math.max(a.right, b.right) - l, height: Math.max(a.bottom, b.bottom) - t }; }, rad_ = () => { const e = billig(); if (e) S.coins = Math.max(S.coins, cost(e.dataset.k, e.dataset.id)); };        // piloten ser till att man har råd med den billigaste
 function lektion() {                                       // vilken lektion som gäller just nu räknas ut från läget, så att det blir rätt även om man stänger av mitt i
   const q = M(); if (learn() || moving || cloudy || dlg.open) return null;
-  if (S.nk < 9 && !S.cur) { if (!q.day.nt) { if (S.nk & 1) S.nk++; } else { const natt = true, tl = Object.keys(q.tl).length, pan = Object.keys(q.pan).length, back = { k: 'back', natt, t: 'First, go back to the market.', at: () => $('#nmX') };
-    if (S.nk === 5 && pan) { S.nk = S.fk = 9; return null; } if (S.nk === 3 && tl) return null;
-    if (!nmOpen) return !$('#kvall').hidden && nightT > 1.5 ? { k: 'go', natt, t: S.nk < 2 ? 'The day is over! Now the Night Market is open. Tap to visit it!' : 'A new stall is open in the Night Market tonight! Tap to visit it.', at: () => $('#goMarket') } : null; if (!(S.nk & 1)) { S.nk++; skyltar(); }
-    if (S.nk === 1) return q.next.length ? { k: 'dag', natt, t: 'Great choice! Come back every night. Now tap to open for a new day!', at: () => $('#nmDay') } : shop === 0 ? { k: 'treat', natt, t: 'A topping makes a dish pay double for one day. Pick one for tomorrow!', go: () => varor().forEach(e => { S.coins = Math.max(S.coins, cost(e.dataset.k, e.dataset.id)); }), all: varor } : { k: 'a', natt, t: 'Welcome to the Night Market! Tap the Treats stall.', go: () => panTo(-74, .8), at: () => hus_('a'), all: () => [skylt('a')] };
-    if (S.nk === 3) return shop === 1 ? { k: 'tool', natt, t: 'Tools are ours forever! Buy your first one.', go: rad_, at: synlig, all: varor } : shop < 0 ? { k: 'b', natt, t: 'The old carpenter is here! Tap his Tools shop.', go: () => panTo(44, .9), at: () => hus_('b'), all: () => [skylt('b')] } : back;
-    return shop === 3 ? { k: 'flav', natt, t: 'Flavors make our food better, forever. Buy your first one!', go: rad_, at: synlig, all: varor } : shop < 0 ? { k: 'e', natt, t: 'See the light on the pier? Tap the Flavors stall!', go: () => panTo(PANX, 1.3), at: () => hus_('e'), all: () => [skylt('e')] } : back; } }
-  if (S.wk < 9 && !q.day.nt && !nmOpen) { if (S.wk === 2) { if (order && order.n >= order.need) { order = null; orderIn = nextOrder(); } return kurT < 2.2 ? { k: 'paus' } : { k: 'tack', t: 'Yummy! Happy guests pay a bonus. Watch for more thought bubbles!', info: true, look: () => [segs.at(-1).el, 218, 60, 170, 110] }; }
-    if (order && order.n < order.need) return { k: 'vill', t: `This guest wants ${DISH[S.cur][order.i][0].toLowerCase()}! Tap the golden stove ${order.need > 1 ? order.need + ' times' : ''} to get a bonus.`.replace('  ', ' '), at: () => segs.find(v => v.type === 'floor' && v.i === order.i)?.ov, all: () => [[floorEl(order.i), 204, 4, 184, 149]], med: () => [segs.at(-1).el, clamp(order.g.x - 22, 0, 344), 36, 44, 134] }; }
+  if (S.nk < 9 && !S.cur) { if (!q.day.nt) { if (S.nk) S.nk = 9; } else { const natt = true;
+    if (!nmOpen) return !$('#kvall').hidden && nightT > 1.5 ? { k: 'go', natt, t: 'The day is over! Now the Night Market is open. Tap to visit it!', at: () => $('#goMarket') } : null; S.nk = 1;
+    if (q.next.length) return { k: 'mer', natt, info: true, t: 'Great choice! There is more to explore here. Look around, and open a new day when you are ready.', look: () => $('#nmX'), slut: () => { S.nk = 9; } };
+    return shop === 0 ? { k: 'treat', natt, t: 'A topping makes a dish pay double for one day. Pick one for tomorrow!', go: () => varor().forEach(e => { S.coins = Math.max(S.coins, cost(e.dataset.k, e.dataset.id)); }), all: varor } : { k: 'a', natt, t: 'Welcome to the Night Market! Tap the Treats stall.', go: () => panTo(-74, .8), at: () => hus_('a'), all: () => [skylt('a')] }; } }
+  if (S.wk < 9 && !q.day.nt && !nmOpen) { if (S.wk === 2) { S.wk = 9; return null; }
+    if (order && order.n < order.need) return { k: 'vill', t: `This guest wants ${DISH[S.cur][order.i][0].toLowerCase()}! Tap the golden stove ${order.need > 1 ? order.need + ' times' : ''}. Happy guests pay a bonus!`.replace(' .', '.'), at: () => segs.find(v => v.type === 'floor' && v.i === order.i)?.ov, all: () => [[floorEl(order.i), 204, 4, 184, 149]], med: () => [segs.at(-1).el, clamp(order.g.x - 22, 0, 344), 36, 44, 134] }; }
   return null;
 }
 function kurs(dt, e, a) {
