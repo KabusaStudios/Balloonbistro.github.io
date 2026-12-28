@@ -128,11 +128,11 @@ h2,p{margin:0}
 .skymt #tut.kort{top:calc(var(--st) + 160px)}
 #side{transition:top .25s}.pratar #side{top:calc(var(--st) + 172px)}.tut.pratar #side{top:calc(var(--st) + 216px)}.skymt.pratar #side{top:calc(var(--st) + 246px)}.skymt #side{top:calc(var(--st) + 136px)}
 #pil{position:absolute;z-index:8;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .2s}#pil.on{opacity:1}
-#pil img{position:absolute;left:-25.6px;top:-63.4px;width:52.4px;height:64px;transform-origin:25.6px 63.4px;filter:drop-shadow(0 4px 4px #1a114573);animation:hand 1.5s infinite cubic-bezier(.45,0,.3,1)}#pil:not(.fram) img{animation:none}
+#pil .p{position:absolute;left:-19px;top:-40px;width:38px;height:41.6px;transform-origin:19px 40px;filter:drop-shadow(0 4px 4px #1a114573);animation:hand 1.5s infinite cubic-bezier(.45,0,.3,1)}#pil:not(.fram) .p{animation:none}
 #pil u{position:absolute;left:-27px;top:-27px;width:54px;height:54px;box-sizing:border-box;border-radius:50%;border:4px solid #ffd257;opacity:0}#pil u+u{border-color:#fff6ea;border-width:3px}#pil.fram u{animation:ring 1.5s infinite ease-out}#pil.fram u+u{animation-name:ring2}
 @keyframes hand{0%,100%{transform:translateY(-15px) rotate(3deg)}30%{transform:translateY(1px) rotate(0) scale(1.05,.93)}38%{transform:none}48%{transform:translateY(0)}72%{transform:translateY(-18px) rotate(-4deg) scale(.98,1.03)}}
-#pil.upp img{animation-name:handu;transform:rotate(180deg)}@keyframes handu{0%,100%{transform:translateY(15px) rotate(177deg)}30%{transform:translateY(-1px) rotate(180deg) scale(1.05,.93)}38%,48%{transform:rotate(180deg)}72%{transform:translateY(18px) rotate(184deg) scale(.98,1.03)}}
-#pil.sid img{animation-name:hands;transform:rotate(90deg)}@keyframes hands{0%,100%{transform:translateX(15px) rotate(93deg)}30%{transform:translateX(-1px) rotate(90deg) scale(1.05,.93)}38%,48%{transform:rotate(90deg)}72%{transform:translateX(18px) rotate(86deg) scale(.98,1.03)}}
+#pil.upp .p{animation-name:handu;transform:rotate(180deg)}@keyframes handu{0%,100%{transform:translateY(15px) rotate(177deg)}30%{transform:translateY(-1px) rotate(180deg) scale(1.05,.93)}38%,48%{transform:rotate(180deg)}72%{transform:translateY(18px) rotate(184deg) scale(.98,1.03)}}
+#pil.sid .p{animation-name:hands;transform:rotate(90deg)}@keyframes hands{0%,100%{transform:translateX(15px) rotate(93deg)}30%{transform:translateX(-1px) rotate(90deg) scale(1.05,.93)}38%,48%{transform:rotate(90deg)}72%{transform:translateX(18px) rotate(86deg) scale(.98,1.03)}}
 @keyframes ring{0%,26%{opacity:0;transform:scale(.25)}32%{opacity:1}72%,100%{opacity:0;transform:scale(1.25)}}@keyframes ring2{0%,34%{opacity:0;transform:scale(.2)}40%{opacity:.9}78%,100%{opacity:0;transform:scale(.95)}}
 #goal.peka{animation:peka .7s infinite alternate ease-in-out}@keyframes peka{to{box-shadow:0 0 0 4px #ffc53a,0 0 18px 4px #ffc53a}}
 .sy{flex:none;width:calc(11.5*var(--u));height:calc(11.5*var(--u));display:block}
@@ -425,7 +425,7 @@ p.hylla.las{grid-column:1/-1;margin:0 0 calc(12*var(--u));padding:calc(9*var(--u
   <footer><b id="nmSum" class="co"></b><button class="big gold" id="nmDay"><i class="gl"></i><span></span></button></footer>
 </section>
 <canvas id="skyn" hidden></canvas>
-<svg id="skum" hidden aria-hidden="true"><path fill="#140a3c" fill-opacity=".82" fill-rule="evenodd"/><path fill="none" stroke="#ffe9b0" stroke-opacity=".55" stroke-width="2"/></svg><div id="tut" role="status"><i></i><p></p><button>Skip</button></div><div id="pil" aria-hidden="true"><u></u><u></u><img src="img/pil.webp" alt=""></div>
+<svg id="skum" hidden aria-hidden="true"><path fill="#140a3c" fill-opacity=".82" fill-rule="evenodd"/><path fill="none" stroke="#ffe9b0" stroke-opacity=".55" stroke-width="2"/></svg><div id="tut" role="status"><i></i><p></p><button>Skip</button></div><div id="pil" aria-hidden="true"><u></u><u></u><svg class="p" viewBox="0 0 64 70"><path d="M32 64 8 36a5 5 0 0 1 4-8h10V9a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v19h10a5 5 0 0 1 4 8z" fill="#e5342f" stroke="#fff6e2" stroke-width="5" stroke-linejoin="round"/></svg></div>
 <p id="say" class="sr" aria-live="polite"></p>
 
 <style>
@@ -1024,7 +1024,7 @@ const wait = n => new Promise(r => { const i = raw(FIGUR.exec(n)?.[1] || n); if 
 const mate = i => (i + 7) % 20, stove = i => { const d = DISH[S.cur][i]; return `s_${d[1]}_${d[2]}`; }, gold = i => `s_${DISH[S.cur][i][1]}_guld`;
 const floorPics = i => { const m = S.cur, h = crew(M().f[i]) > 1 ? mate(i) : i; return [M().fin[finOf(i)]?.ok ? `f${m}_${finOf(i)}` : `r${m}_${i}`, `k${m}_${i}l`, `k${m}_${h}b`, `k${m}_${h}g`, stove(i), gold(i), `d${m}_${i}`]; };
 const roomPic = i => { const m = S.cur, j = finOf(i); return M().fin[j]?.ok ? `f${m}_${j}` : `r${m}_${i}`; };
-const need = () => { const m = S.cur, n = M().f.length; return ['m' + m, 't' + m, 'c' + m, 'b0', 'bv', 'bu', 'bl', 'car', 'h' + m, 'skap', 'last', 'face', 'pil', 'x_lada', 'x_nat', 'x_hink', 'x_plank', 'x_tegel', 'v_salt', ...[['aKatt', 'aDuvS', 'aDuvF'], ['aBat', 'aMasS', 'aMasF', 'aFisk'], ['aAnka', 'aKrab', 'aMasS', 'aMasF', 'fack']][m], ...[0, 1, 2, 3].map(k => 'g' + k + 'a'), ...[0, 1, 2].filter(i => i < n).flatMap(floorPics), ...(n < MAX ? [`d${m}_${n}`] : []), ...(M().day.nt || phase() > .4 ? [`m${m}e`, `t${m}e`, `c${m}e`, ...[0, 1, 2].filter(i => i < n).map(i => roomPic(i) + 'e')] : [])]; };
+const need = () => { const m = S.cur, n = M().f.length; return ['m' + m, 't' + m, 'c' + m, 'b0', 'bv', 'bu', 'bl', 'car', 'h' + m, 'skap', 'last', 'face', 'x_lada', 'x_nat', 'x_hink', 'x_plank', 'x_tegel', 'v_salt', ...[['aKatt', 'aDuvS', 'aDuvF'], ['aBat', 'aMasS', 'aMasF', 'aFisk'], ['aAnka', 'aKrab', 'aMasS', 'aMasF', 'fack']][m], ...[0, 1, 2, 3].map(k => 'g' + k + 'a'), ...[0, 1, 2].filter(i => i < n).flatMap(floorPics), ...(n < MAX ? [`d${m}_${n}`] : []), ...(M().day.nt || phase() > .4 ? [`m${m}e`, `t${m}e`, `c${m}e`, ...[0, 1, 2].filter(i => i < n).map(i => roomPic(i) + 'e')] : [])]; };
 const later = () => { const m = S.cur, n = M().f.length; [...Array.from({ length: 16 }, (_, k) => [`g${k}a`, `g${k}b`, `g${k}c`]).flat(), 'c' + m + 'e', 'm' + m + 'e', 't' + m + 'e', `h${m}p`, 'moln0', 'moln1', 'v_pase', 'x_flagg', 'x_skylt', 'i_hylla', 'i_burk', 'i_klocka', ...Object.keys(M().tl).filter(k => k === 'kassa' || k === 'lampa').map(k => 'v_' + k), ...M().tmp.map(k => 'v_' + k), ...(n > 4 ? ['byg', 'v_sked', 'kr', 'kr0', 'kr1', 'kr2', ...[0, 1, 2, 3].filter(j => n > j * 5 + 4).flatMap(j => [`f${m}_${j}`, `f${m}_${j}e`])] : []), ...M().f.flatMap((_, j) => floorPics(j).slice(1)), ...(n < MAX ? [...(n + 1 < MAX ? [`r${m}_${n + 1}`, `d${m}_${n + 1}`, `k${m}_${n + 1}l`] : []), `r${m}_${n}`, `r${m}_${n}e`, `d${m}_${n}`, `k${m}_${n}l`, `k${m}_${n}b`, `k${m}_${n}g`, stove(n), gold(n)] : [])].forEach(pic); };
 
 /* ================= VÄRLDEN: en bit per våning, torget underst ================= */
@@ -1530,7 +1530,7 @@ async function kod() {
   on('#kGo', async () => { let d; try { d = await franKod($('#kIn').value); } catch (e) { return setT($('#kFel'), 'That code does not work. Copy the whole code and try again.'); }
     show(`<h2>Load this game?</h2><p>The code has <b>${d.m[0].f.length} floors</b> and is on <b>day ${Math.max(1, d.m[0].day?.n | 0)}</b>. It replaces the game on this phone.</p><button class="big" id="kJa">Yes, load it</button><button class="big alt" id="dClose">No, keep mine</button>`); on('#dClose', shut); on('#kJa', () => { shut(); closeMarket(); load(d); save(true); toast('Welcome back!', 'Your game is loaded'); }); });
 }
-const VERSION = 55, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
+const VERSION = 56, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
 async function flytta() {                                  // gäster på den gamla länken får med sig sitt spel till den nya
   let k = ''; if (S.life > 60) try { k = '#' + await tillKod(); } catch (e) { } if (dlg.open) shut(); show(`<h2>We have moved!</h2><p>Your phone can't save the game on this page. The new page saves it, and fills your whole screen.</p><a class="big gold" id="dFly" href="${SAJT + k}" target="_blank" rel="noopener">${k ? 'Take my game there' : 'Play there'}</a>${k ? '<button class="big alt" id="dClose">Later</button>' : ''}`); on('#dClose', shut);
 }
@@ -1835,7 +1835,7 @@ function tutor(dt) {
 const hand = { b: null, t: 0, x: 0, y: 0, X: 0, Y: 0 };
 function point(b, e, side) {                               // pilen pekar på knappen b utan att hamna under pratrutan
   const a = $('#pil');
-  const A = $('#app').getBoundingClientRect(), r = b.getBoundingClientRect(), top = e.getBoundingClientRect().bottom - A.top + 4, low = $('#bar').getBoundingClientRect().top - A.top - 4, H = 55, y = r.top - A.top, y2 = r.bottom - A.top;
+  const A = $('#app').getBoundingClientRect(), r = b.getBoundingClientRect(), top = e.getBoundingClientRect().bottom - A.top + 4, low = $('#bar').getBoundingClientRect().top - A.top - 4, H = 38, y = r.top - A.top, y2 = r.bottom - A.top;
   if (y < top - 4 && seen_ !== b || lar_ && world.contains(b) && (y < top - 4 || y2 > low + 6) && clock - seenT > 1.3) { seen_ = b; seenT = clock; glide(world.scrollTop + (y < top - 4 ? y - top - 14 : y2 - low + 14)); }        // pratrutan får inte täcka det man ska trycka på
   let up = false, Y = y - H - 3; if (y2 < top - e.offsetHeight - 30) { up = true; Y = y2 + 3; } else if (y > low - 8) Y = low - H; else if (Y < top) { up = true; Y = Math.max(top, y2 + 3); }
   const sid = side && !up && y < low - 8, x = sid ? r.right - A.left + 5 : clamp(r.left - A.left + r.width / 2, 28, A.width - 28), Y_ = sid ? y + r.height / 2 : up ? Y - 7 : Y + H + 7;
