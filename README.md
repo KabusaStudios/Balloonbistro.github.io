@@ -1,3 +1,3 @@
 # Balloon Bistro
 
-https://kabusastudios.github.io/balloonbistro/
+https://kabusastudios.github.io/Balloonbistro.github.io/
