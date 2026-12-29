@@ -1563,7 +1563,7 @@ async function kod() {
   on('#kGo', async () => { let d; try { d = await franKod($('#kIn').value); } catch (e) { return setT($('#kFel'), 'That code does not work. Copy the whole code and try again.'); }
     show(`<h2>Load this game?</h2><p>The code has <b>${d.m[0].f.length} floors</b> and is on <b>day ${Math.max(1, d.m[0].day?.n | 0)}</b>. It replaces the game on this phone.</p><button class="big" id="kJa">Yes, load it</button><button class="big alt" id="dClose">No, keep mine</button>`); on('#dClose', shut); on('#kJa', () => { shut(); closeMarket(); load(d); save(true); toast('Welcome back!', 'Your game is loaded'); }); });
 }
-const VERSION = 62, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
+const VERSION = 63, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
 async function flytta() {                                  // gäster på den gamla länken får med sig sitt spel till den nya
   let k = ''; if (S.life > 60) try { k = '#' + await tillKod(); } catch (e) { } if (dlg.open) shut(); show(`<h2>We have moved!</h2><p>Your phone can't save the game on this page. The new page saves it, and fills your whole screen.</p><a class="big gold" id="dFly" href="${SAJT + k}" target="_blank" rel="noopener">${k ? 'Take my game there' : 'Play there'}</a>${k ? '<button class="big alt" id="dClose">Later</button>' : ''}`); on('#dClose', shut);
 }
@@ -1630,7 +1630,7 @@ function wake() {                                          // första gången hu
 }
 /* Flygturen till marknaden: man rusar framåt genom nattmoln på olika djup. Mitt inne i det tätaste diset byts bistron mot marknaden */
 let cloudy = false;
-const FLY = { in: .50, out: .78, n: 62, far: 5.2, fast: 6.4 };
+const FLY = { in: .50, out: .78, n: 46, far: 3.3, fast: 1.9 };
 function travel() {
   if (cloudy || nmOpen || moving || !M().day.nt) return; marketPics(); if (calm.matches) return openMarket(); cloudy = true; const e = $('#skyn'), g = e.getContext('2d'), app = $('#app'), r = app.getBoundingClientRect(), W = r.width, H = r.height, q = Math.min(1.5, window.devicePixelRatio || 1); e.width = W * q; e.height = H * q; e.hidden = false; app.classList.add('fard'); snd.dark(); if (ac) harpAt = ac.currentTime + HARP;
   const born = (c, d) => { const a = rand(0, 2 * PI), z = Math.sqrt(rand(.02, 1)) * 1.25; return Object.assign(c, { x: Math.cos(a) * z, y: Math.sin(a) * z * 1.75, d, k: Math.random() * 3 | 0, s: rand(.75, 1.35), a: rand(.28, 1), f: Math.random() < .5 ? -1 : 1 }); }, C = Array.from({ length: FLY.n }, () => born({}, rand(.5, FLY.far))), im = pic('flyg');
@@ -1638,7 +1638,7 @@ function travel() {
   const go = now => {
     const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; if (!out && t > FLY.in + .10 && ready) { out = t; app.classList.remove('fard'); if (!moving && M().day.nt) openMarket(); }
     const o = out ? (t - out) / FLY.out : 0; if (o >= 1) { e.hidden = true; cloudy = false; return; }
-    paintFly(g, im, C, W, H, q, { on: smooth(t / .20), o, mist: smooth((t - .16) / (FLY.in - .18)) * (1 - smooth((o - .04) / .62)), turn: turn += dt * .34 }); const v = (out ? mix(FLY.fast, 3.0, smooth(o)) : mix(3.2, FLY.fast, smooth(t / FLY.in))) * dt;
+    paintFly(g, im, C, W, H, q, { on: smooth(t / .20), o, mist: smooth((t - .16) / (FLY.in - .18)) * (1 - smooth((o - .04) / .62)), turn: turn += dt * .10 }); const v = (out ? mix(FLY.fast, .9, smooth(o)) : mix(1.1, FLY.fast, smooth(t / FLY.in))) * dt;
     for (const c of C) { c.d -= v; if (c.d < .22 && o < .3) born(c, FLY.far); } requestAnimationFrame(go);
   };
   go(last);
