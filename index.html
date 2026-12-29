@@ -577,7 +577,7 @@ value: Array(20).fill(1),
   open: [0, 150, 1400, 8000, 45e3, 22e4, 8e5, 2e6, 4e6, 7e6, 11e6, 17e6, 25e6, 34e6, 45e6, 6e7, 77e6, 97e6, 12e7, 15e7],
   // ballongen: vad den bär, hur mycket mer per nivå, fart, hur mycket snabbare den kan bli, acceleration, lastning, lossning, vila, pris.
   // på nivåerna i looks flyger den fast gånger snabbare
-  bal: { cap: 52, step: 1.46, v: 72, gain: 1.6, slow: 22, acc: 95, load: .6, dump: .65, rest: .5, stops: 5, fire: [1, 1.45, 2, 2.6, 2.9], cost: 45, p: 3.2, s: 2, a1: .4, a2: .045, looks: [1, 5, 10, 15, 25, 50, 75], fast: 1.05 },
+  bal: { cap: 52, step: 1.46, v: 72, gain: 1.6, slow: 22, acc: 95, load: .6, dump: .65, rest: .5, ner: .8, steg: [.7, 2], fire: [1, 1.45, 2, 2.6, 2.9], cost: 45, p: 3.2, s: 2, a1: .4, a2: .045, looks: [1, 5, 10, 15, 25, 50, 75], fast: 1.05 },
   // disken: vad en gäst köper, hur ofta en gäst får mat
   desk: { cap: 19, step: 1.46, per: 3.6, gain: 1.1, slow: 22, cost: 38, p: 3.2, s: 2, a1: .35, a2: .03 },
   prestige: { floor: 12, more: 3, x: 5 },   // nyinvigning: börja om från våning 1 men tjäna x gånger mer
@@ -701,10 +701,12 @@ const capB = (m = S.cur, q = S.m[m]) => rich(m, q) * CFG.bal.cap * ware(q, 'cap'
 const perD = (m = S.cur, q = S.m[m]) => CFG.desk.per / (1 + CFG.desk.gain * (1 - Math.exp(-(q.b - 1) / CFG.desk.slow))) / ware(q, 'serve');
 const burner = q => Math.max(q.fl || 0, Math.min(CFG.bal.fire.length - 1, Math.floor(q.f.length / 5))), hot = q => CFG.bal.fire[burner(q)], accB = q => CFG.bal.acc * hot(q) ** 1.6, loadB = q => CFG.bal.load / hot(q) ** .6;        // brännaren: starkare vid våning 5, 10, 15 och 20, och den är kvar för alltid
 const flyT = (d, v, a) => d >= v * v / a ? d / v + v / a : 2 * Math.sqrt(d / a);                                                            // tid för en flygsträcka med mjuk start och mjukt stopp
-const tripT = (m, q) => {                                  // hur lång en vanlig tur blir. våningar med mer mat än han orkar bära fyller korgen själva, och då räcker ett stopp
-  const c = CFG.bal, v = vB(m, q), a = accB(q), l = loadB(q), n = q.f.length, k = Math.min(n, 3), top = dist(n - 1), low = dist(0), F = d => flyT(d, v, a), T = c.rest + c.dump + k * l + F(top) + (k > 1 ? (k - 1) * F((top - low) / (k - 1)) : 0) + F(low);
-  const heavy = q.f.map((_, i) => i).filter(i => make(i, m, q) * T * n >= capB(m, q)), h = heavy.length / n; return (h ? h * (c.rest + c.dump + l + 2 * F(heavy.reduce((s, i) => s + dist(i), 0) / heavy.length)) + (1 - h) * T : T) / ware(q, 'fly');
+const TAU = q => clamp(LH / vB(S.cur, q) * CFG.bal.ner, ...CFG.bal.steg);        // så lång tid tar en våning på vägen ner. han saktar in vid varje våning och tar lådorna i farten
+const tripT = (m, q) => {                                  // exakt så lång är en tur: upp till högsta öppna våningen, lasta, ner förbi alla våningar, lossa och vila
+  const c = CFG.bal, v = vB(m, q), a = accB(q); let top = q.f.length - 1; while (top > 0 && closed(q, top)) top--;
+  return (c.rest + c.dump + loadB(q) + flyT(dist(top), v, a) + (top ? (top + .3) * clamp(LH / v * c.ner, ...c.steg) : 0) + flyT(dist(0), v, a)) / ware(q, 'fly');
 };
+const rundT = (i, q) => cycle(i, crew(q.f[i]) - 1) / (ware(q, 'cook') * kvick(q.f[i])), skapMax = (i, m = S.cur, q = S.m[m]) => 2 * make(i, m, q) * (tripT(m, q) + rundT(i, q));        // rundT = kockens runda i sekunder. skapMax = så mycket skåpet rymmer. när ballongen hinner med blir det som mest halvfullt
 const balFlow = (m = S.cur, q = S.m[m]) => Math.min(total(m, q), capB(m, q) * (1 + ups(q).chute) / tripT(m, q));                                                  // så mycket ballongen hinner hämta
 const spec = n => CFG.special.reduce((x, [l, v]) => n >= l ? v : x, 1), spx = (n, q) => { const x = spec(n); return x > 1 ? x * ware(q, 'spec') : 1; }, avg = (n, q) => (CFG.third - 1 + spx(n, q)) / CFG.third;                       // en specialares värde, och vad den gör i snitt
 const earn = (i, m = S.cur, q = S.m[m]) => make(i, m, q) * varde(i, m, q) * avg(q.f[i], q) * topp(i, m, q), extra = (m, q) => { const t = total(m, q); return t ? q.f.reduce((s, n, i) => s + make(i, m, q) * varde(i, m, q) * avg(n, q) * topp(i, m, q), 0) / t : 1; };       // alla våningar får sin del av ballongen
@@ -762,7 +764,7 @@ const pct = v => Math.round(v * 100) + '%', short = n => fmt(n).replace(/\.0+(?=
    Kocken lagar vid spisen och bär lådorna till värmeskåpet. Från nivå 100 får hen en hjälpare som bär, och lagar själv utan paus.
    Ballongen flyger upp till den högsta våningen med mat, hämtar på vägen ner och lossar vid disken. Gästerna köper i tur och ordning. */
 const pot = t => t === 'gryta' || t === 'skal';            // där står kocken på en pall och rör i grytan
-const CX = i => { const t = DISH[S.cur][i][1]; return pot(t) ? 299 : t === 'fritos' ? 281 : t === 'ugn' ? 266 : 273; }, DROP = 199, V = 34, COOK = 3.4, TAKE = .4, DUMP = .5, HELP = 236;
+const CX = i => { const t = DISH[S.cur][i][1]; return pot(t) ? 299 : t === 'fritos' ? 281 : t === 'ugn' ? 266 : 273; }, DROP = 199, V = 34, COOK = 3.4, TAKE = .4, DUMP = .7, HELP = 236, LAND1 = .42, LAND2 = .62;        // LAND1 och LAND2 = när kockens två lådor landar i skåpet
 const SOUS = 58, crew = n => n >= SOUS ? 2 : 1, kvick = n => { const l = niv(n); return l < 5 ? .7 + .075 * (l - 1) : 1 + .7 * (1 - Math.exp(-(l - 5) / 12)); };        // från nivå 20 finns en souschef
 let men = [], B = {}, C = {}, G = [], rush = 0, rushLen = 1, clock = 0, busyT = 0, moving = false, order = null, orderIn = 30, nf = 0, nightT = 0;        // nf = hur mycket natt det är på himlen, nightT = sekunder sedan solen gick ner
 const from = (i, j) => j ? HELP : CX(i), cycle = (i, j) => COOK + TAKE + DUMP + 2 * (from(i, j) - DROP) / V;
@@ -778,6 +780,7 @@ const looseX = () => M().bowl.map((_, i) => (M().bx[i] || 0) + (men[i]?.ex || 0)
 const loose = () => M().bowl.map((b, i) => b + (men[i]?.load || 0));                       // det kockarna bär räknas in när man sparar
 const gain = n => { S.coins += n; S.life += n; }, sell = n => { gain(n); const d = M().day; if (d.nt || learn()) return; d.got += n; if (!d.hit && d.goal && d.got >= d.goal) goalHit(); };
 
+const rum = (i, q, n) => q.bowl[i] + n <= skapMax(i, S.cur, q) * 1.001 || q.bowl[i] <= 0, lamna = (w, i, q) => { if (!rum(i, q, w.load)) return; w.st = 'dump'; w.half = 0; fx.drop(i, w.gava && w.sp * topp(i, S.cur, q)); };        // får kockens lådor plats i skåpet? annars står han kvar med dem
 function step(real) {
   const q = M(), dt = real * (rush > 0 ? rushX(q) : 1) * (q.day.nt ? CFG.night.slow : learn() && S.tut < 3 ? 2 : 1), kk = ware(q, 'cook'), dk = dt * kk; busyT += dk;        // kk = hur snabbt kockarna rör sig, det syns när man köpt smör och visp
   if (rush > 0) rush = Math.max(0, rush - real); else S.charge = Math.min(1, S.charge + real / CFG.rush.load * ware(q, 'rush'));
@@ -785,17 +788,15 @@ function step(real) {
   for (let i = 0; i < q.f.length; i++) { const w = men[i]; if (closed(q, i)) { w.load = w.ex = 0; w.st = 'cook'; w.t = 0; w.x = from(i, w.j); continue; } const kv = kvick(q.f[i]), dq = dk * kv; w.t += dq;
     if (w.st === 'cook') { if (w.t >= COOK) { w.st = 'take'; w.t -= COOK; w.load = make(i) * cycle(i, w.j) / (kk * kv) * (q.day.nt ? CFG.night.part : 1); w.n = (w.n || 0) + 1; w.sp = w.n % CFG.third ? 1 : spx(q.f[i], q); w.mer = w.sp * topp(i, S.cur, q) * varde(i, S.cur, q); w.gava = w.n % CFG.third === 0 && spx(q.f[i], q) > 1; w.ex = w.load * (w.mer - 1); } }
     else if (w.st === 'take') { if (w.t >= TAKE) { w.st = 'carry'; w.x = from(i, w.j) - V * (w.t - TAKE); } }
-    else if (w.st === 'carry') { w.x -= V * dq; if (w.x <= DROP) { w.t = (DROP - w.x) / V; w.x = DROP; w.st = 'dump'; fx.drop(i, w.gava && w.sp * topp(i, S.cur, q)); } }
-    else if (w.st === 'dump') { if (w.t >= DUMP) { q.bowl[i] += w.load; q.bx[i] = (q.bx[i] || 0) + (w.ex || 0); w.load = w.ex = 0; w.st = 'back'; w.x = DROP + V * (w.t - DUMP); } }
+    else if (w.st === 'carry') { w.x -= V * dq; if (w.x <= DROP) { w.t = (DROP - w.x) / V; w.x = DROP; w.st = 'vantar'; w.v = 0; lamna(w, i, q); } }
+    else if (w.st === 'vantar') { w.v += real; w.t = 0; lamna(w, i, q); }
+    else if (w.st === 'dump') { const L1 = w.load, E1 = w.ex || 0; if (!w.half && w.t >= LAND1) { w.half = 1; q.bowl[i] += L1 / 2; q.bx[i] = (q.bx[i] || 0) + E1 / 2; w.load /= 2; w.ex = E1 / 2; } if (w.half === 1 && w.t >= LAND2) { w.half = 2; fx.plus(i, w.load * 2); q.bowl[i] += w.load; q.bx[i] = (q.bx[i] || 0) + (w.ex || 0); w.load = w.ex = 0; } if (w.t >= DUMP) { w.half = 0; w.st = 'back'; w.x = DROP + V * (w.t - DUMP); } }
     else { w.x += V * dq; if (w.x >= from(i, w.j)) { w.t = (w.x - from(i, w.j)) / V; w.x = from(i, w.j); w.st = 'cook'; } }
   }
   fly(dt * ware(q, 'fly'), q); falling(dt, q); serve(dt, q); days(real, q); orders(real, q); finish(q); critic(real, q);
 }
-const route = (q, cap) => {                                // vilka våningar han hämtar på den här turen, och hur mycket av varje
-  const A = q.bowl.map((b, i) => ({ i, b, s: b / (make(i) || 1e-9), w: (B.age || 0) - (B.seen?.[i] ?? -1e6 + i) })).filter(v => v.b > 0), F = A.filter(v => v.s > 3), L = F.length ? F : A, R = []; let room = cap;
-  for (const k of 'wwbbb'.slice(0, CFG.bal.stops)) { if (!L.length || room <= cap * .001) break; let j = 0; L.forEach((v, n) => { if (v[k] > L[j][k]) j = n; }); const [v] = L.splice(j, 1), n = Math.min(v.b, room); room -= n; R.push({ i: v.i, n }); }        // w = längst sedan han var där, b = mest mat
-  return R.sort((a, b) => b.i - a.i);
-};
+const hogst = q => { for (let i = q.f.length - 1; i >= 0; i--) if (q.bowl[i] > 0 || men[i] && men[i].load > 0 && men[i].st !== 'cook' && men[i].st !== 'take' && !closed(q, i)) return i; return -1; };        // högsta våningen där det finns mat, eller där kocken strax lägger ner sina lådor
+const rattvis = (q, i, cap) => { let r = 0; for (let j = 0; j <= i; j++) r += q.bowl[j]; const plats_ = Math.max(0, cap - B.load); return r <= plats_ ? q.bowl[i] : q.bowl[i] * plats_ / r; };        // får allt plats tar han allt. annars lika stor del från varje våning som är kvar på vägen
 /* Fallskärmarna: lådan faller fritt, skärmen öppnas i höjd med de nedersta våningarna och glider ner till luckan */
 let CH = []; const CHO = 500, CHL = 90, CHX = 105, chLoad = () => CH.reduce((s, c) => s + c.n, 0), chX = () => CH.reduce((s, c) => s + c.e, 0);
 function chute(q, cap) {
@@ -811,13 +812,16 @@ function falling(dt, q) {
 }
 const leg = (to, st, i) => { B.from = B.h; B.to = to; B.t = 0; B.st = st; B.i = i; B.v = vB(); B.a = accB(M()); B.T = flyT(Math.abs(to - B.h), B.v, B.a); };
 const along = t => { const d = Math.abs(B.to - B.from), a = B.a || CFG.bal.acc, r = Math.min(B.v / a, B.T / 2), v = a * r, u = clamp(t, 0, B.T), s = u < r ? a * u * u / 2 : u > B.T - r ? d - a * (B.T - u) ** 2 / 2 : v * (u - r / 2); return B.from + Math.sign(B.to - B.from) * Math.min(d, s); };
+const ta = (q, cap, sek) => { chute(q, cap); B.take = Math.min(q.bowl[B.i] || 0, rattvis(q, B.i, cap)); B.got = 0; B.pt = 0; B.pd = sek; if (B.take > 0) fx.lift(B.i); };        // lådorna på en våning börjar hoppa över till korgen
+const lasta = (dt, q) => { if (!(B.take > B.got)) return; B.pt += dt; const n = Math.min(B.take * Math.min(1, B.pt / B.pd) - B.got, q.bowl[B.i]); if (n > 0) { const e = (q.bx[B.i] || 0) * Math.min(1, n / q.bowl[B.i]); q.bx[B.i] = (q.bx[B.i] || 0) - e; B.x = (B.x || 0) + e; B.got += n; B.load += n; q.bowl[B.i] -= n; if (q.bowl[B.i] < B.take * 1e-9) q.bowl[B.i] = q.bx[B.i] = 0; } if (B.pt >= B.pd) B.take = B.got = 0; };
 function fly(dt, q) {
   const c = CFG.bal, cap = capB() * (q.day.nt ? CFG.night.part : 1), lt = loadB(q); B.t += dt; B.age = (B.age || 0) + dt;
-  if (B.st === 'rest') { if (B.t >= c.rest) { const r = B.route = route(q, cap); B.cr = q.tl.skarm || 0; B.cx = cap * ups(q).chute; if (r.length) { leg(GH + LH * r[0].i + STOP, 'up', r[0].i); fx.fire(); } else B.t = c.rest; } }
-  else if (B.st === 'up' || B.st === 'down') { B.h = along(B.t); if (B.t >= B.T) { const over = B.t - B.T; B.h = B.to; B.t = over; B.st = 'load'; (B.seen ??= [])[B.i] = B.age; B.route = (B.route || []).filter(r => r.i !== B.i); chute(q, cap); B.take = Math.max(0, Math.min(q.bowl[B.i] ?? 0, cap - B.load - B.route.reduce((s, r) => s + r.n, 0))); B.got = 0; fx.lift(B.i); } }
-  else if (B.st === 'load') {
-    const n = Math.min(B.take * Math.min(1, B.t / lt) - B.got, q.bowl[B.i]); if (n > 0) { const e = (q.bx[B.i] || 0) * Math.min(1, n / q.bowl[B.i]); q.bx[B.i] = (q.bx[B.i] || 0) - e; B.x = (B.x || 0) + e; B.got += n; B.load += n; q.bowl[B.i] -= n; if (q.bowl[B.i] < B.take * 1e-9) q.bowl[B.i] = q.bx[B.i] = 0; }
-    if (B.t >= lt) { const over = B.t - lt, j = B.route.length ? B.route[0].i : -1; if (j >= 0) leg(GH + LH * j + STOP, 'down', j); else leg(LAND, 'land', -1); B.t = over; }
+  if (B.st === 'rest') { if (B.t >= c.rest) { const r = hogst(q); B.cr = q.tl.skarm || 0; B.cx = cap * ups(q).chute; if (r >= 0) { leg(GH + LH * r + STOP, 'up', r); fx.fire(); } else B.t = c.rest; } }
+  else if (B.st === 'up') { B.h = along(B.t); if (B.t >= B.T) { B.t -= B.T; B.h = B.to; B.st = 'load'; ta(q, cap, lt * .92); } }
+  else if (B.st === 'load') { lasta(dt, q); if (B.t >= lt) { const over = B.t - lt; lasta(9, q); if (B.i > 0) { B.st = 'ner'; B.fr = B.i; B.tau = TAU(q); B.v = vB(); B.t = over; } else { leg(LAND, 'land', -1); B.t = over; } } }
+  else if (B.st === 'ner') {                               // en lång mjuk färd ner. han saktar in vid varje våning, och lådorna hoppar över när han är som långsammast
+    const u = Math.min(B.fr, B.t / B.tau), k = Math.floor(u + .24); B.h = GH + LH * (B.fr - u + .86 * Math.sin(u * 2 * PI) / (2 * PI)) + STOP; let ny = false; while (B.fr - k < B.i && B.i > 0) { lasta(9, q); B.i--; ta(q, cap, B.tau * .52); ny = true; } if (!ny) lasta(dt, q);
+    if (B.t >= B.fr * B.tau + B.tau * .30) { const over = B.t - B.fr * B.tau - B.tau * .30; lasta(9, q); leg(LAND, 'land', -1); B.t = over; }
   } else if (B.st === 'land') { B.h = along(B.t); if (B.t >= B.T) { B.t -= B.T; B.h = LAND; B.st = 'dump'; B.take = B.load; B.got = 0; fx.land(); } }
   else { const n = Math.min(B.take * Math.min(1, B.t / c.dump) - B.got, B.load), e = B.load > 0 ? (B.x || 0) * n / B.load : 0; B.got += n; B.load -= n; q.desk += n; q.dx += e; B.x = (B.x || 0) - e; if (B.t >= c.dump) { if (B.got > 0) { C.gap = C.gap ? C.gap * .6 + C.s * .4 : C.s; C.s = 0; } q.desk += B.load; q.dx += B.x; B.load = B.x = 0; B.st = 'rest'; B.t -= c.dump; } }
 }
@@ -1171,6 +1175,8 @@ function gauge(key, val, part) {
 }
 const heat = p => { const u = smooth((p - .45) / .5), c = (a, b) => 'rgb(' + a.map((v, i) => Math.round(mix(v, b[i], u))).join() + ')'; return [c([255, 190, 120], [255, 90, 76]), c([240, 140, 74], [207, 38, 32])]; };        // varm orange som sakta blir röd
 const flash = key => { if (GA[key]) GA[key].f = 1; };
+const halva = i => { const q = M(); return make(i) * rundT(i, q) / 2 * (q.day.nt ? CFG.night.part : 1) || 1; }, bitarK = (i, n = M().bowl[i]) => { const e = halva(i); return n < e * .3 ? 0 : clamp(Math.ceil(n / e - .35), 1, 3); };        // en ritad låda = en av de två som kocken bär. mer än tre syns inte, då är hyllan full
+const takt = (k = 1) => k * (rush > 0 ? rushX() : 1) * (M().day.nt ? CFG.night.slow : 1), hopT = () => rush > 0 ? 2 : 1;        // så fort går spelets klocka, och hoppens egen
 function pill(g, val, x, y, part, key, h = 19) {                   // siffran som visar hur mycket som ligger där. part = hur full den är
   const q = gauge(S.cur + key, val, Math.min(1, Math.max(0, part || 0))), txt = fmt(q.v); g.font = '600 13px Fredoka,ui-rounded,system-ui,sans-serif'; const tw = g.measureText(txt).width, w = Math.max(h > 20 ? 70 : 62, tw + 34), a = x - w / 2, b = y - h / 2, rr = (X, Y, W, H) => { g.beginPath(); g.roundRect ? g.roundRect(X, Y, W, H, Math.min(H / 2, 10)) : g.rect(X, Y, W, H); };
   if (q.f > 0) { rr(a - 3 * q.f, b - 3 * q.f, w + 6 * q.f, h + 6 * q.f); g.fillStyle = `rgba(255,214,90,${q.f * .75})`; g.fill(); }
@@ -1186,10 +1192,14 @@ function chef(g, i, w) {
   const m = S.cur, x = CX(i), cooking = w.j || w.st === 'cook', hot = w.hot > 0;
   if (cooking) { shade(g, x + 2, FOOT + 1, 19); const P = pot(DISH[m][i][1]); fig(g, pic(`k${m}_${i}l`), Math.floor(busyT * (hot ? 16 : 7) + i * 3) % 8, 8, 96, P ? 116 : 100, 35, P ? 113.5 : 97.5, x, FOOT, 1, false); }
   if (w.j || w.st !== 'cook') {
-    const h = w.j ? mate(i) : i, wait_ = w.st === 'cook', left = w.st === 'take' || w.st === 'carry' || w.st === 'dump', full = w.st === 'take' && w.t > TAKE * .4 || w.st === 'carry' || w.st === 'dump' && w.t < DUMP * .55, f = w.st === 'carry' || w.st === 'back' ? Math.floor((left ? 400 - w.x : w.x) / 23 * 8 + w.w * 8) % 8 : 0;
-    if (wait_ && !w.j) return; const y = FOOT + (w.j ? 2.5 : 0); shade(g, w.x, y + 1, 19); fig(g, pic(`k${m}_${h}${full ? 'b' : 'g'}`), f, 8, 80, 100, 35, 97.5, w.x, y, 1, left, w.st === 'dump' ? Math.sin(Math.min(1, w.t / DUMP) * PI) * .12 : 0); if (full && w.gava) guldS(g, w.x + (left ? -14.5 : 14.5), y - 30 + Math.abs(Math.sin(f / 8 * 2 * PI)) * 1.2, 6.2);
+    const h = w.j ? mate(i) : i, wait_ = w.st === 'cook', left = w.st === 'take' || w.st === 'carry' || w.st === 'dump' || w.st === 'vantar', full = w.st === 'take' && w.t > TAKE * .4 || w.st === 'carry' || w.st === 'vantar' || w.st === 'dump' && w.t < .10, f = w.st === 'carry' || w.st === 'back' ? Math.floor((left ? 400 - w.x : w.x) / 23 * 8 + w.w * 8) % 8 : 0;
+    if (wait_ && !w.j) return; const y = FOOT + (w.j ? 2.5 : 0); shade(g, w.x, y + 1, 19); fig(g, pic(`k${m}_${h}${full ? 'b' : 'g'}`), f, 8, 80, 100, 35, 97.5, w.x, y, 1, left, w.st === 'dump' ? Math.sin(Math.min(1, w.t / DUMP) * PI) * .12 : 0); if (w.st === 'vantar' && w.v > .9) vantB(g, w.x + 27, y - 92 + Math.sin(clock * 2.1 + i) * 1.2, smooth((w.v - .9) * 3.5)); if (full && w.gava) guldS(g, w.x + (left ? -14.5 : 14.5), y - 30 + Math.abs(Math.sin(f / 8 * 2 * PI)) * 1.2, 6.2);
   }
 }
+const vantB = (g, x, y, z) => {                              // skåpet är fullt: kocken väntar på ballongen
+  g.save(); g.translate(x, y); g.scale(z, z); g.fillStyle = '#fff'; g.shadowColor = 'rgba(40,18,72,.35)'; g.shadowBlur = 4; g.beginPath(); g.arc(0, 0, 12.5, 0, 7); g.moveTo(-9, 13.5); g.arc(-11.5, 13.5, 2.8, 0, 7); g.moveTo(-15.6, 18.6); g.arc(-17, 18.6, 1.6, 0, 7); g.fill(); g.shadowBlur = 0;
+  g.beginPath(); g.moveTo(-2.6, 3.2); g.bezierCurveTo(-9, -1.5, -7, -9.4, 0, -9.4); g.bezierCurveTo(7, -9.4, 9, -1.5, 2.6, 3.2); g.closePath(); g.fillStyle = '#e5484d'; g.fill(); g.beginPath(); g.ellipse(0, -3.2, 2.7, 6, 0, 0, 7); g.fillStyle = '#ff8c80'; g.fill(); g.fillStyle = '#9a6034'; g.beginPath(); g.roundRect ? g.roundRect(-2.9, 4.9, 5.8, 3.9, 1.2) : g.rect(-2.9, 4.9, 5.8, 3.9); g.fill(); g.restore();
+};
 const guldS = (g, x, y, r) => {                             // guldstjärnan på kockens bästa låda
   g.save(); g.translate(x, y); g.lineJoin = 'round'; g.beginPath(); for (let n = 0; n < 10; n++) { const v = n * PI / 5, q = n & 1 ? r * .54 : r; g[n ? 'lineTo' : 'moveTo'](Math.sin(v) * q, -Math.cos(v) * q); } g.closePath(); g.strokeStyle = '#a35c00'; g.lineWidth = r * .62; g.stroke(); const f = g.createLinearGradient(0, -r, 0, r); f.addColorStop(0, '#fff0a0'); f.addColorStop(.5, '#ffd03c'); f.addColorStop(1, '#f5a31c'); g.strokeStyle = g.fillStyle = f; g.lineWidth = r * .22; g.stroke(); g.fill(); g.restore();
   const u = mod(clock * .9 + x * .01, 1); if (u < .5) { g.fillStyle = '#fffbe6'; stjarna(g, x + r * .8, y - r * .8, r * .85, Math.sin(u * 2 * PI)); }
@@ -1200,6 +1210,7 @@ const ease = u => u < .5 ? 2 * u * u : 1 - (2 - 2 * u) ** 2 / 2;
 const glimt = document.createElement('canvas'); { glimt.width = glimt.height = 32; const g = glimt.getContext('2d'), q = g.createRadialGradient(16, 16, 0, 16, 16, 16); q.addColorStop(0, 'rgba(255,248,214,.95)'); q.addColorStop(.4, 'rgba(255,214,96,.55)'); q.addColorStop(1, 'rgba(255,200,70,0)'); g.fillStyle = q; g.fillRect(0, 0, 32, 32); }
 function flying(g, at) {
   for (const p of hops) if (p.at === at && p.t > 0) {
+    if (p.yb) p.y1 = p.yb + GH + LH * at + STOP - B.h;        // korgen är på väg ner medan lådan är i luften
     const pos = u => { const e = mix(u, ease(u), .6); return [p.x0 + (p.x1 - p.x0) * e, p.y0 + (p.y1 - p.y0) * e - p.h * 4 * u * (1 - u)]; }, u = p.t / p.d; for (let k = 5; k > 0; k--) { const v = u - k * .055; if (v < 0) continue; const [x, y] = pos(v), r = 7.5 - k * 1.05; g.globalAlpha = .55 - k * .09; g.drawImage(glimt, x - r, y - r, r * 2, r * 2); } g.globalAlpha = 1;
     const [x, y] = pos(u), z = (p.z ?? .84) * (1 + .16 * Math.sin(u * PI)), sq = u > .9 ? (u - .9) * 1.4 : 0; g.save(); g.translate(x, y); g.rotate(Math.sin(u * PI) * .3 * Math.sign(p.x1 - p.x0)); g.scale(1 + sq, 1 - sq); (p.sp ? spBox : box)(g, 0, 0, z); g.restore();
   }
@@ -1245,14 +1256,14 @@ function ljus(g, i, h) {                                   // ljuset från lågo
 }
 function drawFloor(s, dt) {
   const g = s.g, i = s.i, have = M().bowl[i], w = men[i], t = DISH[S.cur][i][1]; if (!w) return; if (w.hot > 0) w.hot -= dt;
-  const c = cups[i] ??= { b: 0 }; c.b = Math.max(0, c.b - dt * 3.2); const r = have / capB(), n = bitar(have), q = Math.sin(c.b * PI) * .06;
+  const c = cups[i] ??= { b: 0 }; c.b = Math.max(0, c.b - dt * 3.2); const n = bitarK(i), q = Math.sin(c.b * PI) * .06;
   sliten(g, i, dt, false); g.save(); g.translate(KX, KY + 2); g.scale(1 + q, 1 - q); cell(g, pic('skap'), n, 7, -25, -61.5, 50, 64); g.restore();       // överfullt: ballongen hinner inte
   if (closed(M(), i)) ; else if (t === 'gryta') steam(g, i, 347, 88); else if (t === 'fritos') steam(g, i, 347, 90); else if (t === 'ugn') steam(g, i, 356, 68);
-  if (!closed(M(), i)) chef(g, i, w); sliten(g, i, dt, true); flying(g, i); if (order?.gh && order.i === i) { const im = pic('v_spoke'), y = 74 + Math.sin(clock * 3) * 4; if (ok(im)) { g.globalAlpha = .92; g.drawImage(im, 262, y - 26, 52, 52); g.globalAlpha = 1; } } critter(g, i); lampa(g); ljus(g, i, LH); pill(g, have / pris1(), KX, 173.6, have / Math.max(capB() * 2.5, make(i) * tripT(S.cur, M()) * 3), i, 28.8);
+  if (!closed(M(), i)) chef(g, i, w); sliten(g, i, dt, true); flying(g, i); if (order?.gh && order.i === i) { const im = pic('v_spoke'), y = 74 + Math.sin(clock * 3) * 4; if (ok(im)) { g.globalAlpha = .92; g.drawImage(im, 262, y - 26, 52, 52); g.globalAlpha = 1; } } critter(g, i); lampa(g); ljus(g, i, LH); pill(g, have / pris1(), KX, 173.6, w.st === 'vantar' && w.v > .3 ? 1 : have / skapMax(i), i, 28.8); const P_ = PLUS[i]; if (P_ && (P_.t += dt) < 1.15) { const u = P_.t / 1.15; g.globalAlpha = Math.min(1, (1 - u) * 2.6); g.font = '700 15px Fredoka,ui-rounded,system-ui,sans-serif'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = '#38205a'; const y = 152 - 20 * (1 - (1 - u) ** 2); g.strokeText(P_.txt, KX, y); g.fillStyle = '#fff6e4'; g.fillText(P_.txt, KX, y); g.globalAlpha = 1; g.textAlign = 'left'; }
 }
 /* Torget: värden i luckan, lådorna på disken och kön */
 const FEET = 163.5;
-let panic = 0, mood = 0, joy = 0; const diskFull = q => q.desk / Math.max(capB() * 2.5, capD() * 7.5), kokFull = q => q.f.reduce((a, _, i) => Math.max(a, q.bowl[i] / Math.max(capB() * 2.5, make(i) * tripT(S.cur, q) * 3)), 0);        // samma mått som mätarna visar, 1 = full
+let panic = 0, mood = 0, joy = 0; const diskFull = q => q.desk / Math.max(capB() * 2.5, capD() * 7.5), kokFull = q => q.f.reduce((a, _, i) => closed(q, i) ? a : Math.max(a, q.bowl[i] / skapMax(i)), 0);        // samma mått som mätarna visar, 1 = full
 function bubble(g, x, y, txt, z = 1) { g.save(); g.translate(x, y); g.scale(z, z); g.beginPath(); g.arc(0, 0, 9.5, 0, 7); g.moveTo(3, 7); g.lineTo(6.5, 14.5); g.lineTo(-3, 9); g.fillStyle = '#fff'; g.shadowColor = 'rgba(40,18,72,.3)'; g.shadowBlur = 3; g.fill(); g.shadowBlur = 0; g.font = "400 14px Caprasimo,ui-rounded,sans-serif"; g.textAlign = 'center'; g.fillStyle = '#624788'; g.fillText(txt, 0, 5); g.restore(); }
 function huff(g, x, y, u) { for (const d of [-1, 1]) { const r = 3 + u * 5; g.globalAlpha = (1 - u) * .9; g.drawImage(puff, x + d * (9 + u * 12) - r, y - u * 9 - r, r * 2, r * 2); } g.globalAlpha = 1; }        // den som är arg fnyser
 function sweat(g, x, y) { for (let k = 0; k < 4; k++) { const u = mod(clock * 1.5 + k * .27, 1), d = k % 2 ? 1 : -1, a = x + d * (13 + u * 15), b = y - 4 - k * 2 - Math.sin(u * PI) * 11 + u * 9; g.globalAlpha = 1 - u * u; g.beginPath(); g.moveTo(a - d * 1.4, b - 4.6); g.quadraticCurveTo(a + 3.4, b + .6, a, b + 3); g.quadraticCurveTo(a - 3.4, b + .6, a - d * 1.4, b - 4.6); g.fillStyle = '#5fc3f2'; g.fill(); g.lineWidth = .8; g.strokeStyle = '#fff'; g.stroke(); } g.globalAlpha = 1; }
@@ -1402,13 +1413,20 @@ world.addEventListener('click', e => {
 });
 /* Få och lugna effekter */
 const SHELF = [0, 1, 2, 3, 4, 5].map(k => [48 + (k % 2 ? -34.3 : 34.3), -(9.3 + (k >> 1) * 9.7) * 1.1]), boxes = p => p <= 0 ? 0 : Math.min(4, Math.ceil(p * 4 - .001));        // lådornas platser på korgens sidor
-let parts = [], bump = 0, dip = 0, dipV = 0;
+const PLUS = {}; let parts = [], bump = 0, dip = 0, dipV = 0;
 const later_ = (sec, f) => setTimeout(f, sec * 1000 / (rush > 0 ? 2 : 1));        // korgens gungning och ljudet kommer precis när lådan landar
 const hop = (at, x0, y0, x1, y1, h, d, wait, z, to, fr) => hops.push({ at, x0, y0, x1, y1, h, d, t: -wait, z, to, fr });
 const seen = i => !document.hidden && segs.some(s => s.type === 'floor' && s.i === i && s.on), low = () => !document.hidden && segs.at(-1)?.on;
 const fx = {
-  drop(i, sp) { if (seen(i)) { const a = bitar(M().bowl[i]), n = clamp(bitar(M().bowl[i] + men[i].load) - a, 1, 1); for (let k = 0; k < n; k++) { const [x, y] = SKAP(Math.min(2, a + k)); hop(i, DROP - 21, 122 - k * 12, x, y, 12, .30, .06 + k * .09, .8); } if (sp) { hops.at(-1).sp = true; const s = segs.find(v => v.type === 'floor' && v.i === i); if (s) pop(s.el, KX - 9, 84, 'x' + fmt(sp)); } } setTimeout(() => { if (cups[i]) cups[i].b = 1; }, 380 / (rush > 0 ? 2.5 : 1)); },
-  lift(i) { const c = capB(), a = boxes(B.load / c); balG = boxes((B.load + B.take) / c); if (seen(i)) { const n = clamp(balG - a, B.take > 0 ? 1 : 0, 6), h = bitar(M().bowl[i]); for (let k = 0; k < n; k++) { const [x, y] = SHELF[Math.min(3, a + k)], far = x < 48, [X, Y] = SKAP(clamp(h - 1 - k, 0, 2)); hop(i, X, Y, x, 124 + y, far ? 40 : 18, far ? .66 : .48, k * .11, .8, a + k < balG ? 'bal' : ''); later_((far ? .64 : .46) + k * .11, () => { dipV -= 30; snd.plop(k); }); } } },
+  drop(i, sp) {                                             // båda lådorna lämnar famnen, den översta först
+    if (!seen(i)) return; const q = M(), a = bitarK(i), v = takt(ware(q, 'cook') * kvick(q.f[i])), h = hopT(); [[.10, LAND1, 110], [.26, LAND2, 122]].forEach(([t0, t1, y0], k) => { const [x, y] = SKAP(Math.min(2, a + k)); hop(i, DROP - 21, y0, x, y, 13, Math.max(.2, (t1 - t0) / v) * h, t0 / v * h, .8); if (sp && !k) hops.at(-1).sp = true; setTimeout(() => { if (cups[i]) cups[i].b = 1; }, t1 / v * 1000); });
+    if (sp) { const s = segs.find(v => v.type === 'floor' && v.i === i); if (s) pop(s.el, KX - 9, 84, 'x' + fmt(sp)); }
+  },
+  plus(i, n) { if (seen(i)) PLUS[i] = { t: 0, txt: '+' + fmt(Math.max(1, Math.round(n / pris1()))) }; },
+  lift(i) {                                                 // lika många lådor hoppar som det syns i skåpet. korgen kan röra sig under tiden, hoppen följer den
+    const q = M(), c = capB(), a = boxes(B.load / c), h = bitarK(i), n = h && clamp(Math.max(h - bitarK(i, q.bowl[i] - B.take), Math.round(B.take / halva(i))), 1, h), W = B.pd / takt(ware(q, 'fly')), d = clamp(W * .74, .24, .62), st = n > 1 ? Math.max(.05, (W - d) / (n - 1)) : 0; balG = boxes((B.load + B.take) / c); if (!seen(i)) return;
+    for (let k = 0; k < n; k++) { const [x, y] = SHELF[Math.min(3, a + k)], far = x < 48, [X, Y] = SKAP(clamp(h - 1 - k, 0, 2)); hop(i, X, Y, x, 124 + y, far ? 34 : 18, d * hopT(), k * st * hopT(), .8, a + k < balG ? 'bal' : ''); hops.at(-1).yb = 124 + y; setTimeout(() => { dipV -= 26; snd.plop(k); }, (d + k * st) * 1000); }
+  },
   open() { if (low()) crunch(.26, .045, 620); },
   soft() { if (low()) { hop('desk', CHX, 160, 184, 100, 30, .62, .10, .84); later_(.72, () => snd.plop(2)); } },
   land() { if (low() && B.load > 0) { const q = M(), n = clamp(boxes(B.load / capB()), 1, 6), D = DISK.length; deskO = bitar(q.desk, D); deskG = Math.min(D, deskO + n); const fri = deskG - deskO; for (let k = 0; k < n; k++) { const [x, y] = SHELF[n - 1 - k], [X, Y] = DISK[Math.min(D - 1, deskO + k)], ny = k < fri; hop('desk', x, 165 + y, X, Y, x < 48 ? 34 : 20, .60, k * .11, .8, ny ? 'desk' : '', 'bal'); later_(k * .11, () => { dipV += 24; }); later_(.60 + k * .11, () => snd.plop(k + 1)); } } },
@@ -1449,7 +1467,7 @@ function draw(dt) {
   fdt = dt; live_(dt); rider(); star(dt); for (const p of parts) { p.t -= dt; p.y -= 16 * dt; } parts = parts.filter(p => p.t > 0); for (const p of hops) p.t += dt * (rush > 0 ? 2 : 1); hops = hops.filter(p => p.t < p.d);
   mala(); tur_ = (tur_ + 1) % 4; if (!tur_) for (const c of moln_) c.style.transform = `translate3d(${((Math.sin(clock * .13 + c.dataset.k * 1.7) * 8 + 1) * U).toFixed(2)}px,0,0)`; ackdt += dt; const figdt = Math.min(ackdt, .05); if (rit_) ackdt = 0; if (rit_) for (const s of segs) if (s.g && (s.on || s.nara && !tur_)) { if (s.slack) tand(s); const g = s.g, k = U * dpr; g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, 390, s.h + 1); s.type === 'base' ? drawBase(s, figdt) : drawFloor(s, figdt); }
   // ballongen: gungar lite, lutar efter farten och lyser när han drar i snöret
-  const up = B.st === 'up' && B.t < B.T * .92, grab = B.st === 'load' || B.st === 'dump', strip = up ? 'bu' : grab ? 'bl' : 'bv'; if (dressed !== strip && ok(pic(strip))) { dressed = strip; gon.style.backgroundImage = `url(img/${strip}.webp)`; }
+  const up = B.st === 'up' && B.t < B.T * .92, grab = B.st === 'load' || B.st === 'dump' || B.st === 'ner' && B.take > B.got, strip = up ? 'bu' : grab ? 'bl' : 'bv'; if (dressed !== strip && ok(pic(strip))) { dressed = strip; gon.style.backgroundImage = `url(img/${strip}.webp)`; }
   const f = Math.floor(clock * (up ? 9 : grab ? 8 : 5)) % 8, air = B.h > LAND + 4 ? 1 : .35, sway = Math.sin(clock * 1.15) * 1.5 * air, x = 48 + Math.sin(clock * .7) * 1.6 * air, y = B.h + Math.sin(clock * 1.7) * 1.2 * air;
   for (let t = Math.min(dt, .05); t > 0; t -= .016) { const d = Math.min(t, .016); dipV += (-dip * 150 - dipV * 9) * d; dip += dipV * d; }
   bal.style.transform = sken.style.transform = `translate3d(${(x * U).toFixed(2)}px,${(-(y + dip) * U).toFixed(2)}px,0)`; rot.style.transform = `rotate(${(sway - dip * .35).toFixed(2)}deg)`; gon.style.backgroundPositionX = f / 7 * 100 + '%'; { const n = M().fl || 0, on = !up || n > 0, fl = up ? 1 : B.st === 'dump' || B.st === 'rest' ? .24 : B.st === 'load' || B.st === 'up' ? .66 + .10 * Math.sin(clock * 3.1) : .42 + .05 * Math.sin(clock * 5.3); glod = up ? 1 : mix(glod, fl, Math.min(1, dt * 7)); if (eld.hidden === on) eld.hidden = !on; if (on) { const k = Math.floor(clock * 9) % 8; eld.style.backgroundPositionX = k / 7 * 100 + '%'; eld.style.transform = `scale(${(glod ** .7 * (1 + n * .16)).toFixed(3)},${(glod * (1 + n * .24)).toFixed(3)})`; } } const fl_ = Math.sin(clock * 9.1) * .5 + Math.sin(clock * 5.6 + 1) * .5, L = up ? .88 + .12 * fl_ : .40 + .32 * glod + .05 * fl_, lit = env[1]; lit.v = mix(lit.v ?? 0, L, Math.min(1, dt * 9)); lit.style.opacity = Math.min(1, lit.v * (1 + .25 * NA)).toFixed(2); fire(lit.v);
@@ -1625,7 +1643,7 @@ async function kod() {
   on('#kGo', async () => { let d; try { d = await franKod($('#kIn').value); } catch (e) { return setT($('#kFel'), 'That code does not work. Copy the whole code and try again.'); }
     show(`<h2>Load this game?</h2><p>The code has <b>${d.m[0].f.length} floors</b> and is on <b>day ${Math.max(1, d.m[0].day?.n | 0)}</b>. It replaces the game on this phone.</p><button class="big" id="kJa">Yes, load it</button><button class="big alt" id="dClose">No, keep mine</button>`); on('#dClose', shut); on('#kJa', () => { shut(); closeMarket(); load(d); save(true); toast('Welcome back!', 'Your game is loaded'); }); });
 }
-const VERSION = 79, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
+const VERSION = 80, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
 async function flytta() {                                  // gäster på den gamla länken får med sig sitt spel till den nya
   let k = ''; if (S.life > 60) try { k = '#' + await tillKod(); } catch (e) { } if (dlg.open) shut(); show(`<h2>We have moved!</h2><p>Your phone can't save the game on this page. The new page saves it, and fills your whole screen.</p><a class="big gold" id="dFly" href="${SAJT + k}" target="_blank" rel="noopener">${k ? 'Take my game there' : 'Play there'}</a>${k ? '<button class="big alt" id="dClose">Later</button>' : ''}`); on('#dClose', shut);
 }
