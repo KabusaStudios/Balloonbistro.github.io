@@ -111,7 +111,7 @@ h2,p{margin:0}
 .lv{position:absolute;z-index:3;right:calc(8*var(--u));top:calc(159*var(--u));height:calc(29*var(--u));padding:0 calc(8*var(--u));border-radius:calc(9*var(--u));display:grid;grid-template-columns:auto auto auto;align-items:center;align-content:center;column-gap:calc(5*var(--u));row-gap:calc(1.5*var(--u));font:650 max(11px,calc(11.6*var(--u)))/1 var(--body);white-space:nowrap;background:linear-gradient(#fff9ee,#e6dcf3);border:calc(1.6*var(--u)) solid #ae8fd4;color:#795d9f;box-shadow:0 calc(2*var(--u)) 0 #9d80c4;transition:transform .08s}
 #bar button::before,.unlock::before{content:"";position:absolute;inset:calc(-5*var(--u)) calc(-4*var(--u))}
 .lv::before{content:"";position:absolute;inset:calc(-9*var(--u)) calc(-8*var(--u))}
-.lv .v{grid-column:1/3;font-style:normal;font-size:max(10.5px,calc(10.6*var(--u)));font-weight:600;color:#3f7a2c;text-align:left}.lv .co{font-size:max(12px,calc(13*var(--u)))}.seg.fl .lv .co{grid-column:3;grid-row:1/3}.lv.gold .v{color:#2f6a12}
+.lv .v{grid-column:1/3;font-style:normal;font-size:max(10.5px,calc(10.6*var(--u)));font-weight:600;color:#3f7a2c;text-align:left}.lv .co{font-size:max(12px,calc(13*var(--u)))}.seg.fl .lv{width:calc(70*var(--u));right:calc(7*var(--u));padding:0 calc(4*var(--u));grid-template-columns:auto auto;justify-content:space-between;column-gap:calc(2*var(--u));font-size:max(10px,calc(10.4*var(--u)))}.seg.fl .lv .v{grid-column:2;grid-row:1;font-size:max(10px,calc(10.2*var(--u)));text-align:right}.seg.fl .lv .co{grid-column:1/-1;grid-row:2;justify-self:center}.lv.gold .v{color:#2f6a12}
 .lv.gold{border-width:calc(1.4*var(--u))!important;box-shadow:0 calc(2*var(--u)) 0 #a35c00,0 0 calc(8*var(--u)) calc(1.5*var(--u)) #ffd24a80,inset 0 calc(1.4*var(--u)) 0 #fffbe0,inset 0 calc(-1.4*var(--u)) 0 #e08f00!important}
 .lv:active{transform:translateY(calc(2*var(--u))) scale(.97)}
 .lv u{text-decoration:none;display:inline-block;width:0;height:0;border:calc(3.4*var(--u)) solid transparent;border-bottom:calc(5.6*var(--u)) solid currentColor;border-top:0;opacity:.6}
@@ -316,9 +316,9 @@ a.big{display:grid;place-content:center;text-decoration:none;box-sizing:border-b
 #dusk[hidden]{display:none}#dusk.bort{opacity:0;translate:-50% -14px}@keyframes skym{from{opacity:0;transform:translateY(-16px)}}
 #dusk svg{grid-row:1/3;width:26px;height:26px;padding:5px;box-sizing:border-box;border-radius:50%;background:#4f9a4a;color:#fff}#dusk.miss svg{background:#a04a86}#dusk .nej,#dusk.miss .ja{display:none}#dusk.miss .nej{display:inline}
 #dusk b{font-size:15px;line-height:1.15;color:#ffe9a8}#dusk p{margin:1px 0 0;font-size:13.5px;line-height:1.15}
-#kvall{position:absolute;z-index:6;right:calc(8*var(--u));bottom:calc(var(--dock) + 7*var(--u));display:grid;grid-template-columns:auto auto;gap:calc(8*var(--u));animation:pop .35s}#kvall[hidden]{display:none}
-#kvall .big{width:calc(87*var(--u));min-height:0;height:calc(76*var(--u));font-size:calc(14.2*var(--u));line-height:1.08;padding:calc(4*var(--u)) calc(4*var(--u)) calc(6*var(--u));border-radius:calc(20*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2*var(--u))}#kvall .big::before{content:"";position:absolute;inset:calc(-4*var(--u))}
-#kvall .big svg{width:calc(31*var(--u));height:calc(31*var(--u))}#kvall .big span{white-space:pre-line;text-align:center;position:relative}#kvall .lykta img{width:calc(29*var(--u));height:calc(33*var(--u));margin:0;object-fit:contain;position:relative}
+#kvall{position:absolute;z-index:6;right:calc(5*var(--u));bottom:calc(var(--dock) + 7*var(--u));display:grid;grid-template-columns:auto auto;gap:calc(6*var(--u));animation:pop .35s}#kvall[hidden]{display:none}
+#kvall .big{width:calc(72*var(--u));min-height:0;height:calc(63*var(--u));font-size:calc(12.4*var(--u));line-height:1.08;padding:calc(4*var(--u)) calc(4*var(--u)) calc(6*var(--u));border-radius:calc(20*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2*var(--u))}#kvall .big::before{content:"";position:absolute;inset:calc(-4*var(--u))}
+#kvall .big svg{width:calc(24*var(--u));height:calc(24*var(--u))}#kvall .big span{white-space:pre-line;text-align:center;position:relative}#kvall .lykta img{width:calc(22*var(--u));height:calc(25*var(--u));margin:0;object-fit:contain;position:relative}
 .big.lykta{background:radial-gradient(circle at 50% 28%,#d79bff 0,#a45cf0 38%,#7a34d2 74%,#6526b8);border:calc(2*var(--u)) solid #e3bcff;color:#fff6ff;text-shadow:0 1.5px 0 #4a1690,0 0 9px #f0c8ff90;box-shadow:0 calc(3.5*var(--u)) 0 #45168c,0 0 calc(17*var(--u)) calc(3*var(--u)) #b066ffa6,inset 0 calc(1.6*var(--u)) 0 #f6e2ffb8}
 .lykta>.gl{display:block;position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}.lykta>.gl::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:30%;background:linear-gradient(90deg,#fff0,#f7e6ffa0 45%,#fff0);transform:translateX(-140%) skewX(-18deg);animation:shine 3.4s infinite ease-in-out .8s}
 .gn{position:absolute;width:calc(10*var(--u));height:calc(10*var(--u));pointer-events:none;background:#fff4c8;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);opacity:0;animation:gnist2 2.6s infinite ease-in-out}@keyframes gnist2{0%,55%,100%{opacity:0;transform:scale(.2) rotate(0)}22%{opacity:1;transform:scale(1) rotate(25deg)}}
@@ -544,47 +544,51 @@ const CFG = {
   price: 1.255,        // varje kocknivå kostar 10 % mer än den förra
   start: 95,           // mynt i början
   // en rad per våning, 1 till 20: mynt per sekund, pris för första nivån, pris för att bygga våningen
-  make: [2, 7, 30, 200, 2200, 3e4, 44e4, 76e5, 15e7, 31e8, 64e9, 13e11, 28e12, 63e13, 14e15, 33e16, 78e17, 19e19, 48e20, 12e22],
-  level: [34, 90, 900, 13e3, 28e4, 64e5, 18e7, 53e8, 16e10, 48e11, 15e13, 44e14, 13e16, 43e17, 14e19, 45e20, 15e22, 48e23, 16e25, 53e26].map((v, i) => v * ([.7, .8, .9, 1.4, 2.3][i] ?? 3.1)),   // billigare på de första våningarna: många snabba höjningar i början
+  // alla kök lagar lika fort från början. value = hur många mynt en låda är värd jämfört med pannkakor (5 mynt)
+  steg: .25, make: Array(20).fill(2),
+  value: [1, 1.4, 1.8, 2.4, 3, 3.8, 4.6, 5.6, 6.6, 7.8, 9, 10.4, 12, 13.6, 15.4, 17.2, 19.2, 21.4, 23.6, 26],
+  // pris för ett steg: c * ((steg + s) / (1 + s)) upphöjt till p, i köken också gånger rättens värde
+  lvl: { c: 9, p: 3.6, s: 5 },
+
   // Chef's Special: från de här nivåerna är var tredje låda värd så många gånger mer, men den tar bara en lådas plats
-  special: [[13, 2], [28, 3], [58, 5], [103, 10]], third: 3,
-  open: [0, 110, 6500, 2e5, 65e5, 29e7, 14e9, 65e10, 3e13, 92e13, 28e15, 84e16, 25e18, 76e19, 24e21, 8e23, 26e24, 84e25, 28e27, 92e28],
+  special: [[13, 2], [28, 3], [58, 4], [103, 5]], third: 3,
+  open: [0, 150, 1500, 8000, 5e4, 25e4, 1e6, 28e5, 6e6, 1e7, 16e6, 24e6, 34e6, 46e6, 6e7, 78e6, 1e8, 125e6, 16e7, 2e8],
   // ballongen: vad den bär, hur mycket mer per nivå, fart, hur mycket snabbare den kan bli, acceleration, lastning, lossning, vila, pris.
   // på nivåerna i looks flyger den fast gånger snabbare
-  bal: { cap: 52, step: 1.46, v: 72, gain: 1.6, slow: 22, acc: 95, load: .6, dump: .65, rest: .5, stops: 5, fire: [1, 1.45, 2, 2.6, 2.9], cost: 60, price: 1.57, looks: [1, 5, 10, 15, 25, 50, 75], fast: 1.05 },
+  bal: { cap: 52, step: 1.46, v: 72, gain: 1.6, slow: 22, acc: 95, load: .6, dump: .65, rest: .5, stops: 5, fire: [1, 1.45, 2, 2.6, 2.9], cost: 45, p: 3.2, s: 2, a1: .35, a2: .02, looks: [1, 5, 10, 15, 25, 50, 75], fast: 1.05 },
   // disken: vad en gäst köper, hur ofta en gäst får mat
-  desk: { cap: 19, step: 1.46, per: 3.6, gain: 1.1, slow: 22, cost: 48, price: 1.57 },
+  desk: { cap: 19, step: 1.46, per: 3.6, gain: 1.1, slow: 22, cost: 38, p: 3.2, s: 2, a1: .3, a2: .012 },
   prestige: { floor: 12, more: 3, x: 5 },   // nyinvigning: börja om från våning 1 men tjäna x gånger mer
   rush: { x: 3, sec: 30, load: 180 },       // rusningstid: fart, längd, laddtid
   // beställningar: sekunder mellan dem, hur länge guldspisen väntar, tryck, värde i sekunder av inkomst, mer för varje i rad, högst
   order: { wait: [17, 26], late: [6, 10], stay: 10, taps: 3, pay: 7, row: .1, max: 2, evening: 2 },
   // dagen: längd i sekunder för dag 1, 2, 3 ..., när kvällen börjar, natten. need = hur stor del av prognosen man måste nå, dag för dag
   day: { len: [112, 145, 180, 205, 205], evening: .7, need: [.7, .85, 1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5], star: .02 },
-  bag: { gles: [6, 18], dyr: .14, sec: 260, min: 900, more: 1.5, sure: 12, tiers: [.66, .24, .05, .05], max: 5, days: 3, floors: 5 },     // Mystery Bag: pris i sekunder av inkomst, minsta pris, dyrare för varje köp samma dag, chanser, högsta nivå på en råvara
+  bag: { gles: [6, 18], dyr: .14, sec: 260, min: 300, more: 1.5, sure: 12, tiers: [.66, .24, .05, .05], max: 5, days: 3, floors: 5 },     // Mystery Bag: pris i sekunder av inkomst, minsta pris, dyrare för varje köp samma dag, chanser, högsta nivå på en råvara
   // finrestauranger på våning 5, 10, 15 och 20: renovering i minuter, pris som del av våningens pris, inkomst efteråt, minuter kortare per beställning
-  fin: { min: [30, 240, 480, 960], cost: .4, x: 3, order: 1 },
+  fin: { min: [30, 240, 480, 960], cost: .4, x: 2, order: 1 },
   rare: [.25, .40, .15],                                         // vad varje nivå av en ovanlig råvara ger: Rare och Epic på sina våningar, Legendary på all mat
   spoon: { up: .10, bag: .10, stay: 55, steps: [3, 4, 5] },      // matkritikern: varje guldsked höjer tornet och ger chans till en påse varje morgon
   market: { max: 5, sek: [10, 22, 45, 80, 140], open: [1, 3, 5, 7] },               // Market: nivåer per råvara, vad varje nivå kostar i sekunder av inkomsten, och på vilken våning hyllorna öppnar
   // Night Market: köken går i halv fart på natten, varje verktygsnivå kostar x gånger mer, en hemlighet kostar så många sekunder av inkomsten när receptet hittas
   treats: 1, adTreats: 1, kite: 45, jar: 120, tur: 8,      // hur många Treats man får ta med, vad draken fångar och hur länge dricksburken fylls (sekunder av inkomsten), var vilken gäst som har tur
-  night: { hus: 10, slow: .5, part: .3, sek: [30, 90, 200, 400, 800], secret: 1800, min: 2e4, fade: 2.4 },
-  off: { hours: 6, share: .10 }              // intäkter när spelet är stängt
+  night: { hus: 10, slow: .5, part: .3, sek: [30, 90, 200, 400, 800], secret: 1800, min: 3000, fade: 2.4 },
+  off: { hours: 6, share: .06 }              // intäkter när spelet är stängt
 };
 /* Allt man kan köpa som höjer tornet: [bild, namn, text för en nivå, pris, vad det höjer, hur mycket per nivå, högsta nivå] */
 const PANTRY = [                                           // Flavors i Night Market: fyra hyllor med tre råvaror. [bild, namn, text för en nivå, lägsta pris, vad det höjer, hur mycket per nivå]
-  ['salt', 'Sea Salt', 'All food is worth 2% more', 250, 'sell', .02],
-  ['smor', 'Butter', 'Chefs work 3% faster', 500, 'cook', .03],
-  ['chilifrukt', 'Chili', 'The balloon moves 3% faster', 900, 'fly', .03],
-  ['kaffe', 'Coffee', 'The counter serves 3% faster', 2500, 'serve', .03],
-  ['honung', 'Honey', 'Golden stoves pay 5% more', 4e3, 'tip', .05],
-  ['citron', 'Lemon', 'Rush hour lasts 2\u00a0s longer', 6e3, 'rushT', 2],
-  ['vitlok', 'Garlic', 'Golden stoves light up 4% more often', 9e4, 'often', .04],
-  ['gradde', 'Cream', 'Fancy restaurants earn 5% more', 13e4, 'fancy', .05],
-  ['is', 'Ice', 'Earn 5% more while away', 18e4, 'away', .05],
-  ['orter', 'Fresh Herbs', "Chef's Special boxes pay 5% more", 4e8, 'spec', .05],
-  ['olja', 'Olive Oil', 'Evening guests pay 6% more', 6e8, 'kvall', .06],
-  ['guldmjol', 'Golden Flour', 'All food is worth 4% more', 9e8, 'sell', .04]
+  ['salt', 'Sea Salt', 'All food is worth 2% more', 60, 'sell', .02],
+  ['smor', 'Butter', 'Chefs work 3% faster', 80, 'cook', .03],
+  ['chilifrukt', 'Chili', 'The balloon moves 3% faster', 100, 'fly', .03],
+  ['kaffe', 'Coffee', 'The counter serves 3% faster', 250, 'serve', .03],
+  ['honung', 'Honey', 'Golden stoves pay 5% more', 300, 'tip', .05],
+  ['citron', 'Lemon', 'Rush hour lasts 2\u00a0s longer', 400, 'rushT', 2],
+  ['vitlok', 'Garlic', 'Golden stoves light up 4% more often', 1200, 'often', .04],
+  ['gradde', 'Cream', 'Fancy restaurants earn 5% more', 1500, 'fancy', .05],
+  ['is', 'Ice', 'Earn 5% more while away', 1800, 'away', .05],
+  ['orter', 'Fresh Herbs', "Chef's Special boxes pay 5% more", 4000, 'spec', .05],
+  ['olja', 'Olive Oil', 'Evening guests pay 6% more', 5000, 'kvall', .06],
+  ['guldmjol', 'Golden Flour', 'All food is worth 4% more', 7000, 'sell', .04]
 ];
 const TREATS = [                                           // Night Market, första ståndet: hjälp för en enda dag, man väljer två. pris = minst så här mycket, eller så många sekunder av inkomsten
   ['eldflugor', 'Firefly Jar', 'The evening lasts 30\u00a0s longer', 40, 'long', 30, 45],
@@ -598,16 +602,16 @@ const TREATS = [                                           // Night Market, för
 const TILL = ['cream basil ketchup parm basil ketchup bacon parm bacon cheese cream basil bacon basil bacon basil basil parm bacon cream', 'lemon lemon basil bacon lemon basil lemon basil ketchup basil lemon parm lemon basil bacon cream lemon parm lemon lemon'].map(v => v.replace('cheese', 'parm').split(' ').map(k => 't_' + k)), till = (i, m = S.cur) => TILL[m]?.[i], topp = (i, m, q) => q.tmp.includes(till(i, m)) ? 2 : 1;        // vilket tillbehör som passar till varje rätt
 for (const w of TREATS) if (w[4] === 'topp') Object.defineProperty(w, 2, { get: () => { const L = M().f.map((_, i) => i).filter(i => till(i) === w[0]).reverse().slice(0, 2).map(i => DISH[S.cur][i][0]); return L.join(' and ') + ': double pay'; } });
 const TOOLS = [                                            // andra ståndet: verktyg som man behåller för alltid i det tornet. sist: sekunder av inkomsten för dem med en nivå, eller hur många gånger dyrare varje nivå blir
-  ['visp', 'Silver Whisk', 'Chefs work 4% faster', 700, 'cook', .04, 5],
-  ['burk', 'Tip Jar', 'Guests tip 4%. Tap\u00a0the\u00a0jar!', 200, 'dricks', .04, 5],
-  ['rep', 'Rope & Hook', 'Balloon carries 5% more', 3e3, 'cap', .05, 5],
-  ['kassa', 'Cash Register', 'Guests buy 5% more', 12e3, 'buy', .05, 5],
-  ['lampa', 'Big Lantern', 'Evening orders pay 10% more', 5e4, 'eve', .1, 5],
-  ['kniv', 'Sharp Knife', 'Golden stoves need only 2 taps', 15e5, 'knife', 1, 1, 250],
-  ['vackarklocka', 'Alarm Clock', 'Chefs work 1 hour longer while away', 3e7, 'hours', 1, 5],
-  ['hammare', 'Gold Hammer', 'Renovations take half the time', 2e8, 'half', .5, 1, 300],
-  ['lupp', 'Magnifier', '1 free mistake with the critic', 2e9, 'lens', 1, 1, 400],
-  ['skarm', 'Parachutes', 'Drops 25% extra food every trip', 2e10, 'chute', .25, 3, 0, 500]        // dyr: första nivån ungefär när våning 7 öppnas, sedan 500 gånger dyrare för varje
+  ['visp', 'Silver Whisk', 'Chefs work 4% faster', 150, 'cook', .04, 5],
+  ['burk', 'Tip Jar', 'Guests tip 4%. Tap\u00a0the\u00a0jar!', 100, 'dricks', .04, 5],
+  ['rep', 'Rope & Hook', 'Balloon carries 5% more', 300, 'cap', .05, 5],
+  ['kassa', 'Cash Register', 'Guests buy 5% more', 500, 'buy', .05, 5],
+  ['lampa', 'Big Lantern', 'Evening orders pay 10% more', 1000, 'eve', .1, 5],
+  ['kniv', 'Sharp Knife', 'Golden stoves need only 2 taps', 5000, 'knife', 1, 1, 250],
+  ['vackarklocka', 'Alarm Clock', 'Chefs work 1 hour longer while away', 8000, 'hours', 1, 5],
+  ['hammare', 'Gold Hammer', 'Renovations take half the time', 20e3, 'half', .5, 1, 300],
+  ['lupp', 'Magnifier', '1 free mistake with the critic', 60e3, 'lens', 1, 1, 400],
+  ['skarm', 'Parachutes', 'Drops 25% extra food every trip', 15e4, 'chute', .25, 3, 0, 6]        // dyr: första nivån ungefär när våning 7 öppnas, sedan 500 gånger dyrare för varje
 ];
 const SECRETS = [                                          // tredje ståndet: bakom draperiet tills receptet dyker upp i en Mystery Bag
   ['stjarnslev', 'Star Ladle', 'All food is worth twice as much', 'Star Soup', 'sell', 1],
@@ -622,10 +626,10 @@ const TOWERS = [
   { name: 'Old Town', price: 0, make: 1, cost: 1, open: true, sign: 'OLD TOWN',
     rares: [['bar', 'Wild Berries', 0, [1, 11, 12]], ['saffran', 'Saffron', 0, [2, 14, 16]], ['paprika', 'Smoked Paprika', 0, [3, 6, 13]], ['adelost', 'Blue Cheese', 0, [4, 7, 19]], ['tryffel', 'Black Truffle', 0, [5, 8, 17]],
       ['drakchili', 'Dragon Chili', 1, [3, 5, 7, 18]], ['kungsagg', 'Royal Egg', 1, [1, 9, 10, 20]], ['manost', 'Moon Cheese', 1, [4, 10, 15, 18]], ['guldpeppar', 'Golden Pepper', 2, []], ['stjarnsocker', 'Star Sugar', 2, []]] },
-  { name: 'Harbor', price: 1e10, make: 8e7, cost: 4e8, open: true, sign: 'HARBOR',
+  { name: 'Harbor', price: 8e5, make: 40, cost: 150, open: true, sign: 'HARBOR',
     rares: [['bar', 'Wild Berries', 0, [5, 14, 16]], ['saffran', 'Saffron', 0, [4, 12, 11]], ['paprika', 'Smoked Paprika', 0, [2, 7, 13]], ['adelost', 'Blue Cheese', 0, [3, 9, 17]], ['tryffel', 'Black Truffle', 0, [6, 15, 18]],
       ['drakchili', 'Dragon Chili', 1, [2, 8, 11, 19]], ['kungsagg', 'Royal Egg', 1, [1, 10, 16, 20]], ['manost', 'Moon Cheese', 1, [4, 9, 12, 18]], ['guldpeppar', 'Golden Pepper', 2, []], ['stjarnsocker', 'Star Sugar', 2, []]] },
-  { name: 'Beach', price: 2e22, make: 4e16, cost: 2e17, open: true, sign: 'BEACH',
+  { name: 'Beach', price: 4e8, make: 800, cost: 8000, open: true, sign: 'BEACH',
     rares: [['bar', 'Wild Berries', 0, [9, 13, 20]], ['saffran', 'Saffron', 0, [1, 7, 10]], ['paprika', 'Smoked Paprika', 0, [2, 4, 6]], ['adelost', 'Blue Cheese', 0, [3, 8, 17]], ['tryffel', 'Black Truffle', 0, [5, 11, 16]],
       ['drakchili', 'Dragon Chili', 1, [2, 4, 8, 10]], ['kungsagg', 'Royal Egg', 1, [7, 14, 17, 19]], ['manost', 'Moon Cheese', 1, [1, 12, 15, 18]], ['guldpeppar', 'Golden Pepper', 2, []], ['stjarnsocker', 'Star Sugar', 2, []]] }
 ];
@@ -640,7 +644,7 @@ const KEY = 'balloonbistro1', MODE = 'balloonbistro1-lage';
 // våningarnas nivåer, maten i skåpen, maten på disken, ballongens och diskens nivå, prestige, dagen (nt = natt), stjärnor, råvarornas nivåer, ovanliga råvaror, påsar,
 // verktyg, hjälp för i morgon och för i dag, hittade recept (med pris), köpta hemligheter, nattens varor, spökets räknare
 const newTower = (p = 0) => ({ f: [1], bowl: [0], bx: [0], desk: 0, dx: 0, a: 1, b: 1, p, day: { n: 1, t: 0, goal: 0, got: 0, hit: false, nt: 0 }, stars: 0, pan: {}, tl: {}, next: [], tmp: [], paid: {}, rad: {}, ad: 0, hy: [], jar: 0, tur: 0, kite: 0, rec: {}, sec: {}, nm: null, gh: 0, rare: {}, cop: {}, bags: 0, bought: 0, fl: 0, fin: [0, 0, 0, 0].map(() => ({ end: 0, ok: false, sp: 0 })) });
-const fresh = () => ({ v: 1, ek: 2, dl: 1, t: Date.now(), coins: CFG.start, life: 0, cur: 0, m: [newTower(), null, null], charge: .5, sound: true, tut: 0, nk: 0, wk: 0, fk: 0, bagT: 0, bh: 0, hus: 0, row: 0, st: { orders: 0, rush: 0, ups: 0, days: 0 } });
+const fresh = () => ({ v: 1, ek: 3, dl: 1, t: Date.now(), coins: CFG.start, life: 0, cur: 0, m: [newTower(), null, null], charge: .5, sound: true, tut: 0, nk: 0, wk: 0, fk: 0, bagT: 0, bh: 0, hus: 0, row: 0, st: { orders: 0, rush: 0, ups: 0, days: 0 } });
 // provläget: allt är upplåst, och den riktiga sparningen ligger orörd vid sidan av
 const RICH = 1e60;
 const demo = () => ({ ...fresh(), coins: RICH, charge: 1, m: [{ ...newTower(), f: [142, 148, 130, 113, 99, 85, 72, 60, 50, 42, 33, 10], a: 292, b: 280, day: { n: 9, t: 60, goal: 0, got: 0, hit: false }, stars: 6, pan: { salt: 5, smor: 3, chilifrukt: 2 }, tl: { visp: 2, rep: 1 }, rare: { tryffel: 2, bar: 1 }, bags: 3, fin: [{ end: 0, ok: true, sp: 1 }, { end: 0, ok: false, sp: 0 }, { end: 0, ok: false, sp: 0 }, { end: 0, ok: false, sp: 0 }] },
@@ -650,6 +654,7 @@ const slot = () => KEY + (test ? '-' + test : ''), blank = () => test === 'test'
 const $ = s => document.querySelector(s), clamp = (v, a, b) => v < a ? a : v > b ? b : v, rand = (a, b) => a + Math.random() * (b - a), PI = Math.PI, mod = (v, n) => ((v % n) + n) % n, mix = (a, b, t) => a + (b - a) * t, smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 const M = () => S.m[S.cur], lv = (n, g = CFG.step) => g ** (n - 1 - Math.floor(n / CFG.every)) * CFG.boost ** Math.floor(n / CFG.every);
 
+const lvK = n => 1 + CFG.steg / 3 * (n - 1), lvS = (n, c) => 1 + c.a1 * (n - 1) + c.a2 * (n - 1) ** 2;        // köken växer lika mycket för varje nivå, ballongen och disken lite mer för varje
 /* ================= EKONOMI =================
    Alla funktioner tar tornets nummer m och dess tillstånd q, så att en prognos kan räkna på en kopia */
 const ADD = { stay: 0, hours: 0, bag: 0, long: 0, calm: 0, knife: 0, half: 0, lens: 0, flame: 0, ghost: 0, crown: 0, chute: 0, rushT: 0, start: 0, kite: 0, tur: 0, dricks: 0, topp: 0 }, bonus = new WeakMap(), fresh_ = q => bonus.delete(q);      // det här läggs ihop, allt annat multipliceras
@@ -660,15 +665,15 @@ const ups = q => {                                         // alla höjningar i 
 const ware = (q, k) => ups(q)[k] ?? 1, taps = (q = M()) => CFG.order.taps - ups(q).knife, rushX = (q = M()) => CFG.rush.x + ups(q).flame;
 const share = () => { const a = S.m[0]; for (const q of S.m) if (q) { q.rare = a.rare; q.cop = a.cop; q.rec = a.rec; q.sec = a.sec; fresh_(q); } };        // råvaror ur Mystery Bag, recept och hemligheter gäller i alla torn, för alltid
 const rareUp = (m, q, i) => TOWERS[m].rares.reduce((s, [id, , t, fl]) => q.rare[id] && fl.includes(i + 1) ? s * (1 + CFG.rare[t] * q.rare[id]) : s, 1);   // en ovanlig råvara höjer sina våningar
-const finOf = i => i % 5 === 4 ? (i - 4) / 5 : -1, spoons = q => q.fin.reduce((s, r) => s + r.sp, 0), closed = (q, i) => { const r = q.fin[finOf(i)]; return !!r && !r.ok && r.end > 0; }, finUp = (q, i) => { const r = q.fin[finOf(i)]; return !r ? 1 : r.ok ? CFG.fin.x * ware(q, 'fancy') : r.end > 0 ? 0 : 1; };      // finrestaurang: stängd medan den renoveras
+const finOf = i => i % 5 === 4 ? (i - 4) / 5 : -1, spoons = q => q.fin.reduce((s, r) => s + r.sp, 0), closed = (q, i) => { const r = q.fin[finOf(i)]; return !!r && !r.ok && r.end > 0; }, finUp = (q, i) => { const r = q.fin[finOf(i)]; return r?.ok ? CFG.fin.x * ware(q, 'fancy') : 1; };      // finrestaurang: stängd medan den renoveras
 const legend = (m, q) => TOWERS[m].rares.reduce((s, [id, , t]) => t === 2 && q.rare[id] ? s * (1 + CFG.rare[2] * q.rare[id]) : s, 1);
 const rich = (m, q = S.m[m]) => TOWERS[m].make * CFG.prestige.x ** q.p * (1 + CFG.day.star * q.stars) * (1 + CFG.spoon.up * spoons(q)) * ware(q, 'sell') * legend(m, q);
-const make = (i, m = S.cur, q = S.m[m]) => rich(m, q) * ware(q, 'cook') * rareUp(m, q, i) * finUp(q, i) * CFG.make[i] * lv(q.f[i]);                     // mynt per sekund från en våning
+const make = (i, m = S.cur, q = S.m[m]) => rich(m, q) * ware(q, 'cook') * (closed(q, i) ? 0 : 1) * CFG.make[i] * lvK(q.f[i]), varde = (i, m, q) => CFG.value[i] * rareUp(m, q, i) * finUp(q, i);        // make räknar lådor (en låda = pris1), varde = hur många gånger mer rätten är värd än pannkakor
 const total = (m = S.cur, q = S.m[m]) => q.f.reduce((s, _, i) => s + make(i, m, q), 0);
 const LH = 190, GH = 250, STOP = 66, LAND = 85, dist = i => GH + LH * i + STOP - LAND;                                       // höjder i spelets enheter: våning, torg, där ballongen stannar
 const look = (m = S.cur, q = S.m[m]) => CFG.bal.looks.filter(n => q.a >= n).length - 1;
 const vB = (m = S.cur, q = S.m[m]) => CFG.bal.v * (1 + CFG.bal.gain * (1 - Math.exp(-(q.a - 1) / CFG.bal.slow))) * CFG.bal.fast ** look(m, q) * hot(q);
-const capB = (m = S.cur, q = S.m[m]) => rich(m, q) * CFG.bal.cap * ware(q, 'cap') * lv(q.a, CFG.bal.step), capD = (m = S.cur, q = S.m[m]) => rich(m, q) * CFG.desk.cap * ware(q, 'buy') * lv(q.b, CFG.desk.step);
+const capB = (m = S.cur, q = S.m[m]) => rich(m, q) * CFG.bal.cap * ware(q, 'cap') * lvS(q.a, CFG.bal), capD = (m = S.cur, q = S.m[m]) => rich(m, q) * CFG.desk.cap * ware(q, 'buy') * lvS(q.b, CFG.desk);
 const perD = (m = S.cur, q = S.m[m]) => CFG.desk.per / (1 + CFG.desk.gain * (1 - Math.exp(-(q.b - 1) / CFG.desk.slow))) / ware(q, 'serve');
 const burner = q => Math.max(q.fl || 0, Math.min(CFG.bal.fire.length - 1, Math.floor(q.f.length / 5))), hot = q => CFG.bal.fire[burner(q)], accB = q => CFG.bal.acc * hot(q) ** 1.6, loadB = q => CFG.bal.load / hot(q) ** .6;        // brännaren: starkare vid våning 5, 10, 15 och 20, och den är kvar för alltid
 const flyT = (d, v, a) => d >= v * v / a ? d / v + v / a : 2 * Math.sqrt(d / a);                                                            // tid för en flygsträcka med mjuk start och mjukt stopp
@@ -678,7 +683,7 @@ const tripT = (m, q) => {                                  // hur lång en vanli
 };
 const balFlow = (m = S.cur, q = S.m[m]) => Math.min(total(m, q), capB(m, q) * (1 + ups(q).chute) / tripT(m, q));                                                  // så mycket ballongen hinner hämta
 const spec = n => CFG.special.reduce((x, [l, v]) => n >= l ? v : x, 1), spx = (n, q) => { const x = spec(n); return x > 1 ? x * ware(q, 'spec') : 1; }, avg = (n, q) => (CFG.third - 1 + spx(n, q)) / CFG.third;                       // en specialares värde, och vad den gör i snitt
-const earn = (i, m = S.cur, q = S.m[m]) => make(i, m, q) * avg(q.f[i], q) * topp(i, m, q), extra = (m, q) => { const t = total(m, q); return t ? q.f.reduce((s, n, i) => s + make(i, m, q) * avg(n, q) * topp(i, m, q), 0) / t : 1; };       // alla våningar får sin del av ballongen
+const earn = (i, m = S.cur, q = S.m[m]) => make(i, m, q) * varde(i, m, q) * avg(q.f[i], q) * topp(i, m, q), extra = (m, q) => { const t = total(m, q); return t ? q.f.reduce((s, n, i) => s + make(i, m, q) * varde(i, m, q) * avg(n, q) * topp(i, m, q), 0) / t : 1; };       // alla våningar får sin del av ballongen
 const balMax = (m = S.cur, q = S.m[m]) => capB(m, q) * (1 + ups(q).chute) / tripT(m, q);
 const deskMax = (m = S.cur, q = S.m[m]) => capD(m, q) / perD(m, q);
 const flow = (m = S.cur, q = S.m[m]) => q ? Math.min(balFlow(m, q), deskMax(m, q)) * extra(m, q) : 0;                                                  // det som faktiskt säljs
@@ -686,17 +691,18 @@ const flowAll = () => TOWERS.reduce((s, _, m) => s + flow(m), 0);
 
 /* ================= PRISER ================= */
 const level = (k, q = M()) => typeof k === 'number' ? q.f[k] : q[k];
-const rule = k => k === 'a' ? [CFG.bal.cost, CFG.bal.price] : k === 'b' ? [CFG.desk.cost, CFG.desk.price] : [CFG.level[k], CFG.price];
+const rule = k => k === 'a' ? [CFG.bal.cost, CFG.bal.p, CFG.bal.s] : k === 'b' ? [CFG.desk.cost, CFG.desk.p, CFG.desk.s] : [CFG.lvl.c * CFG.value[k], CFG.lvl.p, CFG.lvl.s];
 const LADA = 5, pris1 = (m = S.cur, q = S.m[m]) => LADA * rich(m, q), kap = () => Math.max(pris1(), capB() / 3), bitar = (n, max = 3) => n < pris1() * .5 ? 0 : clamp(Math.ceil(n / kap() - .15), 1, max);        // pris1 = vad en låda säljs för, kap = hur mycket en ritad låda står för
+const jamn = x => { const e = 10 ** Math.max(0, Math.floor(Math.log10(x)) - 2); return Math.ceil(x / e) * e; };        // priser med högst tre siffror som inte är noll
 const NIV = 3, niv = n => Math.floor((n - 1) / NIV) + 1, visa = k => typeof k === 'number' ? niv(M().f[k]) : level(k), antal = (k, b) => typeof k === 'number' ? b * NIV - (M().f[k] - 1) % NIV : b, pris = (k, b = 1) => price(k, antal(k, b));        // niv = nivån man ser, antal = hur många steg b nivåer är
-const price = (k, n, m = S.cur, q = S.m[m]) => { const [c, g] = rule(k); return Math.ceil(TOWERS[m].cost * c * g ** (level(k, q) - 1) * (g ** n - 1) / (g - 1)); };
-const most = k => { const g = rule(k)[1], c = price(k, 1); let n = Math.max(0, Math.floor(Math.log(1 + S.coins * (g - 1) / c) / Math.log(g))); while (n > 0 && price(k, n) > S.coins) n--; while (price(k, n + 1) <= S.coins) n++; return typeof k === 'number' ? Math.floor((n + (M().f[k] - 1) % NIV) / NIV) : n; };
+const price = (k, n, m = S.cur, q = S.m[m]) => { const [c, p, v] = rule(k), l = level(k, q); let x = 0; for (let j = 0; j < n; j++) x += ((l + j + v) / (1 + v)) ** p; x *= TOWERS[m].cost * c; return x < 100 ? Math.ceil(x) : jamn(x); };
+const most = k => { const [c, p, v] = rule(k), nr = typeof k === 'number', K = TOWERS[S.cur].cost * c; let l = level(k), n = 0, x = 0; while (n < 900) { x += K * ((l + n + v) / (1 + v)) ** p; if (x > S.coins * 1.02) break; n++; } n = nr ? Math.floor((n + (M().f[k] - 1) % NIV) / NIV) : n; while (n > 0 && pris(k, n) > S.coins) n--; return n; };
 const openCost = (m = S.cur, q = S.m[m]) => Math.ceil(TOWERS[m].cost * CFG.open[q.f.length]);
 const nextTower = () => { const i = S.m.findIndex(q => !q); return i > 0 && TOWERS[i].open ? i : -1; };
-const preFloor = m => Math.min(MAX, CFG.prestige.floor + CFG.prestige.more * S.m[m].p), prePrice = m => { const i = CFG.prestige.floor + 1 + CFG.prestige.more * S.m[m].p; return TOWERS[m].cost * CFG.open[Math.min(MAX - 1, i)] * 33 ** Math.max(0, i - MAX + 1); };
+const preFloor = m => Math.min(MAX, CFG.prestige.floor + CFG.prestige.more * S.m[m].p), prePrice = m => { const i = CFG.prestige.floor + 1 + CFG.prestige.more * S.m[m].p; return TOWERS[m].cost * CFG.open[Math.min(MAX - 1, i)] * 2 ** Math.max(0, i - MAX + 1); };
 const nice = n => { const e = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1); return Math.max(10, Math.round(n / e) * e); };
 const early = m => Math.min(1, .3 + .12 * S.m[m].day.n), warePrice = (w, m = S.cur, n = S.m[m].pan[w[0]] || 0) => nice(Math.max(TOWERS[m].cost * w[3] * (1 + n), flow(m) * CFG.market.sek[Math.min(n, 4)])), toolPrice = (w, m = S.cur, n = S.m[m].tl[w[0]] || 0) => nice(w[8] ? TOWERS[m].cost * w[3] * w[8] ** n : Math.max(TOWERS[m].cost * w[3] * (1 + n), flow(m) * (w[7] || CFG.night.sek[Math.min(n, 4)] * (n ? 1 : early(m))))), andel = w => {        // tillbehörets rätter jämfört med den rätt som tjänar mest
-  if (w[4] !== 'topp') return 1; const q = M(), T = {}; q.f.forEach((n, i) => { const k = till(i); T[k] = (T[k] || 0) + make(i) * avg(n, q); }); return clamp((T[w[0]] || 0) / Math.max(1e-9, ...Object.values(T)), .04, 1);
+  if (w[4] !== 'topp') return 1; const q = M(), T = {}; q.f.forEach((n, i) => { const k = till(i); T[k] = (T[k] || 0) + make(i) * varde(i, S.cur, q) * avg(n, q); }); return clamp((T[w[0]] || 0) / Math.max(1e-9, ...Object.values(T)), .04, 1);
 }, treatPrice = w => nice(andel(w) * Math.max(TOWERS[S.cur].cost * w[3], flow() * w[6] * Math.min(1, .16 + .12 * (M().day.n - 1))) * 2 ** (M().rad?.[w[0]] || 0));        // q.rad = hur många dagar i rad varje Treat har använts
 const bagPrice = () => { const c = Math.max(CFG.bag.min * TOWERS[S.cur].cost, flow() * CFG.bag.sec * Math.min(6, 1 + CFG.bag.dyr * Math.max(0, nadda() - 4))) * CFG.bag.more ** M().bought * (1 - ups(M()).bag), e = 10 ** Math.max(0, Math.floor(Math.log10(c)) - 1); return Math.ceil(c / e) * e; };
 
@@ -711,7 +717,7 @@ function forecast(m, q0, coins, T) {
     for (let k = 0; k < 40; k++) {
       if (q.f.length < MAX && coins >= openCost(m, q)) { coins -= openCost(m, q); q.f.push(1); continue; }
       const A = balFlow(m, q), B = deskMax(m, q), s = total(m, q); let best = null;
-      if (Math.min(A, B) < s * .985) best = A <= B ? 'a' : 'b'; else { let r = 0; q.f.forEach((n, i) => { const g = earn(i, m, q) * (CFG.step * avg(n + 1, q) / avg(n, q) - 1) / price(i, 1, m, q); if (g > r || !best && best !== 0) { r = g; best = i; } }); }
+      if (Math.min(A, B) < s * .985) best = A <= B ? 'a' : 'b'; else { let r = 0; q.f.forEach((n, i) => { const g = earn(i, m, q) * (lvK(n + 1) / lvK(n) * avg(n + 1, q) / avg(n, q) - 1) / price(i, 1, m, q); if (g > r || !best && best !== 0) { r = g; best = i; } }); }
       const c = price(best, 1, m, q); if (c > coins) break; coins -= c; if (typeof best === 'number') q.f[best]++; else q[best]++;
     }
   }
@@ -721,6 +727,7 @@ function setGoal(q = M(), m = S.cur) { const N = CFG.day.need, k = N[Math.min(q.
 
 const SUF = ['', 'K', 'M', 'B', 'T'];
 const fmt = (n, dec) => {                                  // dec: visa en decimal under 100
+  if (n >= 1000 && n < 9999.5) { const t = String(Math.floor(n + 1e-6)); return t.slice(0, -3) + ',' + t.slice(-3); }
   if (n < 1000) return dec && n < 100 ? (Math.floor(n * 10 + 1e-6) / 10).toFixed(1) : String(Math.floor(n + 1e-6));
   const e = Math.floor(Math.log10(n) / 3 + 1e-9), m = n / 10 ** (e * 3), d = m < 10 ? 2 : m < 100 ? 1 : 0;
   return (Math.floor(m * 10 ** d + 1e-6) / 10 ** d).toFixed(d) + (SUF[e] ?? String.fromCharCode(97 + ((e - 5) / 26 | 0), 97 + (e - 5) % 26));
@@ -752,9 +759,9 @@ function step(real) {
   if (rush > 0) rush = Math.max(0, rush - real); else S.charge = Math.min(1, S.charge + real / CFG.rush.load * ware(q, 'rush'));
   for (let m = 0; m < TOWERS.length; m++) if (m !== S.cur && S.m[m]) gain(flow(m) * real);   // de andra tornen säljer vidare
   for (let i = 0; i < q.f.length; i++) { const w = men[i]; if (closed(q, i)) { w.load = w.ex = 0; w.st = 'cook'; w.t = 0; w.x = from(i, w.j); continue; } const kv = kvick(q.f[i]), dq = dk * kv; w.t += dq;
-    if (w.st === 'cook') { if (w.t >= COOK) { w.st = 'take'; w.t -= COOK; w.load = make(i) * cycle(i, w.j) / (kk * kv) * (q.day.nt ? CFG.night.part : 1); w.n = (w.n || 0) + 1; w.mer = (w.n % CFG.third ? 1 : spx(q.f[i], q)) * topp(i, S.cur, q); w.gava = w.n % CFG.third === 0 && spx(q.f[i], q) > 1; w.ex = w.load * (w.mer - 1); } }
+    if (w.st === 'cook') { if (w.t >= COOK) { w.st = 'take'; w.t -= COOK; w.load = make(i) * cycle(i, w.j) / (kk * kv) * (q.day.nt ? CFG.night.part : 1); w.n = (w.n || 0) + 1; w.sp = w.n % CFG.third ? 1 : spx(q.f[i], q); w.mer = w.sp * topp(i, S.cur, q) * varde(i, S.cur, q); w.gava = w.n % CFG.third === 0 && spx(q.f[i], q) > 1; w.ex = w.load * (w.mer - 1); } }
     else if (w.st === 'take') { if (w.t >= TAKE) { w.st = 'carry'; w.x = from(i, w.j) - V * (w.t - TAKE); } }
-    else if (w.st === 'carry') { w.x -= V * dq; if (w.x <= DROP) { w.t = (DROP - w.x) / V; w.x = DROP; w.st = 'dump'; fx.drop(i, w.gava && w.mer); } }
+    else if (w.st === 'carry') { w.x -= V * dq; if (w.x <= DROP) { w.t = (DROP - w.x) / V; w.x = DROP; w.st = 'dump'; fx.drop(i, w.gava && w.sp * topp(i, S.cur, q)); } }
     else if (w.st === 'dump') { if (w.t >= DUMP) { q.bowl[i] += w.load; q.bx[i] = (q.bx[i] || 0) + (w.ex || 0); w.load = w.ex = 0; w.st = 'back'; w.x = DROP + V * (w.t - DUMP); } }
     else { w.x += V * dq; if (w.x >= from(i, w.j)) { w.t = (w.x - from(i, w.j)) / V; w.x = from(i, w.j); w.st = 'cook'; } }
   }
@@ -1581,7 +1588,7 @@ async function kod() {
   on('#kGo', async () => { let d; try { d = await franKod($('#kIn').value); } catch (e) { return setT($('#kFel'), 'That code does not work. Copy the whole code and try again.'); }
     show(`<h2>Load this game?</h2><p>The code has <b>${d.m[0].f.length} floors</b> and is on <b>day ${Math.max(1, d.m[0].day?.n | 0)}</b>. It replaces the game on this phone.</p><button class="big" id="kJa">Yes, load it</button><button class="big alt" id="dClose">No, keep mine</button>`); on('#dClose', shut); on('#kJa', () => { shut(); closeMarket(); load(d); save(true); toast('Welcome back!', 'Your game is loaded'); }); });
 }
-const VERSION = 69, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
+const VERSION = 70, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
 async function flytta() {                                  // gäster på den gamla länken får med sig sitt spel till den nya
   let k = ''; if (S.life > 60) try { k = '#' + await tillKod(); } catch (e) { } if (dlg.open) shut(); show(`<h2>We have moved!</h2><p>Your phone can't save the game on this page. The new page saves it, and fills your whole screen.</p><a class="big gold" id="dFly" href="${SAJT + k}" target="_blank" rel="noopener">${k ? 'Take my game there' : 'Play there'}</a>${k ? '<button class="big alt" id="dClose">Later</button>' : ''}`); on('#dClose', shut);
 }
@@ -1793,12 +1800,16 @@ function clean(d) {                                        // en sparning kan va
     return { f: w, bowl: w.map((_, i) => num(q.bowl?.[i], 0)), bx: w.map((_, i) => num(q.bx?.[i], 0)), desk: num(q.desk, 0), dx: num(q.dx, 0), a: Math.max(1, Math.floor(num(q.a, 1))), b: Math.max(1, Math.floor(num(q.b, 1))), p: Math.floor(num(q.p, 0)), fl: clamp(Math.floor(num(q.fl, 0)), 0, CFG.bal.fire.length - 1), day, stars: Math.floor(num(q.stars, 0)), pan: old ? Object.fromEntries(ids(PANTRY, q.pan).map(k => [k, CFG.market.max])) : lvl(PANTRY, q.pan, CFG.market.max), tl: lvl(TOOLS, q.tl?.rabatt ? { ...q.tl, burk: Math.max(num(q.tl.burk, 0), num(q.tl.rabatt, 0)) } : q.tl), hy: Array.isArray(q.hy) ? [0, 1, 2, 3].filter(k => q.hy.includes(k)) : [], jar: num(q.jar, 0), tur: num(q.tur, 0), ad: Math.max(Math.min(CFG.adTreats, Math.floor(num(q.ad, 0))), ids(TREATS, q.next).length - CFG.treats), rad: Object.fromEntries(ids(TREATS, q.tmp).map(k => [k, Math.min(200, Math.max(1, Math.floor(num(q.rad?.[k], 1))))])), kite: Math.min(2, Math.floor(num(q.kite, 0))), paid: Object.fromEntries(ids(TREATS, q.next).map(k => [k, num(q.paid?.[k], 0)])), next: ids(TREATS, q.next), tmp: ids(TREATS, q.tmp), rec: Object.fromEntries(SECRETS.map(v => [v[0], num(q.rec?.[v[0]], 0)]).filter(e => e[1])), sec: lvl(SECRETS, q.sec, 1), nm: q.nm && Array.isArray(q.nm.c) && Array.isArray(q.nm.t) ? { n: num(q.nm.n, 0), c: ids(TREATS, q.nm.c), t: ids(TOOLS, q.nm.t) } : null, gh: num(q.gh, 0), rare: Object.fromEntries(T.rares.map(v => [v[0], Math.min(CFG.bag.max, Math.floor(num(q.rare?.[v[0]], 0)))]).filter(v => v[1])), bags: Math.floor(num(q.bags, 0)), bought: Math.floor(num(q.bought, 0)), fin: n.fin.map((_, j) => { const r = q.fin?.[j] || {}; return { end: num(r.end, 0), ok: !!r.ok, sp: Math.min(3, Math.floor(num(r.sp, 0))) }; }) }; });
   { const a = r.m[0], top = (k, L, f) => Object.fromEntries(L.map(id => [id, Math.max(0, ...r.m.map(q => q?.[k]?.[id] || 0))]).filter(e => e[1])); a.rare = top('rare', TOWERS[0].rares.map(v => v[0])); a.cop = Object.fromEntries(Object.entries(d?.m?.[0]?.cop || {}).map(([k, v]) => [k, Math.min(a.rare[k] || 0, Math.floor(num(v, 0)))]).filter(e => a.rare[e[0]] && e[1])); a.rec = top('rec', SECRETS.map(v => v[0])); a.sec = top('sec', SECRETS.map(v => v[0])); for (const q of r.m) if (q) { q.rare = a.rare; q.cop = a.cop; q.rec = a.rec; q.sec = a.sec; } }
   r.hus = [1, 2].includes(r.hus) ? r.hus : r.m[0].f.length >= CFG.night.hus || r.m[0].p > 0 || r.m.some(q => q && Object.keys(q.sec).length) ? 1 : 0;
-  if (d && d.ek !== 2) { const was = (n, g) => g ** (n - 1 - Math.floor(n / 100)) * 1.18 ** Math.floor(n / 100), to = (n, g, h) => { let k = 1; while (k < 999 && lv(k, h) < was(n, g) * .999) k++; return k; }; for (const q of r.m) if (q) { q.f = q.f.map(n => to(n, 1.05, CFG.step)); q.a = to(q.a, 1.10, CFG.bal.step); q.b = to(q.b, 1.10, CFG.desk.step); } }
+  if (d && d.ek !== 2 && d.ek !== 3) { const was = (n, g) => g ** (n - 1 - Math.floor(n / 100)) * 1.18 ** Math.floor(n / 100), to = (n, g, h) => { let k = 1; while (k < 999 && lv(k, h) < was(n, g) * .999) k++; return k; }; for (const q of r.m) if (q) { q.f = q.f.map(n => to(n, 1.05, CFG.step)); q.a = to(q.a, 1.10, CFG.bal.step); q.b = to(q.b, 1.10, CFG.desk.step); } }
   r.bagT = d ? Number.isFinite(d.bagT) ? clamp(Math.floor(d.bagT), 0, 4) : d.tut < 9 ? 0 : 3 : 0; if (r.bagT === 2) r.bagT = 4; r.bh = d ? Math.max(0, Math.floor(num(d.bh, 0))) : 0;
   r.hop = d?.hop ? 1 : 0; r.pv = Math.floor(num(d?.pv, 0)); r.nk = d ? Number.isFinite(d.nk) ? clamp(Math.floor(d.nk), 0, 9) : d.tut < 9 || r.m[0].day.n < 2 ? 0 : 9 : 0; r.wk = d ? clamp(Math.floor(num(d.wk, 0)), 0, 9) : 0; r.fk = d ? clamp(Math.floor(num(d.fk, 0)), 0, 9) : 0; if (r.nk > 1) r.nk = 9;
   r.tut = d ? Number.isFinite(d.tut) ? clamp(Math.floor(d.tut), 0, 9) : 9 : 0;
   if (d && d.dl !== 1) { const L = [144, 180, 216, 240], N = CFG.day.len; for (const q of r.m) if (q && !q.day.nt) { const y = q.day, i = Math.min(y.n, 4) - 1, u = N[i] / L[i]; y.t *= u; y.goal *= u; y.got *= u; } } r.dl = 1;        // en dag som redan pågår krymps lika mycket
-  r.ek = 2;                                                // vilken sorts nivåer sparningen har
+  if (d && d.ek !== 3) {
+    const O = [0, 110, 6500, 2e5, 65e5, 29e7, 14e9, 65e10, 3e13, 92e13, 28e15, 84e16, 25e18, 76e19, 24e21, 8e23, 26e24, 84e25, 28e27, 92e28], C0 = [1, 4e8, 2e17], m = Math.max(0, r.m.findLastIndex(q => q)), n = Math.min(MAX - 1, r.m[m].f.length), u = CFG.open[n] * TOWERS[m].cost / (O[n] * C0[m]); r.coins = Math.min(r.coins * u, 3 * CFG.open[n] * TOWERS[m].cost); r.life *= u;
+    r.m.forEach((q, j) => { if (!q) return; const k = Math.min(MAX - 1, q.f.length), v = CFG.open[k] * TOWERS[j].cost / (O[k] * C0[j]), y = q.day; y.goal *= v; y.got *= v; q.jar *= v; q.bowl = q.f.map(() => 0); q.bx = q.f.map(() => 0); q.desk = q.dx = 0; for (const o of [q.rec, q.paid]) for (const id in o || {}) o[id] = Math.max(10, Math.round(o[id] * v)); });
+  }
+  r.ek = 3;                                                // vilken sorts nivåer sparningen har
   r.cur = r.m[r.cur | 0] ? r.cur | 0 : 0; return r;
 }
 function load(d) { S = clean(d); if (test === 'test') { S.coins = Math.max(S.coins, RICH); const x = clean(demo()).m; S.m = S.m.map((q, m) => q || x[m]); share(); } rush = 0; begin(); build(); down(); if (d?.t) away((Date.now() - d.t) / 1000); ui(); arrow(); }
