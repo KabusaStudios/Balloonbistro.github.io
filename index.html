@@ -557,7 +557,7 @@ const CFG = {
   // beställningar: sekunder mellan dem, hur länge guldspisen väntar, tryck, värde i sekunder av inkomst, mer för varje i rad, högst
   order: { wait: [17, 26], late: [6, 10], stay: 10, taps: 3, pay: 7, row: .1, max: 2, evening: 2 },
   // dagen: längd i sekunder för dag 1, 2, 3 ..., när kvällen börjar, natten. need = hur stor del av prognosen man måste nå, dag för dag
-  day: { len: [144, 180, 216, 240, 240], evening: .7, need: [.7, .85, 1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5], star: .02 },
+  day: { len: [112, 145, 180, 205, 205], evening: .7, need: [.7, .85, 1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5], star: .02 },
   bag: { gles: [6, 18], dyr: .14, sec: 260, min: 900, more: 1.5, sure: 12, tiers: [.66, .24, .05, .05], max: 5, days: 3, floors: 5 },     // Mystery Bag: pris i sekunder av inkomst, minsta pris, dyrare för varje köp samma dag, chanser, högsta nivå på en råvara
   // finrestauranger på våning 5, 10, 15 och 20: renovering i minuter, pris som del av våningens pris, inkomst efteråt, minuter kortare per beställning
   fin: { min: [30, 240, 480, 960], cost: .4, x: 3, order: 1 },
@@ -638,7 +638,7 @@ const KEY = 'balloonbistro1', MODE = 'balloonbistro1-lage';
 // våningarnas nivåer, maten i skåpen, maten på disken, ballongens och diskens nivå, prestige, dagen (nt = natt), stjärnor, råvarornas nivåer, ovanliga råvaror, påsar,
 // verktyg, hjälp för i morgon och för i dag, hittade recept (med pris), köpta hemligheter, nattens varor, spökets räknare
 const newTower = (p = 0) => ({ f: [1], bowl: [0], bx: [0], desk: 0, dx: 0, a: 1, b: 1, p, day: { n: 1, t: 0, goal: 0, got: 0, hit: false, nt: 0 }, stars: 0, pan: {}, tl: {}, next: [], tmp: [], paid: {}, rad: {}, ad: 0, hy: [], jar: 0, tur: 0, kite: 0, rec: {}, sec: {}, nm: null, gh: 0, rare: {}, cop: {}, bags: 0, bought: 0, fl: 0, fin: [0, 0, 0, 0].map(() => ({ end: 0, ok: false, sp: 0 })) });
-const fresh = () => ({ v: 1, ek: 2, t: Date.now(), coins: CFG.start, life: 0, cur: 0, m: [newTower(), null, null], charge: .5, sound: true, tut: 0, nk: 0, wk: 0, fk: 0, bagT: 0, bh: 0, hus: 0, row: 0, st: { orders: 0, rush: 0, ups: 0, days: 0 } });
+const fresh = () => ({ v: 1, ek: 2, dl: 1, t: Date.now(), coins: CFG.start, life: 0, cur: 0, m: [newTower(), null, null], charge: .5, sound: true, tut: 0, nk: 0, wk: 0, fk: 0, bagT: 0, bh: 0, hus: 0, row: 0, st: { orders: 0, rush: 0, ups: 0, days: 0 } });
 // provläget: allt är upplåst, och den riktiga sparningen ligger orörd vid sidan av
 const RICH = 1e60;
 const demo = () => ({ ...fresh(), coins: RICH, charge: 1, m: [{ ...newTower(), f: [142, 148, 130, 113, 99, 85, 72, 60, 50, 42, 33, 10], a: 292, b: 280, day: { n: 9, t: 60, goal: 0, got: 0, hit: false }, stars: 6, pan: { salt: 5, smor: 3, chilifrukt: 2 }, tl: { visp: 2, rep: 1 }, rare: { tryffel: 2, bar: 1 }, bags: 3, fin: [{ end: 0, ok: true, sp: 1 }, { end: 0, ok: false, sp: 0 }, { end: 0, ok: false, sp: 0 }, { end: 0, ok: false, sp: 0 }] },
@@ -1565,7 +1565,7 @@ async function kod() {
   on('#kGo', async () => { let d; try { d = await franKod($('#kIn').value); } catch (e) { return setT($('#kFel'), 'That code does not work. Copy the whole code and try again.'); }
     show(`<h2>Load this game?</h2><p>The code has <b>${d.m[0].f.length} floors</b> and is on <b>day ${Math.max(1, d.m[0].day?.n | 0)}</b>. It replaces the game on this phone.</p><button class="big" id="kJa">Yes, load it</button><button class="big alt" id="dClose">No, keep mine</button>`); on('#dClose', shut); on('#kJa', () => { shut(); closeMarket(); load(d); save(true); toast('Welcome back!', 'Your game is loaded'); }); });
 }
-const VERSION = 66, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
+const VERSION = 67, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
 async function flytta() {                                  // gäster på den gamla länken får med sig sitt spel till den nya
   let k = ''; if (S.life > 60) try { k = '#' + await tillKod(); } catch (e) { } if (dlg.open) shut(); show(`<h2>We have moved!</h2><p>Your phone can't save the game on this page. The new page saves it, and fills your whole screen.</p><a class="big gold" id="dFly" href="${SAJT + k}" target="_blank" rel="noopener">${k ? 'Take my game there' : 'Play there'}</a>${k ? '<button class="big alt" id="dClose">Later</button>' : ''}`); on('#dClose', shut);
 }
@@ -1778,6 +1778,7 @@ function clean(d) {                                        // en sparning kan va
   r.bagT = d ? Number.isFinite(d.bagT) ? clamp(Math.floor(d.bagT), 0, 4) : d.tut < 9 ? 0 : 3 : 0; if (r.bagT === 2) r.bagT = 4; r.bh = d ? Math.max(0, Math.floor(num(d.bh, 0))) : 0;
   r.hop = d?.hop ? 1 : 0; r.pv = Math.floor(num(d?.pv, 0)); r.nk = d ? Number.isFinite(d.nk) ? clamp(Math.floor(d.nk), 0, 9) : d.tut < 9 || r.m[0].day.n < 2 ? 0 : 9 : 0; r.wk = d ? clamp(Math.floor(num(d.wk, 0)), 0, 9) : 0; r.fk = d ? clamp(Math.floor(num(d.fk, 0)), 0, 9) : 0; if (r.nk > 1) r.nk = 9;
   r.tut = d ? Number.isFinite(d.tut) ? clamp(Math.floor(d.tut), 0, 9) : 9 : 0;
+  if (d && d.dl !== 1) { const L = [144, 180, 216, 240], N = CFG.day.len; for (const q of r.m) if (q && !q.day.nt) { const y = q.day, i = Math.min(y.n, 4) - 1, u = N[i] / L[i]; y.t *= u; y.goal *= u; y.got *= u; } } r.dl = 1;        // en dag som redan pågår krymps lika mycket
   r.ek = 2;                                                // vilken sorts nivåer sparningen har
   r.cur = r.m[r.cur | 0] ? r.cur | 0 : 0; return r;
 }
