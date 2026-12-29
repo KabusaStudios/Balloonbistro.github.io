@@ -1140,7 +1140,7 @@ function chef(g, i, w) {
   const m = S.cur, x = CX(i), cooking = w.j || w.st === 'cook', hot = w.hot > 0;
   if (cooking) { shade(g, x + 2, FOOT + 1, 19); const P = pot(DISH[m][i][1]); fig(g, pic(`k${m}_${i}l`), Math.floor(busyT * (hot ? 16 : 7) + i * 3) % 8, 8, 96, P ? 116 : 100, 35, P ? 113.5 : 97.5, x, FOOT, 1, false); }
   if (w.j || w.st !== 'cook') {
-    const h = w.j ? mate(i) : i, wait_ = w.st === 'cook', left = w.st === 'take' || w.st === 'carry' || w.st === 'dump', full = w.st === 'take' && w.t > TAKE * .4 || w.st === 'carry' || w.st === 'dump' && w.t < DUMP * .55, f = w.st === 'carry' || w.st === 'back' ? Math.floor(Math.abs(w.x) / 23 * 8 + w.w * 8) % 8 : 0;
+    const h = w.j ? mate(i) : i, wait_ = w.st === 'cook', left = w.st === 'take' || w.st === 'carry' || w.st === 'dump', full = w.st === 'take' && w.t > TAKE * .4 || w.st === 'carry' || w.st === 'dump' && w.t < DUMP * .55, f = w.st === 'carry' || w.st === 'back' ? Math.floor((left ? 400 - w.x : w.x) / 23 * 8 + w.w * 8) % 8 : 0;
     if (wait_ && !w.j) return; const y = FOOT + (w.j ? 2.5 : 0); shade(g, w.x, y + 1, 19); fig(g, pic(`k${m}_${h}${full ? 'b' : 'g'}`), f, 8, 80, 100, 35, 97.5, w.x, y, 1, left, w.st === 'dump' ? Math.sin(Math.min(1, w.t / DUMP) * PI) * .12 : 0); if (full && w.gava) guldS(g, w.x + (left ? -14.5 : 14.5), y - 30 + Math.abs(Math.sin(f / 8 * 2 * PI)) * 1.2, 6.2);
   }
 }
@@ -1565,7 +1565,7 @@ async function kod() {
   on('#kGo', async () => { let d; try { d = await franKod($('#kIn').value); } catch (e) { return setT($('#kFel'), 'That code does not work. Copy the whole code and try again.'); }
     show(`<h2>Load this game?</h2><p>The code has <b>${d.m[0].f.length} floors</b> and is on <b>day ${Math.max(1, d.m[0].day?.n | 0)}</b>. It replaces the game on this phone.</p><button class="big" id="kJa">Yes, load it</button><button class="big alt" id="dClose">No, keep mine</button>`); on('#dClose', shut); on('#kJa', () => { shut(); closeMarket(); load(d); save(true); toast('Welcome back!', 'Your game is loaded'); }); });
 }
-const VERSION = 65, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
+const VERSION = 66, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
 async function flytta() {                                  // gäster på den gamla länken får med sig sitt spel till den nya
   let k = ''; if (S.life > 60) try { k = '#' + await tillKod(); } catch (e) { } if (dlg.open) shut(); show(`<h2>We have moved!</h2><p>Your phone can't save the game on this page. The new page saves it, and fills your whole screen.</p><a class="big gold" id="dFly" href="${SAJT + k}" target="_blank" rel="noopener">${k ? 'Take my game there' : 'Play there'}</a>${k ? '<button class="big alt" id="dClose">Later</button>' : ''}`); on('#dClose', shut);
 }
