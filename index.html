@@ -159,9 +159,9 @@ h2,p{margin:0}
 .nm span{font-size:max(12px,calc(12*var(--u)));font-weight:600;color:var(--mut)}
 .nm s{text-decoration:none;font:400 max(11px,calc(11*var(--u)))/1.35 var(--disp);color:#472366;background:#ffd34a;border-radius:6px;padding:0 5px}
 /* spisen */
-.sp{position:absolute;left:calc(309*var(--u));top:calc(60.8*var(--u));width:calc(76*var(--u));height:calc(90*var(--u));background:center/100% 100% no-repeat;z-index:1;pointer-events:none;filter:brightness(var(--br,1))}
+.sp{position:absolute;left:calc(309*var(--u));top:calc(60.8*var(--u));width:calc(76*var(--u));height:calc(90*var(--u));background:center/100% 100% no-repeat;z-index:1;pointer-events:none}.dk .sp,.dn .sp{filter:brightness(var(--br,1))}.seg.fjarr{visibility:hidden}
 .front .sp{z-index:3}
-.sp,.ov .g{transition:scale .6s cubic-bezier(.3,1.5,.5,1),filter .6s}.gammal .sp{scale:.84;transform-origin:42% 97%;filter:brightness(calc(.88*var(--br,1))) saturate(.62)}.gammal .ov .g{scale:.86}.nm .till{width:calc(17*var(--u));height:calc(17*var(--u));margin:0 calc(-2*var(--u))}
+.sp,.ov .g{transition:scale .6s cubic-bezier(.3,1.5,.5,1),filter .6s}.gammal .sp,.dk .gammal .sp,.dn .gammal .sp{filter:brightness(calc(.88*var(--br,1))) saturate(.62)}.gammal .sp{scale:.84;transform-origin:42% 97%}.gammal .ov .g{scale:.86}.nm .till{width:calc(17*var(--u));height:calc(17*var(--u));margin:0 calc(-2*var(--u))}
 .told small{display:block;font-size:.84em;font-weight:500;color:#a06a10;margin-top:3px}.gui{display:grid;gap:7px;margin:4px 0 14px}.gui>div{display:grid;grid-template-columns:46px 1fr;gap:11px;align-items:center;text-align:left;background:#fff;border-radius:14px;padding:5px 11px 5px 7px}.gui i{height:42px;background:center/contain no-repeat}.gui p{margin:0;font:500 14.5px/1.25 var(--body);color:#462c6a}
 .gnist{position:absolute;z-index:8;width:7px;height:7px;margin:-3px;border-radius:50%;background:#ffe48a;box-shadow:0 0 8px 2px #ffd24a;pointer-events:none;animation:gnist .85s ease-out both}@keyframes gnist{from{transform:none}to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
 .ov{position:absolute;z-index:5;left:calc(296*var(--u));top:calc(4*var(--u));width:calc(94*var(--u));height:calc(149*var(--u));display:none}
@@ -192,7 +192,7 @@ h2,p{margin:0}
 /* finrestauranger */
 .byg{display:none;position:absolute;z-index:3;left:calc(77*var(--u));top:0;width:calc(318*var(--u));height:calc(193*var(--u));background:url(img/byg.webp) 0 0/100% 100% no-repeat;pointer-events:none}
 .tid{display:none;position:absolute;z-index:4;left:50%;margin-left:calc(50*var(--u));transform:translateX(-50%);top:calc(66*var(--u));padding:calc(4*var(--u)) calc(12*var(--u));border-radius:calc(12*var(--u));background:#38205a;color:#ffe27a;font:400 calc(16*var(--u))/1.2 var(--disp);white-space:nowrap}
-.shut .byg,.shut .tid{display:block}.shut .sp{filter:brightness(.55) saturate(.4)}
+.shut .byg,.shut .tid{display:block}.shut .sp,.dk .shut .sp,.dn .shut .sp{filter:brightness(.55) saturate(.4)}
 .ren{position:absolute;z-index:4;left:calc(121*var(--u));top:calc(33*var(--u));height:calc(25*var(--u));padding:0 calc(9*var(--u));border-radius:calc(9*var(--u));background:linear-gradient(#fff9ee,#e6dcf3);border:calc(1.6*var(--u)) solid #ae8fd4;color:#795d9f;font:400 max(11.5px,calc(12*var(--u)))/1 var(--disp);white-space:nowrap}
 .ren::before{content:"";position:absolute;inset:calc(-8*var(--u)) calc(-6*var(--u))}
 .skd{position:absolute;z-index:1;left:calc(121*var(--u));top:calc(32*var(--u));display:flex;gap:calc(1*var(--u));pointer-events:none}
@@ -317,10 +317,12 @@ a.big{display:grid;place-content:center;text-decoration:none;box-sizing:border-b
 #dusk svg{grid-row:1/3;width:26px;height:26px;padding:5px;box-sizing:border-box;border-radius:50%;background:#4f9a4a;color:#fff}#dusk.miss svg{background:#a04a86}#dusk .nej,#dusk.miss .ja{display:none}#dusk.miss .nej{display:inline}
 #dusk b{font-size:15px;line-height:1.15;color:#ffe9a8}#dusk p{margin:1px 0 0;font-size:13.5px;line-height:1.15}
 #kvall{position:absolute;z-index:6;right:calc(8*var(--u));bottom:calc(var(--dock) + 7*var(--u));display:grid;grid-template-columns:auto auto;gap:calc(8*var(--u));animation:pop .35s}#kvall[hidden]{display:none}
-#kvall .big{width:calc(139*var(--u));min-height:0;height:calc(37*var(--u));font-size:calc(13.8*var(--u));padding:0 calc(5*var(--u));border-radius:calc(14*var(--u));white-space:nowrap}#kvall .big::before{content:"";position:absolute;inset:calc(-5*var(--u)) calc(-3*var(--u))}
-#kvall .lykta img{width:calc(23*var(--u));height:calc(27*var(--u));margin:0}
-.big.lykta{display:flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(#8a6fe0,#5a3fb0);border-color:#3a2580;box-shadow:0 3px 0 #2c1a68,inset 0 2px 0 #fff5}
-.big.lykta img{width:30px;height:34px;object-fit:contain;margin:-4px 0 -4px -4px}
+#kvall .big{width:calc(87*var(--u));min-height:0;height:calc(76*var(--u));font-size:calc(14.2*var(--u));line-height:1.08;padding:calc(4*var(--u)) calc(4*var(--u)) calc(6*var(--u));border-radius:calc(20*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2*var(--u))}#kvall .big::before{content:"";position:absolute;inset:calc(-4*var(--u))}
+#kvall .big svg{width:calc(31*var(--u));height:calc(31*var(--u))}#kvall .big span{white-space:pre-line;text-align:center;position:relative}#kvall .lykta img{width:calc(29*var(--u));height:calc(33*var(--u));margin:0;object-fit:contain;position:relative}
+.big.lykta{background:radial-gradient(circle at 50% 28%,#d79bff 0,#a45cf0 38%,#7a34d2 74%,#6526b8);border:calc(2*var(--u)) solid #e3bcff;color:#fff6ff;text-shadow:0 1.5px 0 #4a1690,0 0 9px #f0c8ff90;box-shadow:0 calc(3.5*var(--u)) 0 #45168c,0 0 calc(17*var(--u)) calc(3*var(--u)) #b066ffa6,inset 0 calc(1.6*var(--u)) 0 #f6e2ffb8}
+.lykta>.gl{display:block;position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}.lykta>.gl::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:30%;background:linear-gradient(90deg,#fff0,#f7e6ffa0 45%,#fff0);transform:translateX(-140%) skewX(-18deg);animation:shine 3.4s infinite ease-in-out .8s}
+.gn{position:absolute;width:calc(10*var(--u));height:calc(10*var(--u));pointer-events:none;background:#fff4c8;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);opacity:0;animation:gnist2 2.6s infinite ease-in-out}@keyframes gnist2{0%,55%,100%{opacity:0;transform:scale(.2) rotate(0)}22%{opacity:1;transform:scale(1) rotate(25deg)}}
+.gn:nth-of-type(2){left:9%;top:14%}.gn:nth-of-type(3){right:10%;top:22%;animation-delay:-.9s;scale:1.2}.gn:nth-of-type(4){left:14%;bottom:36%;animation-delay:-1.7s;scale:.8}.gn:nth-of-type(5){right:12%;bottom:34%;animation-delay:-2.2s;scale:.9}.gn:nth-of-type(6){left:46%;top:4%;animation-delay:-1.3s;scale:.7}
 /* Night Market: byn, och butiken när man har gått in i ett hus */
 #nm{position:absolute;inset:0;z-index:9;overflow:hidden;background:linear-gradient(#150d44 0,#251866 26%,#2a1d70 50%,#1b1650 100%);color:#fdf0da;opacity:0;transition:opacity .55s}
 #nm.on{opacity:1}#nm:focus{outline:none;box-shadow:none}
@@ -417,7 +419,7 @@ p.hylla.las{grid-column:1/-1;margin:0 0 calc(12*var(--u));padding:calc(9*var(--u
 #nmSum{font-size:calc(20*var(--u));color:#fff0cc;display:flex;align-items:center}
 #nmDay{width:auto;min-width:calc(180*var(--u));min-height:calc(41*var(--u));font-size:calc(15.5*var(--u));padding:4px 12px;border-radius:13px}
 </style>
-<div id="dusk" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ja" d="M5 13l5 5 9-11"/><path class="nej" d="M7 7l10 10M17 7L7 17"/></svg><b></b><p></p></div><div id="kvall" hidden><button class="big gold" id="goDay"><i class="gl"></i><i class="tw a"></i><i class="tw b"></i><span></span></button><button class="big lykta" id="goMarket"><img src="img/v_lykta.webp" alt="">Night Market</button></div>
+<div id="dusk" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ja" d="M5 13l5 5 9-11"/><path class="nej" d="M7 7l10 10M17 7L7 17"/></svg><b></b><p></p></div><div id="kvall" hidden><button class="big gold" id="goDay"><i class="gl"></i><i class="tw a"></i><i class="tw b"></i><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#b36a00" stroke-width="2.6" stroke-linecap="round"><path d="M16 3v4M5.500 8l3 2.800M26.500 8l-3 2.800M2.500 19h4M25.500 19h4"/></g><path d="M7.500 23a8.500 8.500 0 0 1 17 0z" fill="#ff8a4a" stroke="#a35c00" stroke-width="1.800" stroke-linejoin="round"/><path d="M3 26.500h26" stroke="#a35c00" stroke-width="2.600" stroke-linecap="round"/></svg><span></span></button><button class="big lykta" id="goMarket"><i class="gl"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><i class="gn"></i><img src="img/v_lykta.webp" alt=""><span>Night<br>Market</span></button></div>
 <section id="nm" hidden role="dialog" tabindex="-1" aria-label="Night Market">
   <i id="byg"></i>
   <svg id="nmMan" viewBox="0 0 390 250" aria-hidden="true"><circle cx="332" cy="50" r="15" fill="#fff1c9"/><circle cx="332" cy="50" r="30" fill="#fff1c9" opacity=".10"/></svg>
@@ -790,7 +792,7 @@ function fly(dt, q) {
 }
 /* Kön */
 const QX = [235, 271, 307, 343, 375, 384], LINE = 3, TVA = 2;        // den sista platsen används bara när kritikern har trängt sig in
-const guest = x => { let k; do k = Math.random() * 16 | 0; while (G.some(g => g.k === k)); return { k, x, y: 0, out: false, go: false, d: rand(0, 20), b: rand(1, 5) }; };
+const guest = x => { let k, n = 0; do k = (M().day.n * 5 + (Math.random() * 8 | 0) * 3) % 16; while (G.some(g => g.k === k) && ++n < 30); varm('g' + k); return { k, x, y: 0, out: false, go: false, d: rand(0, 20), b: rand(1, 5) }; };
 let Mo = { st: 'av', t: 0, x: 480, d: 0, f: 1 };            // mopeden: av, in, stopp, vänd, ut
 const MOX = 268, MOY = 169, VRID = .6;
 function moped(dt, q) {
@@ -810,14 +812,14 @@ function drawMoped(g) {
   const w = Mo.st === 'vänd' ? Math.round(Math.min(1, Mo.t / VRID) * 6) - 1 : -1, iv = pic('mopedv'); if (w >= 0 && w < 5 && ok(iv)) { cell(g, iv, w, 5, Mo.x - 58, MOY - 93.5, 116, 98); return; }      // svängen är ritad på riktigt, sedd bakifrån
   g.save(); g.translate(Mo.x, MOY + shake); g.scale(-f, 1); cell(g, im, run ? Math.floor(Mo.d / 9) % 4 : 0, 4, -62, -93.5, 116, 98); g.restore();
 }
-const LJ = [585, 360], beam = document.createElement('canvas'); { beam.width = 96; beam.height = 64; const g = beam.getContext('2d'); for (let i = 0; i < 96; i++) { const r = 3 + i * .29, a = .30 * (1 - i / 96) ** 1.7, q = g.createLinearGradient(0, 32 - r, 0, 32 + r); q.addColorStop(0, 'rgba(255,224,166,0)'); q.addColorStop(.5, `rgba(255,224,166,${a.toFixed(3)})`); q.addColorStop(1, 'rgba(255,224,166,0)'); g.fillStyle = q; g.fillRect(i, 32 - r, 1, r * 2); } }        // en svag ljuskägla i luften
+const LJ = [410, 252], beam = document.createElement('canvas'); { beam.width = 96; beam.height = 64; const g = beam.getContext('2d'); for (let i = 0; i < 96; i++) { const r = 3 + i * .29, a = .30 * (1 - i / 96) ** 1.7, q = g.createLinearGradient(0, 32 - r, 0, 32 + r); q.addColorStop(0, 'rgba(255,224,166,0)'); q.addColorStop(.5, `rgba(255,224,166,${a.toFixed(3)})`); q.addColorStop(1, 'rgba(255,224,166,0)'); g.fillStyle = q; g.fillRect(i, 32 - r, 1, r * 2); } }        // en svag ljuskägla i luften
 let lampOn = 0;                                            // hur mycket ballongkorgen träffas av ljuset
 function headlight(g) {                                    // lampan lyser upp gatan, väggen, disken och det han kör förbi
   lampOn = 0; if (Mo.st === 'av' && !M().day.nt) return; const im = pic('lj' + S.cur); pic('mopedv'); if (Mo.st === 'av') return;
   const f = Mo.f, a = clamp(nf * 1.4 - .3, 0, 1) * (Mo.st === 'in' ? smooth(Mo.t / .5) : 1); if (a <= 0) return;
   const k = Mo.st === 'in' ? (480 - Mo.x) / (480 - MOX) * 11 : Mo.st === 'stopp' ? 11 : Mo.st === 'vänd' ? 11 + Math.min(1, Mo.t / VRID) * 4 : 15 + (Mo.x - MOX) / 22, i = Math.min(20, Math.floor(k)), u = i < 20 ? k - i : 0, out = clamp(1 - (k - 20) / 2, 0, 1), x = Mo.x - f * 26, y = MOY - 39.7, s = -Math.sign(f || 1);
   g.save(); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .34 * a * Math.abs(f) * out; g.save(); g.translate(x + s * 52, MOY - 22); g.scale(1.9, 1.1); g.drawImage(glimt, -30, -30, 60, 60); g.restore();        // figurer och djur framför lampan
-  g.globalCompositeOperation = 'destination-over'; if (ok(im)) for (const [n, w] of [[i, 1 - u], [i + 1, u]]) if (w > .004) { g.globalAlpha = w * a * out; g.drawImage(im, n % 7 * LJ[0], Math.floor(n / 7) * LJ[1], LJ[0], LJ[1], 0, 0, 390, LJ[1] / 1.5); }        // själva ljuset ligger bakom figurerna
+  g.globalCompositeOperation = 'destination-over'; if (ok(im)) for (const [n, w] of [[i, 1 - u], [i + 1, u]]) if (w > .004) { g.globalAlpha = w * a * out; g.drawImage(im, n % 7 * LJ[0], Math.floor(n / 7) * LJ[1], LJ[0], LJ[1], 0, 0, 390, 240); }        // själva ljuset ligger bakom figurerna
   g.globalCompositeOperation = 'lighter'; g.globalAlpha = a * Math.abs(f); g.save(); g.translate(x, y); g.scale(s * Math.max(.2, Math.abs(f)), 1); g.rotate(.20); g.drawImage(beam, -2, -20, 92, 40); g.restore(); g.globalAlpha = .85 * a * Math.abs(f); g.drawImage(glimt, x - 11, y - 11, 22, 22);
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = a * Math.min(1, Math.abs(f) * 1.6); g.fillStyle = '#fff6da'; g.beginPath(); g.ellipse(x - s * .6, y, 2.1 * Math.max(.3, Math.abs(f)), 3.4, 0, 0, 7); g.fill(); g.restore();
   lampOn = a * clamp((k - 3) / 8, 0, 1) * clamp(1 - (k - 11) / 1.6, 0, 1);
@@ -870,11 +872,11 @@ function critic(dt, q) {
 const goHome = q => { let k = 0; for (const g of G) if (!g.out && !g.home) { g.home = q.day.hit || ups(q).calm ? 1 : 2; g.ht = -k++ * .35; g.go = false; } talk = null; };      // 1 = glad, 2 = sur
 /* Dag och natt. När solen har gått ner väntar allt på spelaren: öppna för nästa dag eller gå till Night Market */
 function days(dt, q) {
-  const d = q.day; nf = clamp(nf + (d.nt ? dt : -dt) / CFG.night.fade, 0, 1); if (d.nt) { nightT += dt; return; }
-  if (learn() || lar_) return; d.t += dt; const T = dayT(q); if (ups(q).kite && !q.kite && phase() > kiteAt(d)) { q.kite = 1; if (low() || segs.some(s => s.on)) snd.bell(); tip('The kite caught a present! Tap it.'); } if (d.t >= T) present(true); if (d.t > T * .7) marketPics(); if (d.t >= T) { d.t = T; d.nt = 1; nightT = 0; order = null; S.st.days++; goods(q); goHome(q); snd.dusk(); say('The sun went down'); save(true); }
+  const d = q.day; nf = clamp(nf + (d.nt ? dt : -dt) / CFG.night.fade, 0, 1); if (d.nt) { nightT += dt; if (nightT > 1.5) marketPics(); return; }
+  if (learn() || lar_) return; d.t += dt; const T = dayT(q); if (ups(q).kite && !q.kite && phase() > kiteAt(d)) { q.kite = 1; if (low() || segs.some(s => s.on)) snd.bell(); tip('The kite caught a present! Tap it.'); } if (d.t >= T) present(true); if (d.t >= T) { d.t = T; d.nt = 1; nightT = 0; order = null; S.st.days++; goods(q); goHome(q); snd.dusk(); say('The sun went down'); save(true); }
 }
 function newDay() {                                        // spelaren öppnar för nästa dag
-  const q = M(), d = q.day; if (!d.nt || moving) return; closeMarket(); d.nt = 0; d.n++; d.t = 0; d.got = 0; d.hit = false; d.krit = 0; delete d.kt; q.bought = 0; q.tmp = q.next; q.next = []; q.rad = Object.fromEntries(q.tmp.filter(k => !k.startsWith('t_')).map(k => [k, (q.rad?.[k] || 0) + 1])); q.ad = 0; q.paid = {}; q.tur = q.kite = 0; fresh_(q); G = G.filter(g => g.x > 400); G.forEach(g => { g.home = 0; g.out = true; });
+  const q = M(), d = q.day; if (!d.nt || moving) return; closeMarket(); setTimeout(slapp, 1600); d.nt = 0; d.n++; d.t = 0; d.got = 0; d.hit = false; d.krit = 0; delete d.kt; q.bought = 0; q.tmp = q.next; q.next = []; q.rad = Object.fromEntries(q.tmp.filter(k => !k.startsWith('t_')).map(k => [k, (q.rad?.[k] || 0) + 1])); q.ad = 0; q.paid = {}; q.tur = q.kite = 0; fresh_(q); G = G.filter(g => g.x > 400); G.forEach(g => { g.home = 0; g.out = true; });
   const luck = Math.random() < CFG.spoon.bag * spoons(q); if (luck) q.bags++; setGoal(); orderIn = nextOrder(); fx.morning(luck); if (ups(q).start) { rush = rushLen = rushSec(q); S.st.rush++; snd.rush(); } ui();
 }
 const phase = () => { const q = M(), d = q.day, D = dayLen(d.n), E = CFG.day.evening; return d.nt ? 1 : d.t < E * D ? d.t / D : Math.min(1, E + (1 - E) * (d.t - E * D) / ((1 - E) * D + ups(q).long)); },        // eldflugorna gör kvällen längre, inte dagen
@@ -1022,9 +1024,22 @@ addEventListener('online', () => { for (const n in pics) if (pics[n].complete &&
 /* Varje figur har en enda bild med en rad per rörelse: kockar bär, går, lagar och gäster går, bär, surar. [y, bredd, höjd] */
 const FIGUR = /^(k\d_\d+|g\d+)([a-z])$/, ROWS = { k: { b: [0, 1536, 240], g: [242, 1536, 240], l: [484, 1843, 0] }, g: { a: [0, 1920, 216], b: [218, 1536, 216], c: [436, 768, 216] } };
 class Rad { constructor(im, [y, w, h]) { this.im = im; this.oy = y; this.w = w; this.h = h; } get complete() { return this.im.complete; } get naturalWidth() { return this.im.naturalWidth && this.w; } get naturalHeight() { return this.h || this.im.naturalHeight - this.oy; } }
-const pic = n => { const q = FIGUR.exec(n); if (!q) return raw(n); const im = raw(q[1]); return (im.rad ??= {})[q[2]] ??= new Rad(im, ROWS[n[0]][q[2]]); };
+const bruk = i => { if (i.complete) { i.sist = clock; i.ritad = true; } return i; };        // en ritad bild ligger uppackad i minnet, 20 gånger större än filen
+const pic = n => { const q = FIGUR.exec(n); if (!q) return bruk(raw(n)); const im = bruk(raw(q[1])); return (im.rad ??= {})[q[2]] ??= new Rad(im, ROWS[n[0]][q[2]]); };
 const ok = i => i.complete && i.naturalWidth > 0;
 const wait = n => new Promise(r => { const i = raw(FIGUR.exec(n)?.[1] || n); if (i.complete) return r(); for (const t of ['load', 'error']) i.addEventListener(t, r, { once: true }); });
+/* Städningen: en bild som inte ritats på ett tag byts mot en likadan som fortfarande är packad. den gamla försvinner ur minnet, och nästa gång finns bilden redan i mobilen */
+const PACK = {}; let staT = 0;
+async function packa(n, i) {
+  i.packas = true; try { const b = PACK[n] ??= await fetch(i.src, { cache: 'force-cache' }).then(r => { if (!r.ok) throw 0; return r.blob(); }), u = URL.createObjectURL(b), j = new Image(); j.decoding = 'async'; j.src = u; await new Promise((r, x) => { j.onload = r; j.onerror = x; }); URL.revokeObjectURL(u); if (pics[n] === i) { pics[n] = j; i.removeAttribute('src'); } } catch (e) { }
+}
+const varm = n => { const i = raw(n); i.decode?.().catch(() => { }); };        // packa upp i förväg, medan figuren ännu är utanför skärmen
+function stada(dt) {
+  if ((staT -= dt) > 0 || nmOpen || cloudy || moving) return; staT = 1; let k = 0;
+  for (const n in pics) { const i = pics[n]; if (i.ritad && !i.packas && clock - i.sist > 25 && ok(i)) { packa(n, i); if (++k > 2) break; } }
+  for (const s of segs) { if (!s.cv) continue; s.vila = s.on || s.nara ? 0 : (s.vila || 0) + 1; if (s.vila > 2) slack(s); const d = s.el.duk; if (d && s.langt && s.vila > 2 && d.c.width > 1) { d.c.width = d.c.height = 1; d.key = 'borta'; } if (s.el.classList.contains('fjarr') !== !!s.langt) s.el.classList.toggle('fjarr', !!s.langt); }
+}
+const tand = s => { s.slack = false; s.cv.width = Math.round(390 * U * dpr); s.cv.height = Math.round(s.h * U * dpr); }, slack = s => { if (s.slack) return; s.slack = true; s.cv.width = s.cv.height = 1; if (s.lc) { s.lc.remove(); s.lc = null; } };        // figurernas duk finns bara nära skärmen
 const mate = i => (i + 7) % 20, stove = i => { const d = DISH[S.cur][i]; return `s_${d[1]}_${d[2]}`; }, gold = i => `s_${DISH[S.cur][i][1]}_guld`;
 const floorPics = i => { const m = S.cur, h = crew(M().f[i]) > 1 ? mate(i) : i; return [M().fin[finOf(i)]?.ok ? `f${m}_${finOf(i)}` : `r${m}_${i}`, `k${m}_${i}l`, `k${m}_${h}b`, `k${m}_${h}g`, stove(i), gold(i), `d${m}_${i}`]; };
 const roomPic = i => { const m = S.cur, j = finOf(i); return M().fin[j]?.ok ? `f${m}_${j}` : `r${m}_${i}`; };
@@ -1045,12 +1060,12 @@ let dukar = [];
 const duk = (host, w, h, c) => { c.className = 'dkb ' + c.className; const d = { host, c, w, h, n: '', key: '' }; dukar.push(d); return d; };
 const dukMatt = d => { const w = Math.round(d.w * U * dpr), h = Math.round(d.h * U * dpr); if (d.c.width !== w || d.c.height !== h) { d.c.width = w; d.c.height = h; d.key = ''; } };
 function mala() {                                          // dag, kvällssol och nattlampor blandas på duken. det som syns målas först, resten en i taget
-  const ke = Math.round(KE * 50) / 50, na = Math.round(NA * 50) / 50, key = ke + '|' + na; let kvar = 3; const todo = dukar.filter(d => d.n && d.key !== key); if (!todo.length) return; todo.sort((a, b) => !!b.s?.on - !!a.s?.on);
-  for (const d of todo) { const day = na < 1 && ke < 1, a = day ? raw(d.n) : null, b = ke > 0 || na > 0 ? raw(d.n + 'e') : null; if (a && !ok(a) || b && !ok(b)) continue; if (kvar-- <= 0 || kvar < 2 && !d.s?.on) break; dukMatt(d); const g = d.c.getContext('2d'), W = d.c.width, H = d.c.height; g.globalAlpha = 1; g.clearRect(0, 0, W, H); if (a) g.drawImage(a, 0, 0, W, H);
+  const ke = Math.round(KE * 50) / 50, na = Math.round(NA * 50) / 50, key = ke + '|' + na; let kvar = 3; const todo = dukar.filter(d => d.n && d.key !== key && !d.s?.langt); if (!todo.length) return; todo.sort((a, b) => !!b.s?.on - !!a.s?.on);
+  for (const d of todo) { const day = na < 1 && ke < 1, a = day ? raw(d.n) : null, b = ke > 0 || na > 0 ? raw(d.n + 'e') : null; if (a && !ok(a) || b && !ok(b)) continue; if (kvar-- <= 0 || kvar < 2 && !d.s?.on) break; if (a) bruk(a); if (b) bruk(b); dukMatt(d); const g = d.c.getContext('2d'), W = d.c.width, H = d.c.height; g.globalAlpha = 1; g.clearRect(0, 0, W, H); if (a) g.drawImage(a, 0, 0, W, H);
     if (b) { const w = b.naturalWidth, h = b.naturalHeight / 2; if (ke > 0 && na < 1) { g.globalAlpha = ke; g.drawImage(b, 0, 0, w, h, 0, 0, W, H); } if (na > 0) { g.globalAlpha = na; g.drawImage(b, 0, h, w, h, 0, 0, W, H); } } d.key = key; d.host.classList.add('dukad'); }
 }
-const prox = new IntersectionObserver(es => { for (const e of es) { const s = segs.find(q => q.el === e.target); if (s) s.nara = e.isIntersecting; } }, { root: world, rootMargin: '260px' });        // figurerna strax utanför skärmen hålls också färska
-const near = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting && e.target.dataset.bg) dress(e.target, e.target.dataset.bg); }, { root: world, rootMargin: '700px' });
+const prox = new IntersectionObserver(es => { for (const e of es) { const s = segs.find(q => q.el === e.target); if (!s) continue; s.nara = e.isIntersecting; if (s.nara && s.type === 'floor') { varm(`k${S.cur}_${s.i}`); if (crew(M().f[s.i]) > 1) varm(`k${S.cur}_${mate(s.i)}`); } } }, { root: world, rootMargin: '420px' });        // figurerna strax utanför skärmen hålls också färska
+const near = new IntersectionObserver(es => { for (const e of es) { const s = segs.find(q => q.el === e.target); if (s) { s.langt = !e.isIntersecting; if (!s.langt) { s.vila = 0; s.el.classList.remove('fjarr'); } } if (e.isIntersecting && e.target.dataset.bg) dress(e.target, e.target.dataset.bg); } }, { root: world, rootMargin: '900px' });
 const el = (cls, img, html) => { const e = document.createElement('section'); e.className = 'seg ' + cls; if (img) e.dataset.bg = img; e.innerHTML = (img ? LAYERS : '') + html; return e; };
 const SHINE = '<i class="gl"></i><i class="tw a"></i><i class="tw b"></i>';
 function hold(btn, act) {                                  // tryck en gång, eller håll inne för att fortsätta
@@ -1101,7 +1116,7 @@ function build() {
 const env = bal.querySelectorAll('.env'), gon = bal.querySelector('.gon'), eld = bal.querySelector('.eld'), car = bal.querySelector('.car'), rot = bal.querySelector('.rot'), numB = bal.querySelector('.num');
 function size() {
   const low = world.scrollHeight - world.scrollTop - world.clientHeight, was = U; U = $('#app').getBoundingClientRect().width / 390; dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-  for (const s of segs) if (s.cv) { s.cv.style.width = 390 * U + 'px'; s.cv.width = Math.round(390 * U * dpr); s.cv.height = Math.round(s.h * U * dpr); }
+  for (const s of segs) if (s.cv) { s.cv.style.width = 390 * U + 'px'; if (!s.slack) tand(s); }
   if (was !== U && was !== 1) world.scrollTop = world.scrollHeight - world.clientHeight - low * U / was;
 }
 const sken = $('#sken'); let glow_ = '';
@@ -1181,7 +1196,7 @@ function sliten(g, i, dt, fram) {                          // bakom kocken ritas
   sätt('tegel', 142, 58, 36, v.tegel); sätt('plank', 185, 66, 56, v.plank, 60); sätt('nat', 318, 14, 30, v.nat); sätt('flagg', 245, 12, 240, v.flagg);
 }
 const glodE = document.createElement('canvas'); { glodE.width = glodE.height = 128; const g = glodE.getContext('2d'), q = g.createRadialGradient(64, 64, 0, 64, 64, 64); for (let k = 0; k <= 10; k++) { const u = k / 10; q.addColorStop(u, `rgba(255,${Math.round(178 - 60 * u)},${Math.round(92 - 40 * u)},${((1 - u) ** 2).toFixed(3)})`); } g.fillStyle = q; g.fillRect(0, 0, 128, 128); }
-const ljusC = [], sprid = (g, x, y, rx, ry, a) => { if (a < .012) return; g.globalAlpha = Math.min(1, a); g.drawImage(glodE, x - rx, y - ry, rx * 2, ry * 2); };
+const MASK = {}, sprid = (g, x, y, rx, ry, a) => { if (a < .012) return; g.globalAlpha = Math.min(1, a); g.drawImage(glodE, x - rx, y - ry, rx * 2, ry * 2); };
 function lampa(g) {                                        // kvällsljuset på figurerna i köket. nära taklampan är de varmt upplysta, vid fönstret ligger de i nattens blå skugga
   if (KE < .01 && NA < .01) return; g.save(); g.globalCompositeOperation = 'source-atop'; if (KE * (1 - NA) > .01) { g.fillStyle = `rgba(255,98,92,${(.16 * KE * (1 - NA)).toFixed(3)})`; g.fillRect(0, 0, 390, LH); }
   if (NA > .01) { const q = g.createRadialGradient(286, 26, 8, 286, 40, 205), a = v => (v * NA).toFixed(3); q.addColorStop(0, `rgba(255,190,96,${a(.34)})`); q.addColorStop(.26, `rgba(255,148,74,${a(.22)})`); q.addColorStop(.48, `rgba(150,62,70,${a(.26)})`); q.addColorStop(.75, `rgba(52,20,94,${a(.42)})`); q.addColorStop(1, `rgba(38,16,94,${a(.54)})`); g.fillStyle = q; g.fillRect(0, 0, 390, LH); }
@@ -1189,11 +1204,11 @@ function lampa(g) {                                        // kvällsljuset på 
 }
 function ljus(g, i, h) {                                   // ljuset från lågorna. i = våning, -1 är torget. först på figurerna, sedan på väggarna bakom dem
   const natt = Math.max(NA, KE * .28); if (natt < .03) { const c = segs.find(v => i < 0 ? v.type === 'base' : v.type === 'floor' && v.i === i)?.lc; if (c && !c.hidden) c.hidden = true; return; } const ey = (i < 0 ? GH : GH + LH * (i + 1)) - B.h - 72, v = (env[1].v || 0) * natt, nara = ey > -190 && ey < h + 190, bas = i < 0, f = Math.sin(clock * 7.3 + i * 2) * .04, stäng = !bas && closed(M(), i);
-  const mask = pic(bas ? 'm' + S.cur : roomPic(i)); if (!ok(mask)) return; const sg = segs.find(v => bas ? v.type === 'base' : v.type === 'floor' && v.i === i); if (!sg?.cv) return; let c = sg.lc; if (!c) { c = sg.lc = document.createElement('canvas'); c.className = 'lj_'; sg.cv.before(c); } const z = .25; if (c.height !== Math.round(h * z)) { c.width = 98; c.height = Math.round(h * z); c.t = -9; } if (c.hidden) c.hidden = false; g.save(); if (clock - c.t > (nara && B.st !== 'rest' ? .09 : .30) || clock < c.t) { c.t = clock - (i & 3) * .02; const l = c.getContext('2d'); l.setTransform(z, 0, 0, z, 0, 0); l.globalCompositeOperation = 'source-over'; l.clearRect(0, 0, 390, h);
+  const mn = bas ? 'm' + S.cur : roomPic(i); let mask = MASK[mn]; if (!mask) { const im = pic(mn); if (!ok(im)) return; mask = MASK[mn] = document.createElement('canvas'); mask.width = 98; mask.height = Math.round(h * .25); const q = mask.getContext('2d'); q.setTransform(.25, 0, 0, .25, 0, 0); if (bas) q.drawImage(im, 0, 0, 390, h); else q.drawImage(im, 77, 0, 318, 193); } const sg = segs.find(v => bas ? v.type === 'base' : v.type === 'floor' && v.i === i); if (!sg?.cv) return; let c = sg.lc; if (!c) { c = sg.lc = document.createElement('canvas'); c.className = 'lj_'; sg.cv.before(c); } const z = .25; if (c.height !== Math.round(h * z)) { c.width = 98; c.height = Math.round(h * z); c.t = -9; } if (c.hidden) c.hidden = false; g.save(); if (clock - c.t > (nara && B.st !== 'rest' ? .09 : .30) || clock < c.t) { c.t = clock - (i & 3) * .02; const l = c.getContext('2d'); l.setTransform(z, 0, 0, z, 0, 0); l.globalCompositeOperation = 'source-over'; l.clearRect(0, 0, 390, h);
   if (nara) { sprid(l, 46, ey, 215, 175, .62 * v); if (!bas) sprid(l, 96, ey + 8, 60, 95, .50 * v); }        // ytterväggen får mest, sedan faller det in genom öppningen
   if (!bas && !stäng) { l.save(); l.beginPath(); l.rect(121, 0, 249, 152); l.clip(); sprid(l, 284, 34, 175, 150, .40 * natt); sprid(l, 346, 116, 74, 58, (.42 + f) * natt); l.restore(); }        // taklampan och spisens lucka
   if (bas) { sprid(l, 163, 92, 95, 70, .30 * natt); if (M().tl.lampa) sprid(l, 217, 72, 46, 46, (.34 + f) * natt); }        // luckan och lyktan
-  l.globalAlpha = 1; l.globalCompositeOperation = 'destination-in'; if (bas) l.drawImage(mask, 0, 0, 390, h); else l.drawImage(mask, 77, 0, 318, 193); }        // bara på huset, inte på himlen. lagret ritas om några gånger i sekunden
+  l.globalAlpha = 1; l.globalCompositeOperation = 'destination-in'; l.drawImage(mask, 0, 0, 390, h); }        // bara på huset, inte på himlen. lagret ritas om några gånger i sekunden
   g.globalCompositeOperation = 'source-atop'; if (nara) sprid(g, 70, ey + 6, 150, 120, .34 * v);        // elden når också dem som står närmast
   g.restore();
 }
@@ -1376,7 +1391,7 @@ function sparkle() { const a = $('#goal').getBoundingClientRect(), o = $('#app')
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), css = c => `rgb(${c.map(v => Math.round(v)).join()})`, blend = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
 const SKY = [[0, '#92acf4', '#ffd6d6'], [.1, '#86b2f7', '#e4e6ff'], [.34, '#8ab0f6', '#f4e4f4'], [.48, '#a7aef0', '#ffd3bc'], [.62, '#d7a0d6', '#ffbd94'], [.75, '#c077cc', '#ff9b8a'], [.86, '#8650c0', '#f27a9e'], [.95, '#472d94', '#b3569f'], [1, '#2f2079', '#7f4aa6']].map(([t, a, b]) => [t, rgb(a), rgb(b)]), NIGHT = [rgb('#1b1250'), rgb('#53399c')], HIGH = [rgb('#3d50c4'), rgb('#9ab4fa')];
 let sky = '', KE = 0, NA = 0, lit_ = '';
-const lit = () => { const m = S.cur; return ['m' + m, 't' + m, 'c' + m, ...M().f.map((_, i) => roomPic(i)).filter(n => !dimmed.has(n))].every(n => ok(pic(n + 'e'))); };        // bara när alla bilder är laddade, utom i rum som väntar på sin
+const lit = () => { const m = S.cur; return ['m' + m, 't' + m, 'c' + m, ...M().f.map((_, i) => roomPic(i)).filter(n => !dimmed.has(n))].every(n => ok(raw(n + 'e'))); };        // bara när alla bilder är laddade, utom i rum som väntar på sin
 function bare() { const n = NA > .994 && lit(), k = !n && KE > .994 && NA < .006 && lit(); tower.classList.toggle('nn', n); tower.classList.toggle('kk', k); }
 function light(t) {                                        // husens ljus: dagsol från vänster, kvällssol från höger, sedan lampor
   KE = smooth((t - .40) / .38); NA = M().day.nt ? Math.max(.55, smooth(nf)) : Math.max(smooth((t - .80) / .20) * .55, t < .3 ? smooth(nf) : 0); const a = KE.toFixed(2), b = NA.toFixed(2); if (a + b === lit_) return; lit_ = a + b;
@@ -1401,7 +1416,7 @@ function chutes() {
 let rit_ = true, ackdt = 0, moln_ = [], tur_ = 0, fdt = .016, dressed = '', glod = .24;       // glod = hur stor lågan är just nu
 function draw(dt) {
   fdt = dt; live_(dt); rider(); star(dt); for (const p of parts) { p.t -= dt; p.y -= 16 * dt; } parts = parts.filter(p => p.t > 0); for (const p of hops) p.t += dt * (rush > 0 ? 2 : 1); hops = hops.filter(p => p.t < p.d);
-  mala(); tur_ = (tur_ + 1) % 4; if (!tur_) for (const c of moln_) c.style.transform = `translate3d(${((Math.sin(clock * .13 + c.dataset.k * 1.7) * 8 + 1) * U).toFixed(2)}px,0,0)`; ackdt += dt; const figdt = Math.min(ackdt, .05); if (rit_) ackdt = 0; if (rit_) for (const s of segs) if (s.g && (s.on || s.nara && !tur_)) { const g = s.g, k = U * dpr; g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, 390, s.h + 1); s.type === 'base' ? drawBase(s, figdt) : drawFloor(s, figdt); }
+  mala(); tur_ = (tur_ + 1) % 4; if (!tur_) for (const c of moln_) c.style.transform = `translate3d(${((Math.sin(clock * .13 + c.dataset.k * 1.7) * 8 + 1) * U).toFixed(2)}px,0,0)`; ackdt += dt; const figdt = Math.min(ackdt, .05); if (rit_) ackdt = 0; if (rit_) for (const s of segs) if (s.g && (s.on || s.nara && !tur_)) { if (s.slack) tand(s); const g = s.g, k = U * dpr; g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, 390, s.h + 1); s.type === 'base' ? drawBase(s, figdt) : drawFloor(s, figdt); }
   // ballongen: gungar lite, lutar efter farten och lyser när han drar i snöret
   const up = B.st === 'up' && B.t < B.T * .92, grab = B.st === 'load' || B.st === 'dump', strip = up ? 'bu' : grab ? 'bl' : 'bv'; if (dressed !== strip && ok(pic(strip))) { dressed = strip; gon.style.backgroundImage = `url(img/${strip}.webp)`; }
   const f = Math.floor(clock * (up ? 9 : grab ? 8 : 5)) % 8, air = B.h > LAND + 4 ? 1 : .35, sway = Math.sin(clock * 1.15) * 1.5 * air, x = 48 + Math.sin(clock * .7) * 1.6 * air, y = B.h + Math.sin(clock * 1.7) * 1.2 * air;
@@ -1566,7 +1581,7 @@ async function kod() {
   on('#kGo', async () => { let d; try { d = await franKod($('#kIn').value); } catch (e) { return setT($('#kFel'), 'That code does not work. Copy the whole code and try again.'); }
     show(`<h2>Load this game?</h2><p>The code has <b>${d.m[0].f.length} floors</b> and is on <b>day ${Math.max(1, d.m[0].day?.n | 0)}</b>. It replaces the game on this phone.</p><button class="big" id="kJa">Yes, load it</button><button class="big alt" id="dClose">No, keep mine</button>`); on('#dClose', shut); on('#kJa', () => { shut(); closeMarket(); load(d); save(true); toast('Welcome back!', 'Your game is loaded'); }); });
 }
-const VERSION = 68, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
+const VERSION = 69, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
 async function flytta() {                                  // gäster på den gamla länken får med sig sitt spel till den nya
   let k = ''; if (S.life > 60) try { k = '#' + await tillKod(); } catch (e) { } if (dlg.open) shut(); show(`<h2>We have moved!</h2><p>Your phone can't save the game on this page. The new page saves it, and fills your whole screen.</p><a class="big gold" id="dFly" href="${SAJT + k}" target="_blank" rel="noopener">${k ? 'Take my game there' : 'Play there'}</a>${k ? '<button class="big alt" id="dClose">Later</button>' : ''}`); on('#dClose', shut);
 }
@@ -1597,13 +1612,16 @@ const goods = (q, m = S.cur) => {                          // nattens varor: fyr
 };
 const nmEl = $('#nm'), SHOPS = [['Treats', ['They only glow at night.', 'Gone by tomorrow night.', 'Choose well. It lasts one day.']], ['Tools', ['Built to last.', 'Good tools, fair price.', 'My father made this one.']], ['???', ['Who sent you?', 'Bring me a recipe...', 'Shh... not so loud.']], ['Flavors', ['It came in with the tide.', 'Only a pinch. Trust me.', 'Old recipe. Older sea.', 'Do not ask where it grows.']]];
 let nmOpen = false, shop = -1, gotPics = false, stand = null, folk = [];
+const slapp = () => {                                       // dagen har börjat: allt från marknaden lämnas tillbaka
+  if (nmOpen || cloudy || !M() || M().day.nt) return; gotPics = false; for (const n in pics) if (/^(n[a-z0-9]|flyg)/.test(n)) { pics[n].onerror = pics[n].onload = null; pics[n].removeAttribute('src'); delete pics[n]; } for (const k in dark) { dark[k].width = dark[k].height = 1; delete dark[k]; } for (const c of [byF, byM, byN, shopC]) c.width = c.height = 1;
+};
 const marketPics = () => { if (gotPics) return; gotPics = true; ['v_lykta', 'flyg', 'nbyb', 'nbyb2', 'nkantv', 'nkanth', 'nvat', 'nbat', 'nbyc', 'nbya', 'nbyl', 'nsk0', 'nsk1', 'nsk2', 'nsk3', 'nvand', 'n1', 'n2', 'nsjo', 'ns0', 'ns1', 'ns2', 'ns3', 'nb0', 'nb1', 'nb2', 'nb3', ...PANTRY.map(w => 'v_' + w[0]), 'v_pase', 'nd', ...TREATS.map(w => 'v_' + w[0])].forEach(pic); };
 let duskN = '', duskT = 0;
 const dusk = (q, d) => {                                   // rutan som väntar när dagen är slut
   const e = $('#dusk'), on = !!d.nt && nf > .55 && !nmOpen, id = S.cur + '.' + d.n; $('#app').classList.toggle('nt', on); if ($('#kvall').hidden === on) $('#kvall').hidden = !on;
   if (on && duskN !== id) { duskN = id; duskT = performance.now(); e.hidden = false; e.classList.remove('bort'); e.classList.toggle('miss', !d.hit); setT(e.querySelector('b'), d.hit ? 'Daily quota met!' : 'Daily quota missed'); setT(e.querySelector('p'), d.hit ? 'Everyone went home happy' : 'New day, new opportunity!'); }
   if (!e.hidden) { const u = performance.now() - duskT, ut = !on || u > 1e4; e.classList.toggle('bort', ut); if (ut && !e.dataset.ut) e.dataset.ut = performance.now(); if (!ut) delete e.dataset.ut; if (ut && performance.now() - e.dataset.ut > 700) { e.hidden = true; delete e.dataset.ut; } $('#app').classList.toggle('skymt', !ut); }
-  if (on || nmOpen) { const t = 'Open for day ' + (d.n + 1); setT($('#goDay span'), t); setT($('#nmDay span'), t); }
+  if (on || nmOpen) { const t = 'Open for day ' + (d.n + 1); setT($('#goDay span'), 'Open\nday ' + (d.n + 1)); setT($('#nmDay span'), t); }
 };
 const buyers = {
   w(id) { return buyWare(id); }, b() { return buyBag() && 'A Mystery Bag'; },
@@ -1637,10 +1655,10 @@ const FLY = { in: .50, out: .78, n: 46, far: 3.3, fast: 1.9 };
 function travel() {
   if (cloudy || nmOpen || moving || !M().day.nt) return; marketPics(); if (calm.matches) return openMarket(); cloudy = true; const e = $('#skyn'), g = e.getContext('2d'), app = $('#app'), r = app.getBoundingClientRect(), W = r.width, H = r.height, q = Math.min(1.5, window.devicePixelRatio || 1); e.width = W * q; e.height = H * q; e.hidden = false; app.classList.add('fard'); snd.dark(); if (ac) harpAt = ac.currentTime + HARP;
   const born = (c, d) => { const a = rand(0, 2 * PI), z = Math.sqrt(rand(.02, 1)) * 1.25; return Object.assign(c, { x: Math.cos(a) * z, y: Math.sin(a) * z * 1.75, d, k: Math.random() * 3 | 0, s: rand(.75, 1.35), a: rand(.28, 1), f: Math.random() < .5 ? -1 : 1 }); }, C = Array.from({ length: FLY.n }, () => born({}, rand(.5, FLY.far))), im = pic('flyg');
-  let t = 0, out = 0, ready = false, last = performance.now(), turn = 0; Promise.race([Promise.all(['flyg', 'nbyb', 'nbyb2', 'nvat', 'nbat', 'nbyc', 'nbya', 'nbyl'].map(wait)), new Promise(z => setTimeout(z, 4000))]).then(() => { ready = true; });
+  let t = 0, out = 0, ready = false, last = performance.now(), turn = 0; Promise.race([Promise.all(['flyg', 'nbyb', 'nbyb2', 'nvat', 'nbat', 'nbyc', 'nbya', 'nbyl', 'nkantv', 'nkanth'].map(n => wait(n).then(() => raw(n).decode?.().catch(() => { })))), new Promise(z => setTimeout(z, 4000))]).then(() => { ready = true; });
   const go = now => {
     const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; if (!out && t > FLY.in + .10 && ready) { out = t; app.classList.remove('fard'); if (!moving && M().day.nt) openMarket(); }
-    const o = out ? (t - out) / FLY.out : 0; if (o >= 1) { e.hidden = true; cloudy = false; return; }
+    const o = out ? (t - out) / FLY.out : 0; if (o >= 1) { e.hidden = true; e.width = e.height = 1; cloudy = false; return; }
     paintFly(g, im, C, W, H, q, { on: smooth(t / .20), o, mist: smooth((t - .16) / (FLY.in - .18)) * (1 - smooth((o - .04) / .62)), turn: turn += dt * .10 }); const v = (out ? mix(FLY.fast, .9, smooth(o)) : mix(1.1, FLY.fast, smooth(t / FLY.in))) * dt;
     for (const c of C) { c.d -= v; if (c.d < .22 && o < .3) born(c, FLY.far); } requestAnimationFrame(go);
   };
@@ -1882,10 +1900,16 @@ function point(b, e, side) {                               // pilen pekar på kn
 }
 $('#tut').addEventListener('click', ev => { const t = kur || learn() || MINI[S.bagT]; if (!t) { TAL.t = TAL.n; return; } if (!ev.target.closest('button')) return; if (info_()) return next_(); if (kur || visT < 1.5) return; hoppa(); sagt = ''; $('#tut').classList.remove('on'); $('#pil').classList.remove('on'); save(true); });
 let rorT = 0; ['pointerdown', 'pointermove', 'touchmove'].forEach(t => document.addEventListener(t, () => { rorT = performance.now(); }, { passive: true, capture: true })); world.addEventListener('scroll', () => { rorT = performance.now(); }, { passive: true });
-let eviga = [], evT = -1;
-function glitter(dt) { if ((evT -= dt) < 0) { evT = .3; eviga = document.getAnimations().filter(a => { if (a.effect?.getTiming().iterations !== Infinity) return false; if (a.playState === 'running') a.pause(); return a.playState === 'paused'; }); } for (const a of eviga) if (a.playState === 'paused') a.currentTime = (a.currentTime || 0) + dt * 1000; }
+let eviga = [], evT = -1, evN = 0;
+function glitter(dt) {
+  evN += dt; if ((evT -= dt) < 0) {
+    evT = .5; const A = document.getAnimations().filter(a => a.effect?.getTiming().iterations === Infinity), L = A.map(a => a.playState); eviga = [];
+    A.forEach((a, k) => { if (L[k] === 'running') { a.tid = a.currentTime || 0; a.pause(); } else if (L[k] !== 'paused') return; a.tid ??= a.currentTime || 0; const e = a.effect.target?.closest?.('.seg'); if (!e || segs.some(v => v.el === e && v.on)) eviga.push(a); });
+  }
+  if (evN < .03) return; const L = eviga.filter(a => a.playState === 'paused'); for (const a of L) a.currentTime = a.tid += evN * 1000; evN = 0;
+}
 function tick(now) {
-  const ror = now - rorT < 2500 || moving || cloudy || nmOpen && panV, rask = ror || !nmOpen && now - rorT < 45e3; rit_ = ror || !rask || !rit_; if (now - last < (rask ? 11 : 28)) { requestAnimationFrame(tick); return; } if (rask) requestAnimationFrame(tick); else setTimeout(() => requestAnimationFrame(tick), 18); music(); let dt = (now - last) / 1000; last = now; if (!(dt > 0) || moving) return; if (dt > 5) { away(dt); dt = .03; } dt = Math.min(dt, 2); clock += dt; glitter(Math.min(dt, .1));
+  const ror = now - rorT < 2500 || moving || cloudy || nmOpen && panV, rask = ror || !nmOpen && now - rorT < 8e3; rit_ = !rask || !rit_; if (now - last < (rask ? 11 : 28)) { requestAnimationFrame(tick); return; } if (rask) requestAnimationFrame(tick); else setTimeout(() => requestAnimationFrame(tick), 18); music(); let dt = (now - last) / 1000; last = now; if (!(dt > 0) || moving) return; if (dt > 5) { away(dt); dt = .03; } dt = Math.min(dt, 2); clock += dt; glitter(Math.min(dt, .1)); stada(dt);
   slo += ((skumA > .3 ? .18 : 1) - slo) * (1 - Math.exp(-dt * 7)); for (let r = dt * slo; r > 0; r -= .05) step(Math.min(r, .05)); nmOpen ? drawMarket(Math.min(dt, .05)) : draw(Math.min(dt, .05)); { const u = Math.min(dt, .2); if (lar_ = tutor(u)) { $('#app').classList.add('pratar'); } else speak(u); }
   if (now - uiT > 140) { uiT = now; ui(); } if (now - saveT > 5000) { saveT = now; save(); arrow(); }
 }
@@ -1895,7 +1919,7 @@ let drag = null, dragged = false;
 const sunTo = x => { const b = $('#goal .day').getBoundingClientRect(), u = clamp((x - b.left) / b.width, 0, 1), q = M(), d = q.day, T = dayT(q); if (u > .965) { if (learn()) endTut(); if (!d.nt) d.t = T; } else { if (d.nt) { d.nt = 0; nf = 0; nightT = 0; orderIn = nextOrder(); G = QX.slice(0, LINE).map(guest); } { const D = dayLen(d.n), E = CFG.day.evening; d.t = u < E ? u * D : E * D + (u - E) / (1 - E) * ((1 - E) * D + ups(q).long); } } ui(); };
 { const e = $('#goal'); e.addEventListener('pointerdown', v => { dragged = false; if (!test || v.clientY - e.getBoundingClientRect().top < 32) return; drag = v.clientX; dragged = true; try { e.setPointerCapture(v.pointerId); } catch (x) { } sunTo(v.clientX); }); e.addEventListener('pointermove', v => { if (drag !== null) sunTo(v.clientX); }); ['pointerup', 'pointercancel'].forEach(t => e.addEventListener(t, () => { drag = null; })); }
 ['pointerup', 'touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, unlock, { passive: true }));
-document.addEventListener('visibilitychange', () => { if (!begun) return; if (document.hidden) { hid = Date.now(); save(true); ac?.suspend(); } else { nyVersion(); ac && unlock(); const s = (Date.now() - hid) / 1000; last = performance.now(); if (hid && s > 3) away(s); hid = 0; } });
+document.addEventListener('visibilitychange', () => { if (!begun) return; if (document.hidden) { hid = Date.now(); save(true); ac?.suspend(); } else { for (const q of dukar) if (q.key !== 'borta') q.key = ''; nyVersion(); ac && unlock(); const s = (Date.now() - hid) / 1000; last = performance.now(); if (hid && s > 3) away(s); hid = 0; } });
 addEventListener('pagehide', () => begun && save(true));
 $('#stars').innerHTML = Array.from({ length: 26 }, (_, k) => `<s style="left:${(k * 37.7 + 11) % 98}%;top:${(k * 23.3 + 6) % 88}%;width:${1.5 + k % 3}px;height:${1.5 + k % 3}px"></s>`).join('');
 async function start(hot) {
