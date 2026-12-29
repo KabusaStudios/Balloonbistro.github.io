@@ -544,20 +544,20 @@ const CFG = {
   price: 1.255,        // varje kocknivå kostar 10 % mer än den förra
   start: 95,           // mynt i början
   // en rad per våning, 1 till 20: mynt per sekund, pris för första nivån, pris för att bygga våningen
-  // alla kök lagar lika fort från början. value = hur många mynt en låda är värd jämfört med pannkakor (5 mynt)
-  steg: .25, make: Array(20).fill(2),
-  value: [1, 1.4, 1.8, 2.4, 3, 3.8, 4.6, 5.6, 6.6, 7.8, 9, 10.4, 12, 13.6, 15.4, 17.2, 19.2, 21.4, 23.6, 26],
+  // våning 1 lagar 0.4 lådor i sekunden, våning 2 hälften fler, våning 3 dubbelt så många och så vidare. steg = vad en nivå ger, mer = hur mycket mer varje ny nivå ger
+  steg: .25, mer: .006, make: Array.from({ length: 20 }, (_, i) => 2 + i),
+value: Array(20).fill(1),
   // pris för ett steg: c * ((steg + s) / (1 + s)) upphöjt till p, i köken också gånger rättens värde
-  lvl: { c: 9, p: 3.6, s: 5 },
+  lvl: { c: 8, p: 3.6, s: 5 },
 
   // Chef's Special: från de här nivåerna är var tredje låda värd så många gånger mer, men den tar bara en lådas plats
   special: [[13, 2], [28, 3], [58, 4], [103, 5]], third: 3,
-  open: [0, 150, 1500, 8000, 5e4, 25e4, 1e6, 28e5, 6e6, 1e7, 16e6, 24e6, 34e6, 46e6, 6e7, 78e6, 1e8, 125e6, 16e7, 2e8],
+  open: [0, 150, 1400, 8000, 45e3, 22e4, 8e5, 2e6, 4e6, 7e6, 11e6, 17e6, 25e6, 34e6, 45e6, 6e7, 77e6, 97e6, 12e7, 15e7],
   // ballongen: vad den bär, hur mycket mer per nivå, fart, hur mycket snabbare den kan bli, acceleration, lastning, lossning, vila, pris.
   // på nivåerna i looks flyger den fast gånger snabbare
-  bal: { cap: 52, step: 1.46, v: 72, gain: 1.6, slow: 22, acc: 95, load: .6, dump: .65, rest: .5, stops: 5, fire: [1, 1.45, 2, 2.6, 2.9], cost: 45, p: 3.2, s: 2, a1: .35, a2: .02, looks: [1, 5, 10, 15, 25, 50, 75], fast: 1.05 },
+  bal: { cap: 52, step: 1.46, v: 72, gain: 1.6, slow: 22, acc: 95, load: .6, dump: .65, rest: .5, stops: 5, fire: [1, 1.45, 2, 2.6, 2.9], cost: 45, p: 3.2, s: 2, a1: .4, a2: .045, looks: [1, 5, 10, 15, 25, 50, 75], fast: 1.05 },
   // disken: vad en gäst köper, hur ofta en gäst får mat
-  desk: { cap: 19, step: 1.46, per: 3.6, gain: 1.1, slow: 22, cost: 38, p: 3.2, s: 2, a1: .3, a2: .012 },
+  desk: { cap: 19, step: 1.46, per: 3.6, gain: 1.1, slow: 22, cost: 38, p: 3.2, s: 2, a1: .35, a2: .03 },
   prestige: { floor: 12, more: 3, x: 5 },   // nyinvigning: börja om från våning 1 men tjäna x gånger mer
   rush: { x: 3, sec: 30, load: 180 },       // rusningstid: fart, längd, laddtid
   // beställningar: sekunder mellan dem, hur länge guldspisen väntar, tryck, värde i sekunder av inkomst, mer för varje i rad, högst
@@ -626,7 +626,7 @@ const TOWERS = [
   { name: 'Old Town', price: 0, make: 1, cost: 1, open: true, sign: 'OLD TOWN',
     rares: [['bar', 'Wild Berries', 0, [1, 11, 12]], ['saffran', 'Saffron', 0, [2, 14, 16]], ['paprika', 'Smoked Paprika', 0, [3, 6, 13]], ['adelost', 'Blue Cheese', 0, [4, 7, 19]], ['tryffel', 'Black Truffle', 0, [5, 8, 17]],
       ['drakchili', 'Dragon Chili', 1, [3, 5, 7, 18]], ['kungsagg', 'Royal Egg', 1, [1, 9, 10, 20]], ['manost', 'Moon Cheese', 1, [4, 10, 15, 18]], ['guldpeppar', 'Golden Pepper', 2, []], ['stjarnsocker', 'Star Sugar', 2, []]] },
-  { name: 'Harbor', price: 8e5, make: 40, cost: 150, open: true, sign: 'HARBOR',
+  { name: 'Harbor', price: 2e6, make: 40, cost: 150, open: true, sign: 'HARBOR',
     rares: [['bar', 'Wild Berries', 0, [5, 14, 16]], ['saffran', 'Saffron', 0, [4, 12, 11]], ['paprika', 'Smoked Paprika', 0, [2, 7, 13]], ['adelost', 'Blue Cheese', 0, [3, 9, 17]], ['tryffel', 'Black Truffle', 0, [6, 15, 18]],
       ['drakchili', 'Dragon Chili', 1, [2, 8, 11, 19]], ['kungsagg', 'Royal Egg', 1, [1, 10, 16, 20]], ['manost', 'Moon Cheese', 1, [4, 9, 12, 18]], ['guldpeppar', 'Golden Pepper', 2, []], ['stjarnsocker', 'Star Sugar', 2, []]] },
   { name: 'Beach', price: 4e8, make: 800, cost: 8000, open: true, sign: 'BEACH',
@@ -654,7 +654,7 @@ const slot = () => KEY + (test ? '-' + test : ''), blank = () => test === 'test'
 const $ = s => document.querySelector(s), clamp = (v, a, b) => v < a ? a : v > b ? b : v, rand = (a, b) => a + Math.random() * (b - a), PI = Math.PI, mod = (v, n) => ((v % n) + n) % n, mix = (a, b, t) => a + (b - a) * t, smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 const M = () => S.m[S.cur], lv = (n, g = CFG.step) => g ** (n - 1 - Math.floor(n / CFG.every)) * CFG.boost ** Math.floor(n / CFG.every);
 
-const lvK = n => 1 + CFG.steg / 3 * (n - 1), lvS = (n, c) => 1 + c.a1 * (n - 1) + c.a2 * (n - 1) ** 2;        // köken växer lika mycket för varje nivå, ballongen och disken lite mer för varje
+const lvK = n => 1 + CFG.steg * (n - 1) / 3 + CFG.mer * ((n - 1) / 3) ** 2, lvS = (n, c) => 1 + c.a1 * (n - 1) + c.a2 * (n - 1) ** 2;        // köken växer lika mycket för varje nivå, ballongen och disken lite mer för varje
 /* ================= EKONOMI =================
    Alla funktioner tar tornets nummer m och dess tillstånd q, så att en prognos kan räkna på en kopia */
 const ADD = { stay: 0, hours: 0, bag: 0, long: 0, calm: 0, knife: 0, half: 0, lens: 0, flame: 0, ghost: 0, crown: 0, chute: 0, rushT: 0, start: 0, kite: 0, tur: 0, dricks: 0, topp: 0 }, bonus = new WeakMap(), fresh_ = q => bonus.delete(q);      // det här läggs ihop, allt annat multipliceras
@@ -691,7 +691,7 @@ const flowAll = () => TOWERS.reduce((s, _, m) => s + flow(m), 0);
 
 /* ================= PRISER ================= */
 const level = (k, q = M()) => typeof k === 'number' ? q.f[k] : q[k];
-const rule = k => k === 'a' ? [CFG.bal.cost, CFG.bal.p, CFG.bal.s] : k === 'b' ? [CFG.desk.cost, CFG.desk.p, CFG.desk.s] : [CFG.lvl.c * CFG.value[k], CFG.lvl.p, CFG.lvl.s];
+const rule = k => k === 'a' ? [CFG.bal.cost, CFG.bal.p, CFG.bal.s] : k === 'b' ? [CFG.desk.cost, CFG.desk.p, CFG.desk.s] : [CFG.lvl.c * CFG.make[k] / 2, CFG.lvl.p, CFG.lvl.s];
 const LADA = 5, pris1 = (m = S.cur, q = S.m[m]) => LADA * rich(m, q), kap = () => Math.max(pris1(), capB() / 3), bitar = (n, max = 3) => n < pris1() * .5 ? 0 : clamp(Math.ceil(n / kap() - .15), 1, max);        // pris1 = vad en låda säljs för, kap = hur mycket en ritad låda står för
 const jamn = x => { const e = 10 ** Math.max(0, Math.floor(Math.log10(x)) - 2); return Math.ceil(x / e) * e; };        // priser med högst tre siffror som inte är noll
 const NIV = 3, niv = n => Math.floor((n - 1) / NIV) + 1, visa = k => typeof k === 'number' ? niv(M().f[k]) : level(k), antal = (k, b) => typeof k === 'number' ? b * NIV - (M().f[k] - 1) % NIV : b, pris = (k, b = 1) => price(k, antal(k, b));        // niv = nivån man ser, antal = hur många steg b nivåer är
@@ -1588,7 +1588,7 @@ async function kod() {
   on('#kGo', async () => { let d; try { d = await franKod($('#kIn').value); } catch (e) { return setT($('#kFel'), 'That code does not work. Copy the whole code and try again.'); }
     show(`<h2>Load this game?</h2><p>The code has <b>${d.m[0].f.length} floors</b> and is on <b>day ${Math.max(1, d.m[0].day?.n | 0)}</b>. It replaces the game on this phone.</p><button class="big" id="kJa">Yes, load it</button><button class="big alt" id="dClose">No, keep mine</button>`); on('#dClose', shut); on('#kJa', () => { shut(); closeMarket(); load(d); save(true); toast('Welcome back!', 'Your game is loaded'); }); });
 }
-const VERSION = 70, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
+const VERSION = 71, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
 async function flytta() {                                  // gäster på den gamla länken får med sig sitt spel till den nya
   let k = ''; if (S.life > 60) try { k = '#' + await tillKod(); } catch (e) { } if (dlg.open) shut(); show(`<h2>We have moved!</h2><p>Your phone can't save the game on this page. The new page saves it, and fills your whole screen.</p><a class="big gold" id="dFly" href="${SAJT + k}" target="_blank" rel="noopener">${k ? 'Take my game there' : 'Play there'}</a>${k ? '<button class="big alt" id="dClose">Later</button>' : ''}`); on('#dClose', shut);
 }
