@@ -1443,8 +1443,9 @@ function speak(dt) {
   const on = TAL.t < TAL.n; e.classList.toggle('on', on); $('#app').classList.toggle('pratar', on); face(e, on && TAL.t < 2.2); $('#pil').classList.remove('on');
 }
 const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const perS = v => (v < 1 ? (Math.floor(v * 100 + 1e-6) / 100).toFixed(2).replace(/0$/, '') : fmt(v, 1)) + '/s';        // köken: lådor, disken: mynt
 const ger = (k, m) => {                                    // hur mycket mer per sekund m nivåer till ger
-  const q = M(), nr = typeof k === 'number', las = () => (nr ? make(k) * 60 : k === 'a' ? capB() : deskMax() * 60) / pris1(), a = las(); nr ? q.f[k] += m : q[k] += m; const b = las(); nr ? q.f[k] -= m : q[k] -= m; const d = Math.max(0, b - a); return '+' + fmt(Math.max(1, d)) + (k === 'a' ? ' boxes' : '/min');
+  const q = M(), nr = typeof k === 'number', las = () => nr ? make(k) / pris1() : k === 'a' ? capB() / pris1() : deskMax() * extra(S.cur, q), a = las(); nr ? q.f[k] += m : q[k] += m; const b = las(); nr ? q.f[k] -= m : q[k] -= m; const d = Math.max(0, b - a); return '+' + (k === 'a' ? fmt(Math.max(1, d)) + ' boxes' : perS(Math.max(.01, d)));
 };
 function ui() {
   if (moving) return; bare(); newFire(); const q = M(), T = total(), A = balFlow(), D = deskMax(), F = Math.min(T, A, D), jam = F < T * .985 ? (A <= D ? kokFull(q) > .95 ? 'a' : '' : diskFull(q) > .95 ? 'b' : '') : '', nm = nextTower(), d = q.day;
@@ -1456,7 +1457,7 @@ function ui() {
       setT(r.b, 'Lv ' + n); setT(r.v, ger(r.k, m)); setT(r.c, fmt(c)); r.btn.classList.toggle('gold', can);
       r.btn.classList.toggle('tip', can && (tr ? jam === r.k : r.k === 0 && q.f[0] === 1 && q.f.length === 1 && !S.cur)); r.btn.setAttribute('aria-label', `${nameOf(r.k)}, level ${n}. Raise it for ${fmt(c)} coins`);
     }
-    if (s.rate) { const tb = s.el.querySelector('.till'), tv = topp(s.i, S.cur, q) > 1; if (tb.hidden === tv) { tb.hidden = !tv; if (tv) tb.src = `img/v_${till(s.i)}.webp`; } s.el.classList.toggle('gammal', niv(q.f[s.i]) < 5 && !q.fin[finOf(s.i)]?.ok); setT(s.rate, fmt(make(s.i) * 60 / pris1()) + '/min'); const x = rareUp(S.cur, q, s.i); s.boost.hidden = x === 1 && !tv; setT(s.boost, tv ? '×2' : '+' + pct(x - 1)); const on = order?.i === s.i && (order.n < order.need || order.t > 0); s.el.classList.toggle('ord', !!on); if (on) [...s.ov.querySelectorAll('.dots i')].forEach((e, k) => { e.classList.toggle('on', k < order.n); e.hidden = k >= order.need; }); if (on) { const e = s.ov.querySelector('.gor'); e.hidden = order.n >= order.need; if (!e.hidden) setT(e, todo()); portrait(s.ov.querySelector('.vem'), order.g.k); } }
+    if (s.rate) { const tb = s.el.querySelector('.till'), tv = topp(s.i, S.cur, q) > 1; if (tb.hidden === tv) { tb.hidden = !tv; if (tv) tb.src = `img/v_${till(s.i)}.webp`; } s.el.classList.toggle('gammal', niv(q.f[s.i]) < 5 && !q.fin[finOf(s.i)]?.ok); setT(s.rate, perS(make(s.i) / pris1())); const x = rareUp(S.cur, q, s.i); s.boost.hidden = x === 1 && !tv; setT(s.boost, tv ? '×2' : '+' + pct(x - 1)); const on = order?.i === s.i && (order.n < order.need || order.t > 0); s.el.classList.toggle('ord', !!on); if (on) [...s.ov.querySelectorAll('.dots i')].forEach((e, k) => { e.classList.toggle('on', k < order.n); e.hidden = k >= order.need; }); if (on) { const e = s.ov.querySelector('.gor'); e.hidden = order.n >= order.need; if (!e.hidden) setT(e, todo()); portrait(s.ov.querySelector('.vem'), order.g.k); } }
     if (s.fin >= 0) { const r = q.fin[s.fin], sh = closed(q, s.i); s.el.classList.toggle('shut', sh); if (sh) setT(s.el.querySelector('.tid'), hm(left(r))); s.ren.hidden = r.ok || sh; if (!s.ren.hidden) { setT(s.ren.lastElementChild, 'Renovate ' + dur(finMin(s.fin))); s.ren.classList.toggle('gold', S.coins >= finPrice(s.i)); } const e = s.el.querySelector('.skd'), h = r.ok ? '<i></i>'.repeat(r.sp) + '<i class="no"></i>'.repeat(3 - r.sp) : ''; if (e.dataset.h !== h) { e.dataset.h = h; e.innerHTML = h; } }
     if (s.btn) { const c = openCost(); setT(s.btn.querySelector('.co'), fmt(c)); s.btn.classList.toggle('gold', c <= S.coins); }
   }
@@ -1565,7 +1566,7 @@ async function kod() {
   on('#kGo', async () => { let d; try { d = await franKod($('#kIn').value); } catch (e) { return setT($('#kFel'), 'That code does not work. Copy the whole code and try again.'); }
     show(`<h2>Load this game?</h2><p>The code has <b>${d.m[0].f.length} floors</b> and is on <b>day ${Math.max(1, d.m[0].day?.n | 0)}</b>. It replaces the game on this phone.</p><button class="big" id="kJa">Yes, load it</button><button class="big alt" id="dClose">No, keep mine</button>`); on('#dClose', shut); on('#kJa', () => { shut(); closeMarket(); load(d); save(true); toast('Welcome back!', 'Your game is loaded'); }); });
 }
-const VERSION = 67, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
+const VERSION = 68, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
 async function flytta() {                                  // gäster på den gamla länken får med sig sitt spel till den nya
   let k = ''; if (S.life > 60) try { k = '#' + await tillKod(); } catch (e) { } if (dlg.open) shut(); show(`<h2>We have moved!</h2><p>Your phone can't save the game on this page. The new page saves it, and fills your whole screen.</p><a class="big gold" id="dFly" href="${SAJT + k}" target="_blank" rel="noopener">${k ? 'Take my game there' : 'Play there'}</a>${k ? '<button class="big alt" id="dClose">Later</button>' : ''}`); on('#dClose', shut);
 }
