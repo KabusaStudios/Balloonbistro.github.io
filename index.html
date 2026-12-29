@@ -283,7 +283,7 @@ a.big{display:grid;place-content:center;text-decoration:none;box-sizing:border-b
 <span id="flag" hidden>Test mode: drag the sun ☀</span>
 
 <style>
-#bar{position:relative;z-index:7;height:var(--dock);padding:calc(3.5*var(--u)) calc(6*var(--u)) 0 calc(10*var(--u));display:grid;grid-template-columns:minmax(0,1fr) repeat(3,calc(64*var(--u)));gap:calc(5*var(--u));align-items:start;background:#f8ecd6;border-top:2.5px solid var(--wood)}
+#bar{position:relative;z-index:7;height:var(--dock);padding:calc(3.5*var(--u)) calc(6*var(--u)) 0 calc(10*var(--u));display:grid;grid-template-columns:minmax(0,1fr) repeat(4,calc(57*var(--u)));gap:calc(5*var(--u));align-items:start;background:#f8ecd6;border-top:2.5px solid var(--wood)}
 #mon{display:flex;align-items:center;gap:calc(6*var(--u));height:calc(43*var(--u));white-space:nowrap}
 #purse{flex:none;width:calc(27*var(--u));height:calc(27*var(--u));border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff3b0,#ffc52e 55%,#d98a00);box-shadow:inset 0 0 0 calc(2*var(--u)) #a35c00}
 #sum{display:block;font-size:calc(20*var(--u));line-height:1.05;color:#462c6a}
@@ -293,6 +293,11 @@ a.big{display:grid;place-content:center;text-decoration:none;box-sizing:border-b
 #bar b{font-size:calc(15*var(--u))}
 #bar small{font-size:max(11.5px,calc(11.5*var(--u)));font-weight:600;white-space:nowrap}
 #bar svg,#bar img{width:calc(23*var(--u));height:calc(22*var(--u));object-fit:contain}
+#btnF .st{display:flex;align-items:flex-end;gap:calc(3*var(--u));height:calc(20*var(--u))}#btnF .st i{width:calc(7*var(--u));border-radius:calc(2.5*var(--u));background:#8a62d0;transition:height .4s}#btnF .st i.sl{background:#e5484d}
+.flo{display:grid;gap:16px;margin:14px 2px 16px}.fr{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:center;text-align:left}.fr svg{width:42px;height:42px}.fr p{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 5px;font-size:16px;font-weight:600;color:#563b7b}.fr p b{font-size:20px;color:#462c6a}
+.fb{position:relative;height:16px;border-radius:8px;background:#e2d3ee}.fb i{display:block;height:100%;border-radius:8px;background:linear-gradient(#a47be4,#7d57c4);box-shadow:inset 0 2px 0 #fff5;transition:width .4s}.fb u{position:absolute;top:-3px;bottom:-3px;width:0;margin-left:-1px;border-left:2.5px dotted #462c6a}.fr:first-child .fb u{display:none}
+.fr.sl .fb i{background:linear-gradient(#ff7b70,#e5484d)}.fr.sl p,.fr.sl p b{color:#b52b32}
+.fsv{margin:0 0 14px;padding:11px 12px;border-radius:14px;background:#ffe0d2;color:#9c2229;font-size:16px;font-weight:600;line-height:1.25}.fsv.ok{background:#e0efcf;color:#33691e}
 #btnS .ch{position:absolute;inset:0;border-radius:calc(12*var(--u));overflow:hidden}
 #btnS .ch::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--p,0%);background:#ffd98a}
 #btnS svg,#btnS small{position:relative}
@@ -302,7 +307,7 @@ a.big{display:grid;place-content:center;text-decoration:none;box-sizing:border-b
 </style>
 <footer id="bar">
   <div id="mon"><i id="purse"></i><div><b id="sum">0</b><span id="rate"></span></div></div>
-  <button id="btnN"><b></b><small>Buy</small></button>
+  <button id="btnF"><span class="st"><i></i><i></i><i></i></span><small>Boxes/s</small></button><button id="btnN"><b></b><small>Buy</small></button>
   <button id="btnS"><i class="ch"></i><i class="gl"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.300 1.800c.9 3.700-.9 5.700-2.700 7.700-1.900 2.100-3.900 4.100-3.900 7.300 0 3.500 2.800 5.700 6.300 5.700s6.300-2.200 6.300-5.600c0-3-1.500-5-2.700-6.500-.3 1.500-.9 2.500-1.900 3 .5-4.400-.1-8.500-1.400-11.600z" fill="#ff8a1e" stroke="#a35c00" stroke-width="1.500" stroke-linejoin="round"/><path d="M12.200 13.600c.3 1.500-.5 2.200-1.200 3-.6.6-1 1.200-1 2 0 1.300 1 2.200 2.200 2.200s2.200-.9 2.200-2.200c0-2-1.300-2.900-2.200-5z" fill="#ffe27a"/></svg><small></small></button>
   <button id="btnM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V8.500L12 3l7 5.500V21z" fill="#e98a5a" stroke="#694e8e" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.300 11h2.600v3H8.300zM13.100 11h2.600v3h-2.600zM10.300 21v-4h3.400v4" fill="#fff3d8" stroke="#694e8e" stroke-width="1.100"/></svg><small>Towers</small><em class="bad" hidden>!</em></button>
 </footer>
@@ -410,7 +415,7 @@ a.big{display:grid;place-content:center;text-decoration:none;box-sizing:border-b
 p.rub{grid-column:1/-1;margin:calc(12*var(--u)) 0 calc(2*var(--u));text-align:center;color:#ffe0a0;font:400 max(16px,calc(19*var(--u)))/1.1 var(--disp)}
 .magi{grid-column:1/-1;padding-bottom:calc(30*var(--u));display:flex;flex-wrap:wrap;justify-content:center;gap:calc(12*var(--u)) calc(14*var(--u))}
 .mag{width:calc(92*var(--u));display:grid;justify-items:center;gap:calc(4*var(--u))}.mag svg{width:calc(80*var(--u));filter:drop-shadow(0 calc(3*var(--u)) calc(3*var(--u)) #1a0f3d88)}.mag b{font:600 max(12px,calc(14*var(--u)))/1 var(--num,Fredoka);color:#d9c4ff}
-.sb{fill:#4a3a86;stroke:#9d84dc;stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:3.4 2.8}.st{fill:none;stroke:#7cc9d8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
+.mag .sb{fill:#4a3a86;stroke:#9d84dc;stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:3.4 2.8}.mag .st{fill:none;stroke:#7cc9d8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
 .mag.vift svg{animation:vift .7s}
 @keyframes vift{25%{transform:skewX(9deg)}55%{transform:skewX(-7deg)}80%{transform:skewX(3deg)}}
 p.hylla.las{grid-column:1/-1;margin:0 0 calc(12*var(--u));padding:calc(9*var(--u));border-radius:calc(12*var(--u));background:#0003;border:2px dashed #ffe0a066;color:#ffe9c4;text-align:center;font:600 max(13px,calc(13.5*var(--u)))/1.2 var(--body)}
@@ -1486,6 +1491,17 @@ const perS = v => (v < 1 ? (Math.floor(v * 100 + 1e-6) / 100).toFixed(2).replace
 const ger = (k, m) => {                                    // hur mycket mer per sekund m nivåer till ger
   const q = M(), nr = typeof k === 'number', las = () => nr ? make(k) / pris1() : k === 'a' ? capB() / pris1() : deskMax() * extra(S.cur, q), a = las(); nr ? q.f[k] += m : q[k] += m; const b = las(); nr ? q.f[k] -= m : q[k] -= m; const d = Math.max(0, b - a); return '+' + (k === 'a' ? fmt(Math.max(1, d)) + ' boxes' : perS(Math.max(.01, d)));
 };
+/* Flödet: allt i lådor per sekund på dagen, så att köken, ballongen och Granny går att jämföra. slow = den som inte hinner med köken */
+const flode = () => { const P = pris1(), v = [total() / P, balMax() / P, deskMax() / P], m = Math.min(v[1], v[2]), slow = m < v[0] * .985 ? (v[1] <= v[2] ? 1 : 2) : 0; return { v, slow, max: Math.max(...v) }; };
+const FIK = ['<path d="M8 20v7h16v-7" fill="#fff" stroke="#8d6bb8" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 20.5C2 19 2.5 11.5 8.5 12 9.5 5.5 22.5 5.5 23.5 12c6-.5 6.5 7 1.5 8.5z" fill="#fff" stroke="#8d6bb8" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 24h16" stroke="#e5484d" stroke-width="2.6"/>', '<path d="M16 2.5c7 0 11 5 11 10.5 0 5-5 8.5-7 10.5h-8c-2-2-7-5.5-7-10.5C5 7.5 9 2.5 16 2.5z" fill="#e5484d"/><path d="M16 2.5c3 0 5 5 5 10.5 0 5-1.5 8.5-2.5 10.5h-5C12.5 21.5 11 18 11 13c0-5.5 2-10.5 5-10.5z" fill="#ff8379"/><rect x="11.5" y="25" width="9" height="5.5" rx="1.6" fill="#a5683a"/>', '<circle cx="16" cy="5.5" r="3.5" fill="#e9e2f2"/><circle cx="16" cy="16" r="11" fill="#e9e2f2"/><circle cx="16" cy="18" r="8.5" fill="#ffd3b0"/><g fill="#eafaff" stroke="#2f8f96" stroke-width="1.7"><circle cx="12.3" cy="17.5" r="3"/><circle cx="19.7" cy="17.5" r="3"/></g><path d="M13 23q3 2 6 0" fill="none" stroke="#b5533a" stroke-width="1.5" stroke-linecap="round"/>'];
+const FNAMN = ['Kitchens cook', 'Balloon carries', 'Granny sells'], lps = v => v < 10 ? (Math.round(v * 10) / 10).toFixed(1) : fmt(Math.round(v));
+function flodeRuta() {
+  show(`<h2>Boxes per second</h2><div class="flo">${FNAMN.map((n, i) => `<div class="fr"><svg viewBox="0 0 32 32" aria-hidden="true">${FIK[i]}</svg><div><p><span>${n}</span><b></b></p><div class="fb"><i></i><u></u></div></div></div>`).join('')}</div><p class="fsv" role="status"></p><button class="big" id="dClose">Got it</button>`, () => {
+    const f = flode(), T = dlg.querySelector('.fsv'); if (!T) return; dlg.querySelectorAll('.fr').forEach((e, i) => { setT(e.querySelector('b'), lps(f.v[i])); e.querySelector('i').style.width = (f.v[i] / f.max * 100).toFixed(1) + '%'; e.querySelector('u').style.left = (f.v[0] / f.max * 100).toFixed(1) + '%'; e.classList.toggle('sl', i === f.slow && i > 0); });
+    T.classList.toggle('ok', !f.slow); setT(T, ['Everyone keeps up. Level up your kitchens!', 'The balloon is too slow. Level it up!', 'Granny is too slow. Level her up!'][f.slow]);
+  });
+  dlgLive(); on('#dClose', shut); snd.buy();
+}
 function ui() {
   if (moving) return; bare(); newFire(); const q = M(), T = total(), A = balFlow(), D = deskMax(), F = Math.min(T, A, D), jam = F < T * .985 ? (A <= D ? kokFull(q) > .95 ? 'a' : '' : diskFull(q) > .95 ? 'b' : '') : '', nm = nextTower(), d = q.day;
   setT($('#rate'), '+' + fmt((flowAll() - flow()) + flow() * (rush > 0 ? rushX(q) : 1) * (d.nt ? CFG.night.slow * CFG.night.part : 1), 1) + '/s'); $('#flag').hidden = !test; if (test) setT($('#flag'), (test === 'test' ? 'Test mode' : 'Test mode day 1') + ': drag the sun ☀'); $('#app').classList.toggle('test', !!test);
@@ -1510,6 +1526,7 @@ function ui() {
   if (jam && clock > jamOff) { jamT = clock + 7; jamOff = clock + 90; } if (!jam && clock > jamT) jamOff = Math.min(jamOff, clock + 20); const first = !S.hop && !S.cur && q.f.length === 1 && !q.p && d.n < 3; let msg = q.tl.burk && !S.st.jar && (q.jar || 0) > jarMax(q) * .97 && low() ? 'The tip jar is full! Tap it.' : first && q.f[0] === 1 && pris(0) <= S.coins ? 'Gold means tap here. Level up the pancakes!' : jam && clock < jamT ? (jam === 'a' ? 'I can\'t carry it all! Level up my balloon.' : 'The line is slow. Level up the counter!') : first && q.f[0] > 4 && q.f[0] < 9 ? 'Save up for floor 2' : G.some(g => g.crit && !g.out) && spyT > CFG.spoon.stay - 9 ? 'Someone in the line looks suspicious...' : L && !d.hit && phase() < .76 && d.n < 4 ? 'Evening! Orders come faster now and pay double.' : ''; if (learn()) msg = ''; tip(msg);
   arrow();
   setT($('#btnN b'), mode ? '×' + mode : 'Max'); $('#btnN').setAttribute('aria-label', mode ? `Buys ${mode} levels at a time, tap to change` : 'Buys as many levels as you can afford, tap to change'); $('#btnM em').hidden = !(nm > 0 && S.coins >= TOWERS[nm].price);
+  { const f = flode(), e = $('#btnF'), k = f.v.map(v => Math.round(v / f.max * 20)).join() + f.slow; if (e.dataset.k !== k) { e.dataset.k = k; e.querySelectorAll('.st i').forEach((x, i) => { x.style.height = Math.max(12, f.v[i] / f.max * 100).toFixed(0) + '%'; x.classList.toggle('sl', i > 0 && i === f.slow); }); e.setAttribute('aria-label', 'Boxes per second. ' + ['Everyone keeps up', 'The balloon is slowest', 'Granny is slowest'][f.slow]); } }
   const bs = $('#btnS'), rdy = rush <= 0 && S.charge >= 1; bs.classList.toggle('gold', rdy); bs.classList.toggle('run', rush > 0); bs.querySelector('.ch').style.setProperty('--p', (rush > 0 ? 4 + rush / rushLen * 96 : rdy ? 0 : 4 + S.charge * 92) + '%');
   setT(bs.querySelector('small'), rush > 0 ? Math.ceil(rush) + ' s' : rdy ? 'Rush ×' + rushX(q) : mmss((1 - S.charge) * CFG.rush.load / ware(q, 'rush'))); bs.setAttribute('aria-label', `Rush hour, ${rushX(q)} times the speed`); $('#glow').classList.toggle('on', rush > 0); if (dlg.open && dlgLive) dlgLive();
 }
@@ -1606,7 +1623,7 @@ async function kod() {
   on('#kGo', async () => { let d; try { d = await franKod($('#kIn').value); } catch (e) { return setT($('#kFel'), 'That code does not work. Copy the whole code and try again.'); }
     show(`<h2>Load this game?</h2><p>The code has <b>${d.m[0].f.length} floors</b> and is on <b>day ${Math.max(1, d.m[0].day?.n | 0)}</b>. It replaces the game on this phone.</p><button class="big" id="kJa">Yes, load it</button><button class="big alt" id="dClose">No, keep mine</button>`); on('#dClose', shut); on('#kJa', () => { shut(); closeMarket(); load(d); save(true); toast('Welcome back!', 'Your game is loaded'); }); });
 }
-const VERSION = 74, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
+const VERSION = 75, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
 async function flytta() {                                  // gäster på den gamla länken får med sig sitt spel till den nya
   let k = ''; if (S.life > 60) try { k = '#' + await tillKod(); } catch (e) { } if (dlg.open) shut(); show(`<h2>We have moved!</h2><p>Your phone can't save the game on this page. The new page saves it, and fills your whole screen.</p><a class="big gold" id="dFly" href="${SAJT + k}" target="_blank" rel="noopener">${k ? 'Take my game there' : 'Play there'}</a>${k ? '<button class="big alt" id="dClose">Later</button>' : ''}`); on('#dClose', shut);
 }
@@ -2065,7 +2082,7 @@ function tick(now) {
   slo += ((skumA > .3 ? .18 : 1) - slo) * (1 - Math.exp(-dt * 7)); for (let r = dt * slo; r > 0; r -= .05) step(Math.min(r, .05)); nmOpen ? plats ? drawUt(Math.min(dt, .05)) : cloudy && nmEl.classList.contains('borta') || drawMarket(Math.min(dt, .05)) : draw(Math.min(dt, .05)); { const u = Math.min(dt, .2); if (lar_ = tutor(u)) { $('#app').classList.add('pratar'); } else speak(u); }
   if (now - uiT > 140) { uiT = now; ui(); } if (now - saveT > 5000) { saveT = now; save(); arrow(); }
 }
-$('#btnN').addEventListener('click', () => { mode = { 1: 5, 5: 0, 0: 1 }[mode] ?? 1; snd.buy(); ui(); }); $('#btnS').addEventListener('click', startRush); $('#btnM').addEventListener('click', towers); $('#btnMenu').addEventListener('click', menu); $('#goal').addEventListener('click', () => { if (dragged) { dragged = false; return; } goalInfo(); });
+$('#btnN').addEventListener('click', () => { mode = { 1: 5, 5: 0, 0: 1 }[mode] ?? 1; snd.buy(); ui(); }); $('#btnS').addEventListener('click', startRush); $('#btnF').addEventListener('click', flodeRuta); $('#btnM').addEventListener('click', towers); $('#btnMenu').addEventListener('click', menu); $('#goal').addEventListener('click', () => { if (dragged) { dragged = false; return; } goalInfo(); });
 /* Provläget: dra solen med fingret för att hoppa i dygnet. Längst till höger blir det natt */
 let drag = null, dragged = false;
 const sunTo = x => { const b = $('#goal .day').getBoundingClientRect(), u = clamp((x - b.left) / b.width, 0, 1), q = M(), d = q.day, T = dayT(q); if (u > .965) { if (learn()) endTut(); if (!d.nt) d.t = T; } else { if (d.nt) { d.nt = 0; nf = 0; nightT = 0; orderIn = nextOrder(); G = QX.slice(0, LINE).map(guest); } { const D = dayLen(d.n), E = CFG.day.evening; d.t = u < E ? u * D : E * D + (u - E) / (1 - E) * ((1 - E) * D + ups(q).long); } } ui(); };
