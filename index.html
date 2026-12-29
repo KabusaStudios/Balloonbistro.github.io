@@ -224,6 +224,8 @@ h2,p{margin:0}
 @keyframes slag{40%{transform:scale(1.22,.78)}}
 .up{position:absolute;z-index:7;pointer-events:none;font:400 calc(16*var(--u)) var(--disp);color:#fff;-webkit-text-stroke:calc(4*var(--u)) #432966;paint-order:stroke fill;white-space:nowrap;animation:up .9s both}
 .up.g{color:#ffe27a;font-size:calc(20*var(--u))}
+.up.m{font-size:calc(14*var(--u));-webkit-text-stroke-width:calc(3.4*var(--u));animation-name:upm}
+@keyframes upm{0%{transform:translate(-50%,0) scale(.6)}20%{transform:translate(-50%,-5px) scale(1.08);opacity:1}100%{transform:translate(-50%,-17px);opacity:0}}
 @keyframes up{0%{transform:translate(-50%,0) scale(.6)}20%{transform:translate(-50%,-10px) scale(1.12);opacity:1}100%{transform:translate(-50%,-36px);opacity:0}}
 /* finrestauranger */
 .byg{display:none;position:absolute;z-index:3;left:calc(77*var(--u));top:0;width:calc(318*var(--u));height:calc(193*var(--u));background:url(img/byg.webp) 0 0/100% 100% no-repeat;pointer-events:none}
@@ -794,6 +796,10 @@ const fmt = (n, dec) => {                                  // dec: visa en decim
   const e = Math.floor(Math.log10(n) / 3 + 1e-9), m = n / 10 ** (e * 3), d = m < 10 ? 2 : m < 100 ? 1 : 0;
   return (Math.floor(m * 10 ** d + 1e-6) / 10 ** d).toFixed(d) + (SUF[e] ?? String.fromCharCode(97 + ((e - 5) / 26 | 0), 97 + (e - 5) % 26));
 };
+const kort = n => {                                        // kort summa för det som flyger upp: 950, 4.9K, 12K, 1.3M. avrundas alltid nedåt
+  if (n < 1000) return String(Math.floor(n + 1e-6)); const e = Math.floor(Math.log10(n) / 3 + 1e-9), m = n / 10 ** (e * 3);
+  return String(m < 10 ? Math.floor(m * 10 + 1e-6) / 10 : Math.floor(m + 1e-6)) + (SUF[e] ?? String.fromCharCode(97 + ((e - 5) / 26 | 0), 97 + (e - 5) % 26));
+};
 const pct = v => Math.round(v * 100) + '%', short = n => fmt(n).replace(/\.0+(?=\D|$)/, '').replace(/(\.\d*?)0+(?=\D|$)/, '$1');
 
 /* ================= SPELREGLER =================
@@ -923,10 +929,10 @@ async function adSlot() {                                  // en reklamfilm ger 
 }
 const jarMax = (q, m = S.cur) => flow(m, q) * ups(q).dricks * CFG.jar, tips = (q, n) => { if (ups(q).dricks) q.jar = Math.max(q.jar || 0, Math.min(jarMax(q), (q.jar || 0) + n * ups(q).dricks)); };
 const lucky = () => { SAK.katt = 1; if (low()) parts.push({ txt: 'Lucky! ×3', x: 252, y: 58, t: 1.5 }); };
-function emptyJar(e) { const q = M(), n = q.jar || 0; if (n < 1) { SAK.burk = .6; snd.plop(1); return; } q.jar = 0; SAK.burk = 1; S.st.jar = 1; sell(n); pop(e, JX, 66, '+' + fmt(n), true); snd.coin(); snd.plop(3); save(true); ui(); }
+function emptyJar(e) { const q = M(), n = q.jar || 0; if (n < 1) { SAK.burk = .6; snd.plop(1); return; } q.jar = 0; SAK.burk = 1; S.st.jar = 1; sell(n); pop(e, JX, 66, '+' + kort(n), true); snd.coin(); snd.plop(3); save(true); ui(); }
 const kiteAt = d => .30 + mod(d.n * .379, 1) * .30;        // när på dagen draken fångar sitt paket
 function present(auto) {                                   // paketet i draken. den som inte trycker får mynten när solen går ner
-  const q = M(); if (q.kite !== 1) return; q.kite = 2; const n = Math.max(10, flow() * CFG.kite); sell(n); if (auto) return; const s = segs.find(v => v.type === 'floor' && v.on) || segs.at(-1), r = $('#gava').getBoundingClientRect(), a = s.el.getBoundingClientRect(); pop(s.el, clamp((r.left - a.left) / U + 20, 50, 300), (r.top - a.top) / U + 10, '+' + fmt(n), true); snd.perfect();
+  const q = M(); if (q.kite !== 1) return; q.kite = 2; const n = Math.max(10, flow() * CFG.kite); sell(n); if (auto) return; const s = segs.find(v => v.type === 'floor' && v.on) || segs.at(-1), r = $('#gava').getBoundingClientRect(), a = s.el.getBoundingClientRect(); pop(s.el, clamp((r.left - a.left) / U + 20, 50, 300), (r.top - a.top) / U + 10, '+' + kort(n), true); snd.perfect();
   if (Math.random() < .1) { q.bags++; toast('Lucky catch!', 'There was a Mystery Bag in the present.'); snd.big(); } save(true); ui();
 }
 /* Finrestauranger: renovera, vänta, öppna igen */
@@ -970,7 +976,7 @@ const portrait = (c, k) => { const im = pic(`g${k}a`); if (c.k === k || !ok(im))
 function tapStove(i, ghost) {                              // tre tryck: hacka, vänd, klart. ghost = spöket lagar
   if (!order || order.i !== i || order.n >= order.need) return; order.n++; const s = segs.find(q => q.i === i && q.type === 'floor'), ov = s.ov; ov.classList.remove('hit'); void ov.offsetWidth; ov.classList.add('hit'); men[i].hot = 1.1; if (!ghost) buzz(12);
   if (order.n < order.need) { snd.chop(order.n); const e = ov.querySelector('.gor'); e.classList.remove('ny'); void e.offsetWidth; e.classList.add('ny'); }
-  else { const n = orderPay(); sell(n); S.row++; S.st.orders++; M().fin.forEach(r => { if (r.end && !r.ok) r.end -= CFG.fin.order * 1e3; }); if (S.wk < 9) { S.wk = 2; kurT = 0; } lapp(s.el, 'Thanks! +' + fmt(n), true); order.g.tack = 2; order.g.sur = 0; snd.perfect(); if (!ghost) buzz([15, 25, 30]); fx.perfect(i); order.t = Math.min(order.t, .35); }
+  else { const n = orderPay(); sell(n); S.row++; S.st.orders++; M().fin.forEach(r => { if (r.end && !r.ok) r.end -= CFG.fin.order * 1e3; }); if (S.wk < 9) { S.wk = 2; kurT = 0; } lapp(s.el, 'Thanks! +' + kort(n), true); order.g.tack = 2; order.g.sur = 0; snd.perfect(); if (!ghost) buzz([15, 25, 30]); fx.perfect(i); order.t = Math.min(order.t, .35); }
   ui();
 }
 const nameOf = k => k === 'a' ? 'The balloon' : k === 'b' ? 'The counter' : DISH[S.cur][k][0];
@@ -1145,7 +1151,7 @@ function hold(btn, act) {                                  // tryck en gång, el
   btn.addEventListener('pointerdown', () => { held = false; stop(); const rep = () => { held = true; t = act() ? setTimeout(rep, 110) : 0; }; t = setTimeout(rep, 450); });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => btn.addEventListener(n, stop)); btn.addEventListener('click', () => { if (!held) act(); held = false; }); btn.addEventListener('contextmenu', e => e.preventDefault());
 }
-const pop = (e, x, y, txt, g) => { const p = document.createElement('span'); p.className = 'up' + (g ? ' g' : ''); p.textContent = txt; p.style.left = `calc(${x}*var(--u))`; p.style.top = `calc(${y}*var(--u))`; e.append(p); setTimeout(() => p.remove(), 900); const r = p.getBoundingClientRect(), a = $('#app').getBoundingClientRect(), o = r.right - a.right + 6; if (o > 0) p.style.left = `calc(${x}*var(--u) - ${o}px)`; };
+const pop = (e, x, y, txt, g) => { const p = document.createElement('span'); p.className = 'up' + (g ? ' g' : '') + (txt[0] === '+' ? ' m' : ''); p.textContent = txt; p.style.left = `calc(${x}*var(--u))`; p.style.top = `calc(${y}*var(--u))`; e.append(p); setTimeout(() => p.remove(), 900); const r = p.getBoundingClientRect(), a = $('#app').getBoundingClientRect(), o = r.right - a.right + 6; if (o > 0) p.style.left = `calc(${x}*var(--u) - ${o}px)`; };
 const SIGN = { k: '<svg class="sy" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21h10v-6.6a5 5 0 0 0 1.6-9.6 5 5 0 0 0-2.8-.2 5 5 0 0 0-7.6 0 5 5 0 0 0-2.8.2A5 5 0 0 0 7 14.4z" fill="currentColor"/></svg>', a: '<svg class="sy" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v5H3zM4.6 10.6h14.8L18 21H6z" fill="currentColor"/></svg>', b: '<svg class="sy" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.4 3.5h3.2v3A8.6 8.6 0 0 1 20.6 15H3.4a8.6 8.6 0 0 1 7-8.5zM2 17h20v3.5H2z" fill="currentColor"/></svg>' };
 const snart = k => finOf(k) >= 0 && M().fin[finOf(k)]?.ok ? null : NYTT.find(x => x[0] === niv(M().f[k]) + 1)?.[1];        // något stort på nästa nivå
 const nytt = (k, a, b) => {                                // små lagningar glittrar bara till, de stora får ett rop
@@ -1388,7 +1394,7 @@ function drawBase(s, dt) {
   }
   const sb = s.spy ??= s.el.querySelector('#spy'); if (sb.hidden === !!spy) sb.hidden = !spy; if (spy) sb.style.left = `calc(${(spy.x - 19).toFixed(1)}*var(--u))`;
   for (const c of CH) if (c.st === 1 && c.h < CHL + 190) { g.globalAlpha = .9 * (1 - (c.h - CHL) / 190); shade(g, mix(69, CHX, smooth(clamp((CHL + 300 - c.h) / 300, 0, 1))), 166, 10 + (c.h - CHL) * .05); g.globalAlpha = 1; }
-  drawMoped(g); flying(g, 'desk'); critter(g, 'base'); g.save(); g.beginPath(); g.rect(0, 0, 390, GH); g.rect(100, 56, 119, 50.5); g.clip('evenodd'); tint(g, GH, 1); g.restore(); headlight(g); ljus(g, -1, GH); zzz(g); if (m === 1) cabin(g); pill(g, q.desk / pris1(), 163, 129, diskFull(q), 'b'); chat(g); wish(g); for (const p of parts) { g.globalAlpha = Math.min(1, p.t * 2.5); g.font = "400 18px Caprasimo,ui-rounded,sans-serif"; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 4.8; g.strokeStyle = '#432966'; g.strokeText(p.txt, p.x, p.y); g.fillStyle = '#ffe27a'; g.fillText(p.txt, p.x, p.y); g.globalAlpha = 1; }
+  drawMoped(g); flying(g, 'desk'); critter(g, 'base'); g.save(); g.beginPath(); g.rect(0, 0, 390, GH); g.rect(100, 56, 119, 50.5); g.clip('evenodd'); tint(g, GH, 1); g.restore(); headlight(g); ljus(g, -1, GH); zzz(g); if (m === 1) cabin(g); pill(g, q.desk / pris1(), 163, 129, diskFull(q), 'b'); chat(g); wish(g); for (const p of parts) { g.globalAlpha = Math.min(1, p.t * 2.5); g.font = `400 ${p.z || 18}px Caprasimo,ui-rounded,sans-serif`; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = p.z ? 3.8 : 4.8; g.strokeStyle = '#432966'; g.strokeText(p.txt, p.x, p.y); g.fillStyle = '#ffe27a'; g.fillText(p.txt, p.x, p.y); g.globalAlpha = 1; }
 }
 /* Djuren: ett i taget dyker upp vid torget eller på en fönsterhylla. Trycker man på dem händer något, och man får några mynt */
 const ZOO = { mas: { s: 'aMasS', f: 'aMasF', z: .86 }, duva: { s: 'aDuvS', f: 'aDuvF', z: .74 }, katt: { s: 'aKatt', z: 1.04 }, fisk: { s: 'aFisk', z: .70 } }, VISIT = [['katt', 'duva', 'duva'], ['mas', 'fisk', 'mas']], PERCH = [[[163, 47], [10, 46]], [[163, 47], [108, 150]], [[163, 47], [104, 163]]];        // den första platsen är alltid ledig, de andra bara när ballongen är uppe
@@ -1422,7 +1428,7 @@ function rider() {                                         // fågeln på ballon
   const z = zoo, on = z?.at === 'ball'; if (pip.hidden === on) pip.hidden = !on; if (!on) return; const { s, f, z: k } = ZOO[z.k], sit = z.st === 'sit', n = sit ? s : f, w = (sit ? 56 : 72) * k, h = (sit ? 46 : 64) * k, u = Math.floor(z.t * 1.6), F = !sit ? Math.floor(z.t * 13) % 8 : z.hit ? 4 + Math.floor(z.t * 8) % 2 : [0, 1, 2, 0, 3, 0, 1, 2, 4, 5, 0, 1, 3, 0][u % 14];
   if (F === 4 && sit && z.cry !== u && z.k === 'mas') { z.cry = u; snd.gull(.4); } if (pipN !== n) { pipN = n; pip.style.backgroundImage = `url(${adr(`${n}`)})`; pip.style.width = w * U + 'px'; pip.style.height = h * U + 'px'; } pip.style.backgroundPositionX = F / 7 * 100 + '%'; pip.style.transform = `translate(${((z.x - (sit ? 27 : 36) * k) * U).toFixed(1)}px,${((z.y - 193 - (sit ? 39 : 58) * k) * U).toFixed(1)}px)`;
 }
-const reward = (z, e, x, y) => { z.hit = true; const n = Math.max(5, flow() * 6); gain(n); pop(e, x, y, '+' + fmt(n), true); buzz(15); z.hop = .7; ({ mas: () => snd.gull(), duva: () => snd.coo(), katt: () => snd.meow(), krabba: () => snd.clack(), fisk: () => snd.plop(4) })[z.k](); if (z.st === 'sit' && ZOO[z.k].f) { z.t = 0; z.n = .7; } ui(); };
+const reward = (z, e, x, y) => { z.hit = true; const n = Math.max(5, flow() * 6); gain(n); pop(e, x, y, '+' + kort(n), true); buzz(15); z.hop = .7; ({ mas: () => snd.gull(), duva: () => snd.coo(), katt: () => snd.meow(), krabba: () => snd.clack(), fisk: () => snd.plop(4) })[z.k](); if (z.st === 'sit' && ZOO[z.k].f) { z.t = 0; z.n = .7; } ui(); };
 const spr = (g, n, f, k, w, h, ax, ay, x, y, z, flip, tilt) => fig(g, pic(n), f, k, w, h, ax, ay, x, y, z, flip, tilt);
 function critter(g, at) {
   const z = zoo; if (!z || z.at !== at) return; const { s, f, z: k } = ZOO[z.k];
@@ -1480,7 +1486,7 @@ const fx = {
   open() { if (low()) crunch(.26, .045, 620); },
   soft() { if (low()) { hop('desk', CHX, 160, 184, 100, 30, .62, .10, .84); later_(.72, () => snd.plop(2)); } },
   land() { if (low() && B.load > 0) { const q = M(), n = clamp(boxes(B.load / capB()), 1, 6), D = DISK.length; deskO = bitar(q.desk, D); deskG = Math.min(D, deskO + n); const fri = deskG - deskO; for (let k = 0; k < n; k++) { const [x, y] = SHELF[n - 1 - k], [X, Y] = DISK[Math.min(D - 1, deskO + k)], ny = k < fri; hop('desk', x, 165 + y, X, Y, x < 48 ? 34 : 20, .60, k * .11, .8, ny ? 'desk' : '', 'bal'); later_(k * .11, () => { dipV += 24; }); later_(.60 + k * .11, () => snd.plop(k + 1)); } } },
-  paid(n) { bump = 1; SAK.kassa = .35; if (low()) { parts.push({ txt: '+' + fmt(n), x: 236, y: 82, t: 1.3 }); snd.cash(); } },
+  paid(n) { bump = 1; SAK.kassa = .35; if (low()) { parts.push({ txt: '+' + kort(n), x: 236, y: 80, t: 1.3, v: 7, z: 13 }); snd.cash(); } },
   fire() { const r = bal.getBoundingClientRect(), a = world.getBoundingClientRect(); if (r.top > a.top - 40 && r.top < a.bottom + 60) snd.fire(); },
   perfect(i) { for (let k = 0; k < 3; k++) hop(i, 338, 96, 300 - k * 6, 60, 20, .4, k * .06, .7); },
   morning(luck) { snd.dawn(); toast('Good morning!', (luck ? 'Your Golden Spoons brought a Mystery Bag! ' : '') + 'Our quota today is ' + short(M().day.goal) + ' coins before sunset.'); save(true); }
@@ -1514,7 +1520,7 @@ function chutes() {
 }
 let rit_ = true, ackdt = 0, moln_ = [], tur_ = 0, fdt = .016, dressed = '', glod = .24;       // glod = hur stor lågan är just nu
 function draw(dt) {
-  fdt = dt; live_(dt); rider(); star(dt); for (const p of parts) { p.t -= dt; p.y -= 16 * dt; } parts = parts.filter(p => p.t > 0); for (const p of hops) p.t += dt * (rush > 0 ? 2 : 1); hops = hops.filter(p => p.t < p.d);
+  fdt = dt; live_(dt); rider(); star(dt); for (const p of parts) { p.t -= dt; p.y -= (p.v || 16) * dt; } parts = parts.filter(p => p.t > 0); for (const p of hops) p.t += dt * (rush > 0 ? 2 : 1); hops = hops.filter(p => p.t < p.d);
   traktSyn(dt); mala(); tur_ = (tur_ + 1) % 4; if (!tur_) for (const c of moln_) c.style.transform = `translate3d(${((Math.sin(clock * .13 + c.dataset.k * 1.7) * 8 + 1) * U).toFixed(2)}px,0,0)`; ackdt += dt; const figdt = Math.min(ackdt, .05); if (rit_) ackdt = 0; if (rit_) for (const s of segs) if (s.g && (s.on || s.nara && !tur_)) { if (s.slack) tand(s); const g = s.g, k = U * dpr; g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, 390, s.h + 1); s.type === 'base' ? drawBase(s, figdt) : drawFloor(s, figdt); }
   // ballongen: gungar lite, lutar efter farten och lyser när han drar i snöret
   const up = B.st === 'up' && B.t < B.T * .92, grab = B.st === 'load' || B.st === 'dump' || B.st === 'ner' && B.take > B.got, strip = up ? 'bu' : grab ? 'bl' : 'bv'; if (dressed !== strip && ok(pic(strip))) { dressed = strip; gon.style.backgroundImage = `url(${adr(`${strip}`)})`; }
@@ -1693,7 +1699,7 @@ async function kod() {
   on('#kGo', async () => { let d; try { d = await franKod($('#kIn').value); } catch (e) { return setT($('#kFel'), 'That code does not work. Copy the whole code and try again.'); }
     show(`<h2>Load this game?</h2><p>The code has <b>${d.m[0].f.length} floors</b> and is on <b>day ${Math.max(1, d.m[0].day?.n | 0)}</b>. It replaces the game on this phone.</p><button class="big" id="kJa">Yes, load it</button><button class="big alt" id="dClose">No, keep mine</button>`); on('#dClose', shut); on('#kJa', () => { shut(); closeMarket(); load(d); save(true); toast('Welcome back!', 'Your game is loaded'); }); });
 }
-const VERSION = 92, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
+const VERSION = 93, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
 async function flytta() {                                  // gäster på den gamla länken får med sig sitt spel till den nya
   let k = ''; if (S.life > 60) try { k = '#' + await tillKod(); } catch (e) { } if (dlg.open) shut(); show(`<h2>We have moved!</h2><p>Your phone can't save the game on this page. The new page saves it, and fills your whole screen.</p><a class="big gold" id="dFly" href="${SAJT + k}" target="_blank" rel="noopener">${k ? 'Take my game there' : 'Play there'}</a>${k ? '<button class="big alt" id="dClose">Later</button>' : ''}`); on('#dClose', shut);
 }
