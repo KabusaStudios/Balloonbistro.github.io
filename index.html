@@ -762,7 +762,7 @@ const pct = v => Math.round(v * 100) + '%', short = n => fmt(n).replace(/\.0+(?=
    Ballongen flyger upp till den högsta våningen med mat, hämtar på vägen ner och lossar vid disken. Gästerna köper i tur och ordning. */
 const pot = t => t === 'gryta' || t === 'skal';            // där står kocken på en pall och rör i grytan
 const CX = i => { const t = DISH[S.cur][i][1]; return pot(t) ? 299 : t === 'fritos' ? 281 : t === 'ugn' ? 266 : 273; }, DROP = 199, V = 34, COOK = 3.4, TAKE = .4, DUMP = .5, HELP = 236;
-const SOUS = 28, crew = n => n >= SOUS ? 2 : 1, kvick = n => { const l = niv(n); return l < 5 ? .7 + .075 * (l - 1) : 1 + .7 * (1 - Math.exp(-(l - 5) / 12)); };        // från nivå 10 finns en souschef
+const SOUS = 58, crew = n => n >= SOUS ? 2 : 1, kvick = n => { const l = niv(n); return l < 5 ? .7 + .075 * (l - 1) : 1 + .7 * (1 - Math.exp(-(l - 5) / 12)); };        // från nivå 20 finns en souschef
 let men = [], B = {}, C = {}, G = [], rush = 0, rushLen = 1, clock = 0, busyT = 0, moving = false, order = null, orderIn = 30, nf = 0, nightT = 0;        // nf = hur mycket natt det är på himlen, nightT = sekunder sedan solen gick ner
 const from = (i, j) => j ? HELP : CX(i), cycle = (i, j) => COOK + TAKE + DUMP + 2 * (from(i, j) - DROP) / V;
 const newMan = (i, j) => ({ x: from(i, j), st: 'cook', t: 0, load: 0, w: Math.random() });
@@ -1209,7 +1209,7 @@ const DISK = [[167, 97.6], [184, 97.6], [175.5, 84]];        // hos Granny, på 
 const flyg = (to, fr) => hops.reduce((n, p) => n + (to ? p.to === to : p.fr === fr && p.t < 0), 0); let deskG = 0, deskO = 0, balG = 0;
 const deskN = q => { const n = bitar(q.desk, DISK.length), f = flyg('desk'); return f ? Math.max(Math.min(n, deskO), deskG - f) : n; };
 const balN = () => { const f = flyg('bal'), g = flyg(0, 'bal'); return f ? Math.max(0, balG - f) : B.st === 'dump' && g ? g : boxes(B.load / capB()); };
-const NYTT = [[5, 'New kitchen'], [10, 'Sous-chef'], [20, 'Party flags']], PLATS = { 2: [318, 20], 3: [232, 118], 4: [186, 66], 5: [246, 66], 10: [250, 70], 20: [245, 16] };
+const NYTT = [[5, 'New kitchen'], [10, 'Party flags'], [20, 'Sous-chef']], PLATS = { 2: [318, 20], 3: [232, 118], 4: [186, 66], 5: [246, 66], 10: [245, 16], 20: [250, 70] };
 const slit = {}; let smuts = null;
 const smutsa = () => {                                     // smuts på väggar och golv, ritad en gång
   const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 496; c.height = 300; g.scale(2, 2); const l = g.createLinearGradient(0, 0, 0, 150); l.addColorStop(0, 'rgba(84,52,74,.40)'); l.addColorStop(.35, 'rgba(98,62,72,.20)'); l.addColorStop(.75, 'rgba(92,58,64,.24)'); l.addColorStop(1, 'rgba(70,42,58,.44)'); g.fillStyle = l; g.fillRect(0, 0, 248, 150);
@@ -1218,7 +1218,7 @@ const smutsa = () => {                                     // smuts på väggar 
   return c;
 };
 function sliten(g, i, dt, fram) {                          // bakom kocken ritas väggens saker, framför honom hinken
-  const q = M(), L = niv(q.f[i]), fin = finOf(i) >= 0 && q.fin[finOf(i)]?.ok, k0 = S.cur + '_' + i, mål = { nat: L < 2, hink: L < 3, plank: L < 4, tegel: L < 5, smuts: L < 5 ? 1 - (L - 1) * .17 : 0, flagg: L > 19 }, v = slit[k0] ??= Object.fromEntries(Object.entries(mål).map(([k, a]) => [k, fin ? 0 : +a]));
+  const q = M(), L = niv(q.f[i]), fin = finOf(i) >= 0 && q.fin[finOf(i)]?.ok, k0 = S.cur + '_' + i, mål = { nat: L < 2, hink: L < 3, plank: L < 4, tegel: L < 5, smuts: L < 5 ? 1 - (L - 1) * .17 : 0, flagg: L > 9 }, v = slit[k0] ??= Object.fromEntries(Object.entries(mål).map(([k, a]) => [k, fin ? 0 : +a]));
   if (!fram) for (const k in mål) { const a = fin ? 0 : +mål[k]; v[k] += (a - v[k]) * (1 - Math.exp(-dt * 4)); if (Math.abs(a - v[k]) < .004) v[k] = a; }
   const sätt = (n, x, y, w, a, fall = 0) => { if (a < .01) return; const im = pic('x_' + n); if (!ok(im)) return; const h = w * im.naturalHeight / im.naturalWidth; g.save(); g.globalAlpha = Math.min(1, a * 1.6); g.translate(x, y + (1 - a) * fall); g.rotate((1 - a) * (fall ? .35 : 0)); g.scale(.75 + .25 * a, .75 + .25 * a); g.drawImage(im, -w / 2, -h / 2, w, h); g.restore(); };
   if (fram) { if (v.hink > .01) { sätt('hink', 232, 141, 25, v.hink); const t = mod(clock * .62 + i * .3, 1); g.fillStyle = '#9fdcff'; g.globalAlpha = v.hink * .95; if (t < .5) { const y = 4 + (t / .5) ** 2 * 128; g.beginPath(); g.moveTo(232, y - 5); g.quadraticCurveTo(235, y, 232, y + 2.4); g.quadraticCurveTo(229, y, 232, y - 5); g.fill(); } else if (t < .72) { const u = (t - .5) / .22; g.globalAlpha *= 1 - u; for (const d of [-1, 1]) { g.beginPath(); g.arc(232 + d * u * 9, 132 - Math.sin(u * PI) * 8, 1.3, 0, 7); g.fill(); } } g.globalAlpha = 1; } return; }
@@ -1624,7 +1624,7 @@ async function kod() {
   on('#kGo', async () => { let d; try { d = await franKod($('#kIn').value); } catch (e) { return setT($('#kFel'), 'That code does not work. Copy the whole code and try again.'); }
     show(`<h2>Load this game?</h2><p>The code has <b>${d.m[0].f.length} floors</b> and is on <b>day ${Math.max(1, d.m[0].day?.n | 0)}</b>. It replaces the game on this phone.</p><button class="big" id="kJa">Yes, load it</button><button class="big alt" id="dClose">No, keep mine</button>`); on('#dClose', shut); on('#kJa', () => { shut(); closeMarket(); load(d); save(true); toast('Welcome back!', 'Your game is loaded'); }); });
 }
-const VERSION = 76, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
+const VERSION = 77, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
 async function flytta() {                                  // gäster på den gamla länken får med sig sitt spel till den nya
   let k = ''; if (S.life > 60) try { k = '#' + await tillKod(); } catch (e) { } if (dlg.open) shut(); show(`<h2>We have moved!</h2><p>Your phone can't save the game on this page. The new page saves it, and fills your whole screen.</p><a class="big gold" id="dFly" href="${SAJT + k}" target="_blank" rel="noopener">${k ? 'Take my game there' : 'Play there'}</a>${k ? '<button class="big alt" id="dClose">Later</button>' : ''}`); on('#dClose', shut);
 }
