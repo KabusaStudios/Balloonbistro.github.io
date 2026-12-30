@@ -375,7 +375,7 @@ a.big{display:grid;place-content:center;text-decoration:none;box-sizing:border-b
 #nm header b{font-size:26px;color:#ffe2a0;text-shadow:0 0 18px #ff9a4ab0,0 2px 4px #0008}
 #nmX{pointer-events:auto;position:absolute;left:9px;top:calc(7px + var(--st));width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:#fdf0da;color:#4a2c5a;box-shadow:0 3px 0 #b79ad0}
 #nmX:active{transform:translateY(2px)}
-/* Night Market är utzoomad: allt i byn räknas i mindre enheter (NMZ i koden). nya platser ska ha samma zoom */#by,#byg{--u:calc(var(--w)/390*.86)}#by .hus b{scale:1.163}
+/* Night Market är utzoomad: allt i byn räknas i mindre enheter (NMZ i koden). nya platser ska ha samma zoom */#by,#byg{--u:calc(var(--w)/390*var(--nz,.86))}#by .hus b{scale:calc(1/var(--nz,.86))}
 #by{position:absolute;left:0;bottom:calc(var(--dock) - 2*var(--u));width:calc(453.49*var(--u));height:calc(740*var(--u));transform:scale(1.14) translateY(2%);transition:transform .95s cubic-bezier(.2,.7,.2,1),opacity .42s}
 .on #by{transform:none}#djb{position:absolute;left:calc(-30*var(--u));top:calc(-420*var(--u));width:calc(400*var(--u));height:calc(510*var(--u));background:url(img/ndjb.webp?21676) center/100% 100% no-repeat;will-change:transform}
 .inne #by{transform:scale(2.7);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.5,0,.8,.6),opacity .45s .12s}
@@ -1787,7 +1787,7 @@ async function kod() {
   on('#kGo', async () => { let d; try { d = await franKod($('#kIn').value); } catch (e) { return setT($('#kFel'), 'That code does not work. Copy the whole code and try again.'); }
     show(`<h2>Load this game?</h2><p>The code has <b>${d.m[0].f.length} floors</b> and is on <b>day ${Math.max(1, d.m[0].day?.n | 0)}</b>. It replaces the game on this phone.</p><button class="big" id="kJa">Yes, load it</button><button class="big alt" id="dClose">No, keep mine</button>`); on('#dClose', shut); on('#kJa', () => { shut(); closeMarket(); load(d); save(true); toast('Welcome back!', 'Your game is loaded'); }); });
 }
-const VERSION = 103, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
+const VERSION = 104, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
 async function flytta() {                                  // gäster på den gamla länken får med sig sitt spel till den nya
   let k = ''; if (S.life > 60) try { k = '#' + await tillKod(); } catch (e) { } if (dlg.open) shut(); show(`<h2>We have moved!</h2><p>Your phone can't save the game on this page. The new page saves it, and fills your whole screen.</p><a class="big gold" id="dFly" href="${SAJT + k}" target="_blank" rel="noopener">${k ? 'Take my game there' : 'Play there'}</a>${k ? '<button class="big alt" id="dClose">Later</button>' : ''}`); on('#dClose', shut);
 }
@@ -1849,9 +1849,9 @@ function shelf(k) {                                        // varorna på bordet
 }
 const later2 = (ms, f) => setTimeout(() => nmOpen && f(), ms), talkTo = t => { const e = $('#tal'); e.classList.remove('on'); void e.offsetWidth; setT(e, t); e.classList.add('on'); };
 function openMarket() {                                    // från tornet till marknaden: tonar över och glider in
-  if (nmOpen || !M().day.nt) return; marketPics(); [...TOOLS, ...SECRETS].forEach(w => pic('v_' + w[0])); nmOpen = true; shop = -1; pan = panS = PANS; panV = 0; panG = grip = null; nmEl.className = (cloudy ? 'direkt' : '') + (S.hus < 2 ? ' stangt' : ''); setT($('.hus.c span'), S.hus < 2 ? 'Floor ' + CFG.night.hus : 'Secrets'); $('.hus.c').setAttribute('aria-label', S.hus < 2 ? `Closed. Opens at floor ${CFG.night.hus} in Old Town` : 'Secrets'); if (cloudy) later2(1250, () => nmEl.classList.remove('direkt')); if (S.hus === 1) later2(cloudy ? 1300 : 1100, wake); $('#butik').hidden = true; setT($('#nmT'), 'Night Market');
+  if (nmOpen || !M().day.nt) return; marketPics(); [...TOOLS, ...SECRETS].forEach(w => pic('v_' + w[0])); nmOpen = true; shop = -1; panV = 0; panG = grip = null; nmEl.className = (cloudy ? 'direkt' : '') + (S.hus < 2 ? ' stangt' : ''); setT($('.hus.c span'), S.hus < 2 ? 'Floor ' + CFG.night.hus : 'Secrets'); $('.hus.c').setAttribute('aria-label', S.hus < 2 ? `Closed. Opens at floor ${CFG.night.hus} in Old Town` : 'Secrets'); if (cloudy) later2(1250, () => nmEl.classList.remove('direkt')); if (S.hus === 1) later2(cloudy ? 1300 : 1100, wake); $('#butik').hidden = true; setT($('#nmT'), 'Night Market');
   folk = [3, 9, 1, 12, 6, 7, 11, 13].map((k, j) => walker(k, ['a2', 'k', 'r2', 'b2', 'r4', 'm2', 'p1', 'w'][j])); folk.push({ ...walker('katt', 'r3'), katt: true });
-  nmEl.hidden = false; sizeMarket(); void nmEl.offsetWidth; nmEl.classList.add('on'); if (ac && !cloudy) harpAt = ac.currentTime + HARP; marketUi(); ui(); drawMarket(0); nmEl.focus({ preventScroll: true }); setTimeout(somna, cloudy ? 1500 : 900);
+  nmEl.hidden = false; sizeMarket(); pan = panS = PANS; void nmEl.offsetWidth; nmEl.classList.add('on'); if (ac && !cloudy) harpAt = ac.currentTime + HARP; marketUi(); ui(); drawMarket(0); nmEl.focus({ preventScroll: true }); setTimeout(somna, cloudy ? 1500 : 900);
 }
 function wake() {                                          // första gången huset är öppet: färgen kommer tillbaka och ljusen tänds
   if (S.hus !== 1) return; S.hus = 2; nmEl.classList.remove('stangt'); nmEl.classList.add('vaknar'); setT($('.hus.c span'), 'Secrets'); $('.hus.c').setAttribute('aria-label', 'Secrets'); snd.wake(); buzz([12, 60, 24]); toast('A light goes on...', 'Secrets is open'); save(true);
@@ -1952,7 +1952,7 @@ function sea(g) {
   g.globalAlpha = 1; g.globalCompositeOperation = 'destination-in'; g.drawImage(im, 389.6, 290, 1060.4, 450); g.restore();
 }
 /* Panorering i sidled: fingret drar byn, den glider mjukt ikapp. pan = dit vi ska, panS = där vi är, i spelets enheter */
-const NMZ = .86, NMB = 390 / NMZ, WIDE = 1348, PANX = WIDE - NMB, PAN0 = -140, PANS = -84,        // NMZ = hur utzoomad byn är, NMB = hur många enheter som syns i bredd
+const NMH = 800; let NMZ = .86, NMB = 390 / NMZ, PANX = 1348 - NMB, PANS = -84; const WIDE = 1348, PAN0 = -140,        // NMZ = hur utzoomad byn är, NMB = hur många enheter som syns i bredd
   byV = $('#byv'), byG = $('#byg'), manS = $('#nmMan'), rows = [$('#nmL'), $('#nmR')]; let pan = 0, panS = 0, panV = 0, panG = null, grip = null, swiped = false;
 function panTo(x, sec = 1.9) { panV = 0; panG = { a: panS, b: clamp(x, PAN0, PANX), t: 0, T: sec }; }
 const manX = () => (PANX - panS) * .35;                 // månen glider långsamt med
@@ -1976,7 +1976,9 @@ nmEl.addEventListener('focusin', e => { const h = e.target.closest('.hus'); if (
 nmEl.addEventListener('scroll', () => { nmEl.scrollLeft = nmEl.scrollTop = 0; });
 rows.forEach((b, k) => b.addEventListener('click', () => panTo(panS + (k ? 1 : -1) * PANX / 2)));
 const FAR = [290, 740], MID = [372, 704], NEAR = 132, byF = $('#byF'), byM = $('#byM'), byN = $('#byN'), shopC = $('#shopC');        // var i bilden av byn det rör sig
-function sizeMarket() { const f = (c, h, z = U * NMZ) => { c.width = Math.round(390 * U * dpr); c.height = Math.round(h * z * dpr); }; { const q = Math.min(dpr, 1.5) * U * NMZ; byF.width = Math.round(NMB * q); byF.height = Math.round((FAR[1] - FAR[0]) * q); byF.q = q; } f(byM, MID[1] - MID[0]); f(byN, NEAR); f(shopC, 214, U); }
+function sizeMarket() {
+  const r = $('#app').getBoundingClientRect(), mitt = panS + NMB / 2; if (r.height > 0) { NMZ = clamp((r.height - $('#nm footer').offsetHeight) / U / NMH, .6, .86); NMB = 390 / NMZ; PANX = WIDE - NMB; PANS = Math.max(PAN0, 142.7 - NMB / 2); nmEl.style.setProperty('--nz', NMZ.toFixed(4)); panG = null; pan = panS = clamp(mitt - NMB / 2, PAN0, PANX); }
+  const f = (c, h, z = U * NMZ) => { c.width = Math.round(390 * U * dpr); c.height = Math.round(h * z * dpr); }; { const q = Math.min(dpr, 1.5) * U * NMZ; byF.width = Math.round(NMB * q); byF.height = Math.round((FAR[1] - FAR[0]) * q); byF.q = q; } f(byM, MID[1] - MID[0]); f(byN, NEAR); f(shopC, 214, U); }
 /* Folk som går förbi långsamt i bakgrunden, som mörka skuggor */
 const dark = {}, shadow = (k, near) => { const key = k + '_' + near; if (dark[key]) return dark[key]; const im = pic(k === 'katt' ? 'aKatt' : `g${k}a`); if (!ok(im)) return null; const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const g = c.getContext('2d'); cell(g, im, 0, 1, 0, 0, c.width, c.height); g.globalCompositeOperation = 'source-in'; g.fillStyle = near === 2 ? '#0c0828' : near ? '#170f38' : '#2d205c'; g.fillRect(0, 0, c.width, c.height); c.complete = true; c.naturalWidth = c.width; c.naturalHeight = c.height; return dark[key] = c; };
 const lamp = document.createElement('canvas'); { lamp.width = lamp.height = 64; const g = lamp.getContext('2d'), q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(255,190,110,.85)'); q.addColorStop(.25, 'rgba(255,160,90,.38)'); q.addColorStop(1, 'rgba(255,140,80,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); }
