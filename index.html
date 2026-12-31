@@ -1796,7 +1796,7 @@ async function kod() {
   on('#kGo', async () => { let d; try { d = await franKod($('#kIn').value); } catch (e) { return setT($('#kFel'), 'That code does not work. Copy the whole code and try again.'); }
     show(`<h2>Load this game?</h2><p>The code has <b>${d.m[0].f.length} floors</b> and is on <b>day ${Math.max(1, d.m[0].day?.n | 0)}</b>. It replaces the game on this phone.</p><button class="big" id="kJa">Yes, load it</button><button class="big alt" id="dClose">No, keep mine</button>`); on('#dClose', shut); on('#kJa', () => { shut(); closeMarket(); load(d); save(true); toast('Welcome back!', 'Your game is loaded'); }); });
 }
-const VERSION = 111, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
+const VERSION = 112, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
 async function flytta() {                                  // gäster på den gamla länken får med sig sitt spel till den nya
   let k = ''; if (S.life > 60) try { k = '#' + await tillKod(); } catch (e) { } if (dlg.open) shut(); show(`<h2>We have moved!</h2><p>Your phone can't save the game on this page. The new page saves it, and fills your whole screen.</p><a class="big gold" id="dFly" href="${SAJT + k}" target="_blank" rel="noopener">${k ? 'Take my game there' : 'Play there'}</a>${k ? '<button class="big alt" id="dClose">Later</button>' : ''}`); on('#dClose', shut);
 }
@@ -2410,7 +2410,7 @@ function clean(d) {                                        // en sparning kan va
   r.ek = 3;                                                // vilken sorts nivåer sparningen har
   r.cur = r.m[r.cur | 0] ? r.cur | 0 : 0; return r;
 }
-function load(d) { S = clean(d); if (test === 'test') { S.coins = Math.max(S.coins, RICH); S.hus = 2; if (S.nyk > 1) S.nyk = 0; S.kb = 0; const x = clean(demo()).m; S.m = S.m.map((q, m) => q || x[m]); const a = S.m[0]; if (antalRec() < 4) for (const v of SECRETS.slice(0, 3)) a.rec[v[0]] ||= 5e3; if (antalRec() < 4) S.dry = 99; if (!a.bags) a.bags = 1; share(); } rush = 0; begin(); build(); down(); if (d?.t) away((Date.now() - d.t) / 1000); ui(); arrow(); }
+function load(d) { S = clean(d); if (test === 'test') { S.coins = Math.max(S.coins, RICH); S.hus = 2; if (S.nyk > 1) S.nyk = 0; S.kb = 0; const x = clean(demo()).m; S.m = S.m.map((q, m) => q || x[m]); const a = S.m[0]; if (antalRec() < 4) for (const v of SECRETS.slice(0, 3)) a.rec[v[0]] ||= 5e3; if (antalRec() < 4) S.dry = 99; if (!a.bags) a.bags = 1; S.tut = S.nk = S.wk = S.fk = 9; S.hop = 1; S.bagT = 3; for (const q of S.m) if (q) { q.day.nt = 1; q.day.hit = true; } share(); } rush = 0; begin(); build(); down(); if (d?.t) away((Date.now() - d.t) / 1000); ui(); arrow(); }
 async function sync(bootT) {
   try {
     const c = window.claude; if (!c?.use) return; const [db, user] = await Promise.all([c.use('db'), c.use('user')]), id = db && user && await user.id(); if (!id) return;
