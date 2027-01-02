@@ -628,21 +628,21 @@ const CFG = {
   start: 12,           // mynt i början
   // en rad per våning, 1 till 20. box = lådor i minuten på nivå 1, kr = mynt för en låda. Rätterna är olika med flit: vissa är snabba och billiga, andra långsamma och dyra
   // ballongen och disken räknar lådor, så dyra rätter fyller dem bättre. Billiga rätter är i gengäld billigast att höja
-  box: [20, 12, 14, 16, 9, 20, 11, 8, 13, 14, 10, 16, 17, 12, 19, 10, 12, 11, 23, 5],        // lådor gånger mynt ger 20, 24, 28, 32 ... 92, och 100 högst upp: lika stort steg för varje våning
-  kr: [1, 2, 2, 2, 4, 2, 4, 6, 4, 4, 6, 4, 4, 6, 4, 8, 7, 8, 4, 20],
-  steg: .05,           // varje nivå ger så stor del av grunden till: pannkakorna lagar 20 i minuten, och en låda till för varje nivå
-  typ: [25, 50, 85, 140, 250, 420, 660, 1000, 1500, 2100, 2900, 3900, 5200, 6900, 8800, 11000, 13500, 16000, 19000, 23000],       // så många mynt i minuten tjänar en vanlig spelare med så här många våningar. Treats och Mystery Bags kostar efter det
+  box: Array(20).fill(10),        // alla kök lagar 10 lådor i minuten på nivå 1, och en låda till för varje nivå
+  kr: [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 22, 24, 27, 30, 34, 40],        // mynt per låda: ju högre våning, desto finare mat
+  steg: .1,            // varje nivå ger så stor del av grunden till
+  typ: [25, 55, 120, 250, 550, 1000, 1550, 2500, 3800, 5300, 7300, 10000, 14500, 20000, 28000, 39000, 52000, 67000, 88000, 115000],       // så många mynt i minuten tjänar en vanlig spelare med så här många våningar. Treats och Mystery Bags kostar efter det
   // pris för ett steg: c * ((steg + s) / (1 + s)) upphöjt till p, i köken också gånger rättens värde
   lvl: { c: .27, p: 3.1, s: 3, tau: 0 },        // c * mynt i minuten på nivå 1
 
   // Chef's Special: från de här nivåerna är var tredje låda värd så många gånger mer, men den tar bara en lådas plats
   special: [[5, 2], [20, 3], [50, 4], [100, 5]], third: 3,
-  open: [0, 25, 110, 600, 2500, 5000, 10000, 17500, 34000, 57000, 73000, 88000, 128000, 192000, 260000, 335000, 420000, 530000, 650000, 800000],       // satta så att väntan mellan våningarna växer jämnt: 2, 6, 13, 20 minuter ... och 80 till den sista
+  open: [0, 30, 150, 700, 2500, 7500, 16000, 31000, 54000, 88000, 135000, 200000, 310000, 450000, 640000, 900000, 1350000, 1950000, 2800000, 4000000],       // satta så att väntan mellan våningarna växer jämnt: 2, 6, 13, 20 minuter ... och 80 till den sista
   // ballongen: vad den bär, hur mycket mer per nivå, fart, hur mycket snabbare den kan bli, acceleration, lastning, lossning, vila, pris.
   // på nivåerna i looks flyger den fast gånger snabbare
-  bal: { box: 6, v: 72, gain: 1.2, slow: 22, acc: 95, load: .6, dump: .65, rest: .5, ner: .8, steg: [.7, 2], fire: [1, 1.45, 2, 2.6, 2.9], cost: 9, p: 3.7, s: 3, a1: 1 / 3, a2: .0065, looks: [1, 5, 10, 20, 35, 55, 80], fast: 1.05 },
+  bal: { box: 6, v: 72, gain: 1.2, slow: 22, acc: 95, load: .6, dump: .65, rest: .5, ner: .8, steg: [.7, 2], fire: [1, 1.45, 2, 2.6, 2.9], cost: 11, p: 4.1, s: 3, a1: 1 / 3, a2: .009, looks: [1, 5, 10, 20, 35, 55, 80], fast: 1.05 },
   // disken: vad en gäst köper, hur ofta en gäst får mat
-  desk: { box: 2, per: 3.6, gain: .9, slow: 22, cost: 8, p: 3.7, s: 3, a1: .25, a2: .0006 },
+  desk: { box: 2, per: 3.6, gain: .9, slow: 22, cost: 20, p: 3.8, s: 3, a1: .25, a2: .0025 },
   prestige: { floor: 12, more: 3, x: 1.5, per: .15, full: 3 },   // nyinvigning: börja om från våning 1 men tjäna x gånger mer
   rush: { x: 3, sec: 30, load: 180 },       // rusningstid: fart, längd, laddtid
   // beställningar: sekunder mellan dem, hur länge guldspisen väntar, tryck, värde i sekunder av inkomst, mer för varje i rad, högst
@@ -658,7 +658,7 @@ const CFG = {
   // Night Market: köken går i halv fart på natten. nyckel = vad det kostar att smida nyckeln
   verktyg: 5, smak: { min: .6, rätt: .15, nära: .05, guld: 4 },        // ett verktyg kostar så många minuters inkomst. en smak kostar .6 minuter av inkomsten för sin våning, rätt smak höjer rätten 15 %, fel 5 %
   treats: 1, adTreats: 1, kite: 45, jar: 120, tur: 8,      // hur många Treats man får ta med, vad draken fångar och hur länge dricksburken fylls (sekunder av inkomsten), var vilken gäst som har tur
-  night: { hus: 10, slow: .5, part: .3, nyckel: 140000, fade: 2.4 },
+  night: { hus: 10, slow: .5, part: .3, nyckel: 240000, fade: 2.4 },
   // lyckohjulet: chanser i procent (summan ska vara 100), reklam per riktig dag, mynt i timmar av inkomsten och högst så många gånger nästa vånings pris
   wheel: { klar: 0, odds: { mynt: 26, treat: 20, rush: 16, pase: 12, skatt: 10, biljett: 8, verktyg: 5, jackpot: 3 }, ads: 3, h: [.25, 1], tak: [.4, 1.2] },
   // spåkärringen: nio kort. varje rad: bild, namn, chans i procent (summan är 100), pärlor. gratis en gång per riktig dag, och en gång till för en reklamfilm
@@ -697,10 +697,10 @@ const TOOLS = [                                            // andra ståndet: ve
 const PARLPRIS = { hammare: 50 }, KLARMIN = 15;        // KLARMIN = Finish now kostar en pärla för varje påbörjad kvart som är kvar                          // det som köps för Moon Pearls gäller i alla torn, för alltid
 Object.defineProperty(TOOLS.find(w => w[0] === 'skarm'), 2, { get: () => `One more parachute. Each holds ${fmt(perSk())} boxes now` });
 const SECRETS = [                                          // tredje ståndet: bakom draperiet tills receptet dyker upp i en Mystery Bag. det sista talet är priset
-  ['stjarnslev', 'Moon Wand', 'All food is worth 25% more', 'Moon Soup', 'wand', .25, 105000],
-  ['drakflamma', 'Golden Spoon', 'Rush hour is 5× fast', 'Golden Curry', 'flame', 2, 80000],
-  ['spoke', 'Magic Chef Hat', 'Cooks every third order for you', 'Chef\'s Cake', 'ghost', 1, 80000],
-  ['krona', 'Mini Panther', 'Daily quotas give 2 bags', 'Panther Noodles', 'crown', 1, 105000]
+  ['stjarnslev', 'Moon Wand', 'All food is worth 25% more', 'Moon Soup', 'wand', .25, 170000],
+  ['drakflamma', 'Golden Spoon', 'Rush hour is 5× fast', 'Golden Curry', 'flame', 2, 120000],
+  ['spoke', 'Magic Chef Hat', 'Cooks every third order for you', 'Chef\'s Cake', 'ghost', 1, 120000],
+  ['krona', 'Mini Panther', 'Daily quotas give 2 bags', 'Panther Noodles', 'crown', 1, 170000]
 ];
 const MAGIC = ['Cloud Soup', 'Echo Pancakes', 'Feather Bread', 'Sun Tea', 'Firefly Pie'];        // magiska recept: tre stenplattor var, från djungeln. namnen visas inte förrän de är tydda. TODO: hitta plattor, lämna dem, effekter
 const platta = k => { const B = ['M7 10 13 4 30 3 32 15 24 19 27 27 8 30Z', 'M35 3 52 5 57 12 56 31 31 28 28 21 36 17Z', 'M8 34 28 31 57 35 55 56 48 61 14 60 7 54Z'], T = [['M14 11q6-4 10 0M19 11v11M14 17h9', 'M40 10h11M46 10v13M41 23q5-5 10 0', 'M17 41v12M17 47h8M33 40q8 6 0 13M43 42h8M47 42v11'], ['M13 20q6-12 12-9M16 13l6 8', 'M41 12a5 5 0 1 0 9 0M38 23h13', 'M15 42l6 10 6-10M35 47a5 5 0 1 0 10 0a5 5 0 1 0-10 0M50 41v12'], ['M14 23V11l9 6M14 17h6', 'M40 22l6-12 6 12M43 17h6', 'M15 46q6-7 12 0t12 0 12 0M18 54h28'], ['M19 10v13M14 14h10M14 20h10', 'M39 11l11 11M50 11l-11 11', 'M16 41h10v11H16zM34 52l6-11 6 11M51 42v10'], ['M14 12h9q0 10-9 10', 'M45 9v14M40 13l5-4 5 4', 'M15 52q3-12 8 0t8 0M38 42h12M38 48h12M38 53h7']][k % 5]; return `<svg viewBox="0 0 64 64" aria-hidden="true">${B.map((d, i) => `<path class="sb" d="${d}"/><path class="st" d="${T[i]}"/>`).join('')}</svg>`; };        // en stentavla i tre bitar med okända tecken
@@ -1855,7 +1855,7 @@ async function kod() {
   on('#kGo', async () => { let d; try { d = await franKod($('#kIn').value); } catch (e) { return setT($('#kFel'), 'That code does not work. Copy the whole code and try again.'); }
     show(`<h2>Load this game?</h2><p>The code has <b>${d.m[0].f.length} floors</b> and is on <b>day ${Math.max(1, d.m[0].day?.n | 0)}</b>. It replaces the game on this phone.</p><button class="big" id="kJa">Yes, load it</button><button class="big alt" id="dClose">No, keep mine</button>`); on('#dClose', shut); on('#kJa', () => { shut(); closeMarket(); load(d); save(true); toast('Welcome back!', 'Your game is loaded'); }); });
 }
-const VERSION = 121, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
+const VERSION = 122, SAJT = 'https://kabusastudios.github.io/Balloonbistro.github.io/', AGARE = 'balloonbistro1-agare'; let agare = false; try { agare = localStorage.getItem(AGARE) === '1'; } catch (e) { }
 async function flytta() {                                  // gäster på den gamla länken får med sig sitt spel till den nya
   let k = ''; if (S.life > 60) try { k = '#' + await tillKod(); } catch (e) { } if (dlg.open) shut(); show(`<h2>We have moved!</h2><p>Your phone can't save the game on this page. The new page saves it, and fills your whole screen.</p><a class="big gold" id="dFly" href="${SAJT + k}" target="_blank" rel="noopener">${k ? 'Take my game there' : 'Play there'}</a>${k ? '<button class="big alt" id="dClose">Later</button>' : ''}`); on('#dClose', shut);
 }
